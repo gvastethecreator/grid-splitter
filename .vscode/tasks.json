@@ -4,7 +4,7 @@
     {
       "label": "🚀 Dev",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "dev"],
       "isBackground": true,
       "group": "build"
@@ -12,46 +12,46 @@
     {
       "label": "🏗️ Build",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "build"],
       "group": "build"
     },
     {
       "label": "✅ Check",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "check"]
     },
     {
       "label": "🧠 Typecheck",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "typecheck"],
       "problemMatcher": ["$tsc"]
     },
     {
       "label": "🧹 Lint",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "lint"]
     },
     {
       "label": "✨ Format",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "format"]
     },
     {
       "label": "🧪 Test",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "test"],
       "group": "test"
     },
     {
       "label": "📊 Coverage",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "coverage"],
       "group": "test"
     }

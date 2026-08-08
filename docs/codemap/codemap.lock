@@ -1,0 +1,68 @@
+{
+  "current_commit": "5322f8233f47cc3ba58d579cc06d5bcf88905005",
+  "working_tree_dirty": true,
+  "generated_at": "2026-08-08T11:55:19Z",
+  "scanned_scope": [
+    "."
+  ],
+  "excluded_directories": [
+    ".cache",
+    ".git",
+    ".hg",
+    ".next",
+    ".nuxt",
+    ".svn",
+    ".turbo",
+    ".venv",
+    "__pycache__",
+    "build",
+    "coverage",
+    "dist",
+    "docs/codemap",
+    "generated",
+    "node_modules",
+    "out",
+    "target",
+    "vendor",
+    "venv"
+  ],
+  "fingerprint_algorithm": "sha256-path-content-v1",
+  "modules": [
+    {
+      "id": ".",
+      "path": ".",
+      "file_count": 11,
+      "fingerprint": "6a14a1f0bfe275b2ad32de9f2436221886efb0750bb5208bf2ef125d4679b109"
+    },
+    {
+      "id": ".vscode",
+      "path": ".vscode",
+      "file_count": 2,
+      "fingerprint": "4a0846ccdf05d3bb494f2c1e8796b6f1a9f017449fdb4d337e59bffbefa836df"
+    },
+    {
+      "id": "docs",
+      "path": "docs",
+      "file_count": 6,
+      "fingerprint": "1c2b61076b0667d6b3de7544168442c790d31923d0072d111f6a98674657f431"
+    },
+    {
+      "id": "logs",
+      "path": "logs",
+      "file_count": 1,
+      "fingerprint": "922604c9b75c48d1bf1707b93cf64d32af51c2a50ecb3580090061530be76542"
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "file_count": 2,
+      "fingerprint": "ec5f95ec9f3ee8ce7d175918ee60cc85b0ac13feb2ab8ca7292033c863be51aa"
+    },
+    {
+      "id": "src",
+      "path": "src",
+      "file_count": 36,
+      "fingerprint": "4e91d378b1efeb46cb29319accad249423e67144f60d42fcb180748a2fed5e28"
+    }
+  ]
+}

@@ -12,19 +12,19 @@ Thanks for your interest in Grid Splitter Studio. The project is small and focus
 
 Requirements:
 
-- [Bun](https://bun.sh/) `>= 1.3`
-- Node.js `>= 20.19` (only needed for ecosystem compatibility with Vite/Vitest internals)
+- pnpm `>= 11.20`
+- Node.js `>= 20.19`
 
 Install dependencies:
 
 ```bash
-bun install
+pnpm install
 ```
 
 Run the dev server:
 
 ```bash
-bun run dev
+pnpm run dev
 ```
 
 ## Quality gates
@@ -32,15 +32,15 @@ bun run dev
 Before sending a PR, please make sure these pass locally:
 
 ```bash
-bun run check     # format + lint + typecheck
-bun run test      # unit + regression tests
-bun run build     # production build
+pnpm run check     # format + lint + typecheck
+pnpm run test      # unit + regression tests
+pnpm run build     # production build
 ```
 
 If you change image-processing logic, also run:
 
 ```bash
-bun run coverage
+pnpm run coverage
 ```
 
 and verify the regression tests in `src/test/regression/visual.test.ts` still cover the new behaviour.
@@ -56,7 +56,7 @@ and verify the regression tests in `src/test/regression/visual.test.ts` still co
 - TypeScript strict mode is on. Add types, do not suppress.
 - React components are function components with hooks.
 - Styling uses Tailwind CSS v4 utility classes and the design tokens declared in `src/styles/index.css`.
-- Lint and format are enforced by Oxlint and Oxfmt. Run `bun run format` to auto-fix style issues.
+- Lint and format are enforced by Oxlint and Oxfmt. Run `pnpm run format` to auto-fix style issues.
 
 ## Reporting bugs
 

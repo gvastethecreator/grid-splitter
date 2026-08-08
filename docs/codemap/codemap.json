@@ -1,0 +1,904 @@
+{
+  "generated_at": "2026-08-08T11:55:19Z",
+  "generated_from_commit": "5322f8233f47cc3ba58d579cc06d5bcf88905005",
+  "scope": [
+    "."
+  ],
+  "nodes": [
+    {
+      "id": "external-dependencies",
+      "path": "src/App.tsx",
+      "role": "Represents external packages referenced by tracked source files.",
+      "type": "external",
+      "boundary": "External",
+      "entrypoints": [
+        "src/App.tsx:@gsap/react"
+      ],
+      "tests": [],
+      "constraints": [
+        "Only dependencies with literal tracked-source references appear here."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@gsap/react"
+          }
+        ]
+      }
+    },
+    {
+      "id": "index",
+      "path": "index.html",
+      "role": "Owns the tracked files for the index module.",
+      "type": "module",
+      "boundary": "Index",
+      "entrypoints": [
+        "index.html:Grid Splitter Studio"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "index.html",
+            "symbol": "Grid Splitter Studio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repository",
+      "path": "README.md",
+      "role": "Owns the tracked files for the repository module.",
+      "type": "module",
+      "boundary": "Repository",
+      "entrypoints": [
+        "README.md:Grid Splitter Studio"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "README.md",
+            "symbol": "Grid Splitter Studio"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "role": "Owns the tracked files for the scripts module.",
+      "type": "service",
+      "boundary": "Scripts",
+      "entrypoints": [
+        "scripts/generate-fixtures.mjs:createMinimalPng"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "scripts/generate-fixtures.mjs",
+            "symbol": "createMinimalPng"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src",
+      "path": "src",
+      "role": "Owns the tracked files for the src module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/App.tsx:ChangeEvent"
+      ],
+      "tests": [
+        "src/App.test.tsx"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "ChangeEvent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-components",
+      "path": "src/components",
+      "role": "Owns the tracked files for the src / components module.",
+      "type": "interface",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/components/ErrorBoundary.tsx:ErrorBoundary"
+      ],
+      "tests": [
+        "src/components/ErrorBoundary.test.tsx",
+        "src/components/ImageUploader.test.tsx",
+        "src/components/ui/ui.test.tsx"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/ErrorBoundary.tsx",
+            "symbol": "ErrorBoundary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-config",
+      "path": "src/config",
+      "role": "Owns the tracked files for the src / config module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/config/palettePresets.ts:PALETTE_PRESETS"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/config/palettePresets.ts",
+            "symbol": "PALETTE_PRESETS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-hooks",
+      "path": "src/hooks",
+      "role": "Owns the tracked files for the src / hooks module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/hooks/useToasts.ts:TOAST_DURATION"
+      ],
+      "tests": [
+        "src/hooks/useToasts.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/hooks/useToasts.ts",
+            "symbol": "TOAST_DURATION"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-lib",
+      "path": "src/lib",
+      "role": "Owns the tracked files for the src / lib module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/lib/colors.ts:SHORT_HEX_PATTERN"
+      ],
+      "tests": [
+        "src/lib/colors.test.ts",
+        "src/lib/download.test.ts",
+        "src/lib/files.test.ts",
+        "src/lib/grid.test.ts",
+        "src/test/regression/visual.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/colors.ts",
+            "symbol": "SHORT_HEX_PATTERN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-services",
+      "path": "src/services",
+      "role": "Owns the tracked files for the src / services module.",
+      "type": "service",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/services/gridSplitterService.ts:getWorker"
+      ],
+      "tests": [
+        "src/App.test.tsx",
+        "src/services/gridSplitterService.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/services/gridSplitterService.ts",
+            "symbol": "getWorker"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-styles",
+      "path": "src/styles",
+      "role": "Owns the tracked files for the src / styles module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/styles/index.css:@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap\");"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/styles/index.css",
+            "symbol": "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-types",
+      "path": "src/types",
+      "role": "Owns the tracked files for the src / types module.",
+      "type": "module",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/types/index.ts:ProcessedImage"
+      ],
+      "tests": [
+        "src/components/ui/ui.test.tsx",
+        "src/services/gridSplitterService.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/types/index.ts",
+            "symbol": "ProcessedImage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src-workers",
+      "path": "src/workers",
+      "role": "Owns the tracked files for the src / workers module.",
+      "type": "queue",
+      "boundary": "Src",
+      "entrypoints": [
+        "src/workers/gridSplitter.worker.ts:RgbTuple"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/workers/gridSplitter.worker.ts",
+            "symbol": "RgbTuple"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vite-config",
+      "path": "vite.config.ts",
+      "role": "Owns the tracked files for the vite.config module.",
+      "type": "module",
+      "boundary": "Vite.Config",
+      "entrypoints": [
+        "vite.config.ts:rootDir"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "vite.config.ts",
+            "symbol": "rootDir"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "index",
+      "to": "src",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "index.html",
+            "symbol": "/src/main.tsx"
+          }
+        ]
+      }
+    },
+    {
+      "from": "repository",
+      "to": "scripts",
+      "type": "calls",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "package.json",
+            "symbol": "./scripts/run-with-log.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "from": "repository",
+      "to": "scripts",
+      "type": "reads",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "README.md",
+            "symbol": "scripts/generate-fixtures.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "from": "repository",
+      "to": "src-styles",
+      "type": "reads",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "CONTRIBUTING.md",
+            "symbol": "src/styles/index.css"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.test.tsx",
+            "symbol": "@testing-library/react"
+          },
+          {
+            "path": "src/App.test.tsx",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@gsap/react"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "gsap"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "lucide-react"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "src/main.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "src/main.tsx",
+            "symbol": "react-dom/client"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-components",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/components/ImageUploader"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/components/ui/SectionHeader"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/components/ui/SliderControl"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/components/ui/ToastViewport"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/components/ui/Toggle"
+          },
+          {
+            "path": "src/main.tsx",
+            "symbol": "@/components/ErrorBoundary"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-config",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/config/palettePresets"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-hooks",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/hooks/useToasts"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-lib",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/lib/colors"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/lib/download"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/lib/files"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/lib/grid"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-services",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.test.tsx",
+            "symbol": "@/services/gridSplitterService"
+          },
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/services/gridSplitterService"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-styles",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/main.tsx",
+            "symbol": "@/styles/index.css"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/App.tsx",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-components",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/ErrorBoundary.test.tsx",
+            "symbol": "@testing-library/react"
+          },
+          {
+            "path": "src/components/ErrorBoundary.test.tsx",
+            "symbol": "@testing-library/user-event"
+          },
+          {
+            "path": "src/components/ErrorBoundary.test.tsx",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/components/ErrorBoundary.tsx",
+            "symbol": "lucide-react"
+          },
+          {
+            "path": "src/components/ErrorBoundary.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "src/components/ImageUploader.test.tsx",
+            "symbol": "@testing-library/react"
+          },
+          {
+            "path": "src/components/ImageUploader.test.tsx",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/components/ImageUploader.tsx",
+            "symbol": "react"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-components",
+      "to": "src-lib",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/ImageUploader.tsx",
+            "symbol": "@/lib/files"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-components",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/ui/ToastViewport.tsx",
+            "symbol": "@/types"
+          },
+          {
+            "path": "src/components/ui/ui.test.tsx",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-config",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/config/palettePresets.ts",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-hooks",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/hooks/useToasts.test.ts",
+            "symbol": "@testing-library/react"
+          },
+          {
+            "path": "src/hooks/useToasts.test.ts",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/hooks/useToasts.ts",
+            "symbol": "react"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-hooks",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/hooks/useToasts.ts",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-lib",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/colors.test.ts",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/lib/download.test.ts",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/lib/files.test.ts",
+            "symbol": "vitest"
+          },
+          {
+            "path": "src/lib/grid.test.ts",
+            "symbol": "vitest"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-lib",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/files.ts",
+            "symbol": "@/types"
+          },
+          {
+            "path": "src/lib/grid.ts",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-services",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/services/gridSplitterService.test.ts",
+            "symbol": "vitest"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-services",
+      "to": "src-lib",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/services/gridSplitterService.ts",
+            "symbol": "@/lib/colors"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-services",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/services/gridSplitterService.test.ts",
+            "symbol": "@/types"
+          },
+          {
+            "path": "src/services/gridSplitterService.ts",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-workers",
+      "to": "src-lib",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/workers/gridSplitter.worker.ts",
+            "symbol": "@/lib/grid"
+          }
+        ]
+      }
+    },
+    {
+      "from": "src-workers",
+      "to": "src-types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/workers/gridSplitter.worker.ts",
+            "symbol": "@/types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "vite-config",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "vite.config.ts",
+            "symbol": "@vitejs/plugin-react"
+          },
+          {
+            "path": "vite.config.ts",
+            "symbol": "@tailwindcss/vite"
+          },
+          {
+            "path": "vite.config.ts",
+            "symbol": "vite"
+          }
+        ]
+      }
+    }
+  ],
+  "flows": [
+    {
+      "trigger": "Tracked reference index.html:/src/main.tsx",
+      "steps": [
+        "index",
+        "src",
+        "src-components",
+        "src-lib",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
+    },
+    {
+      "trigger": "Tracked reference index.html:/src/main.tsx to src-types",
+      "steps": [
+        "index",
+        "src",
+        "src-components",
+        "src-lib",
+        "src-types"
+      ],
+      "outcome": "The verified dependency path reaches src-types through 4 step(s)."
+    },
+    {
+      "trigger": "Tracked reference index.html:/src/main.tsx to external-dependencies",
+      "steps": [
+        "index",
+        "src",
+        "src-services",
+        "src-lib",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
+    },
+    {
+      "trigger": "Tracked reference src/App.tsx:@/components/ImageUploader",
+      "steps": [
+        "src",
+        "src-components",
+        "src-lib",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 3 step(s)."
+    },
+    {
+      "trigger": "Tracked reference src/App.tsx:@/components/ImageUploader to src-types",
+      "steps": [
+        "src",
+        "src-components",
+        "src-lib",
+        "src-types"
+      ],
+      "outcome": "The verified dependency path reaches src-types through 3 step(s)."
+    }
+  ]
+}

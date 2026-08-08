@@ -950,7 +950,7 @@ const App = () => {
                   </div>
                   <ul className="space-y-3 text-sm text-[var(--color-text-secondary)]">
                     <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Toolchain migrado a Bun + Vite 8 + Tailwind v4 + Vitest + OXC.
+                      Toolchain migrado a pnpm + Node.js + Vite 8 + Tailwind v4 + Vitest + OXC.
                     </li>
                     <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
                       Worker dedicado para dividir imágenes sin bloquear la UI principal.

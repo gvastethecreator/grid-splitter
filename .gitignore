@@ -1,6 +1,7 @@
 # Runtime and package manager
 node_modules/
 .bun/
+bun.lock
 bun.lockb
 
 # Build outputs

@@ -1,9 +1,9 @@
 /**
  * Genera imágenes PNG sintéticas para tests de regresión visual.
  *
- * Uso:  bun scripts/generate-fixtures.mjs
+ * Uso:  node scripts/generate-fixtures.mjs
  *
- * Requiere Node/Bun — no usa canvas, escribe PNGs mínimos con data raw.
+ * Requiere Node.js; no usa canvas y escribe PNGs mínimos con data raw.
  */
 
 import { writeFileSync, mkdirSync } from "node:fs";

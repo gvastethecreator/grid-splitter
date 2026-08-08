@@ -40,5 +40,6 @@
     "activityBar.activeBorder": "#0ee1d7",
     "activityBarBadge.foreground": "#000000",
     "activityBarBadge.background": "#0ee1d7"
-  }
+  },
+  "window.title": "d:\\DEV\\grid-splitter"
 }

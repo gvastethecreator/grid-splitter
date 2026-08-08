@@ -5,7 +5,7 @@ import path from "node:path";
 const [label, separator, ...commandParts] = process.argv.slice(2);
 
 if (!label || separator !== "--" || commandParts.length === 0) {
-  console.error("Uso: bun ./scripts/run-with-log.mjs <label> -- <comando>");
+  console.error("Uso: node ./scripts/run-with-log.mjs <label> -- <comando>");
   process.exit(1);
 }
 

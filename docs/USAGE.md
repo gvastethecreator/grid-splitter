@@ -2,28 +2,28 @@
 
 ## Requisitos
 
-- Bun `>= 1.3`
-- Node `>= 20.19` (compatibilidad del ecosistema Vite/Vitest)
+- pnpm `>= 11.20`
+- Node `>= 20.19`
 
 ## Instalación
 
 ```bash
-bun install
+pnpm install
 ```
 
 ## Desarrollo
 
 ```bash
-bun run dev
+pnpm run dev
 ```
 
 ## Validación
 
 ```bash
-bun run check
-bun run test
-bun run coverage
-bun run build
+pnpm run check
+pnpm run test
+pnpm run coverage
+pnpm run build
 ```
 
 ## Flujo funcional
@@ -69,13 +69,13 @@ En `.vscode/tasks.json` se incluyen:
 
 No hace falta instalarlo globalmente para el flujo normal del proyecto, porque los scripts usan el binario local desde `node_modules/.bin`.
 
-### `bun run check` falla por formato
+### `pnpm run check` falla por formato
 
 Ejecuta:
 
 ```bash
-bun run format
-bun run check
+pnpm run format
+pnpm run check
 ```
 
 ### Quiero abrir el reporte de cobertura
