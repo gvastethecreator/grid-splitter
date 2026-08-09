@@ -37,39 +37,38 @@
     "format:check": "node ./scripts/run-with-log.mjs format-check -- oxfmt . --check",
     "typecheck": "node ./scripts/run-with-log.mjs typecheck -- tsc --noEmit -p tsconfig.json",
     "test": "node ./scripts/run-with-log.mjs test -- vitest run",
-    "test:watch": "vitest",
+    "test:watch": "vp test",
     "coverage": "node ./scripts/run-with-log.mjs coverage -- vitest run --coverage",
+    "fixtures": "node ./scripts/generate-fixtures.mjs",
+    "check:deadcode": "knip",
     "ci": "pnpm run check && pnpm run coverage && pnpm run build"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "gsap": "^3.15.0",
-    "lucide-react": "^1.17.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.0",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.1",
-    "@types/node": "^25.9.1",
-    "@types/react": "^19.2.16",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.2",
-    "@vitest/coverage-v8": "^4.1.8",
-    "jsdom": "^29.1.1",
-    "oxfmt": "^0.45.0",
-    "oxlint": "^1.68.0",
-    "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.16",
-    "vite-plus": "^0.1.24",
-    "vitest": "^4.1.8"
+    "@testing-library/user-event": "^14.6.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/coverage-v8": "catalog:",
+    "jsdom": "^30.0.1",
+    "knip": "^6.32.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
-    "node": ">=20.19.0",
-    "pnpm": ">=11.20.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+    "pnpm": ">=11.21.0"
   },
-  "packageManager": "pnpm@11.20.0"
+  "packageManager": "pnpm@11.21.0"
 }

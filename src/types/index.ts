@@ -16,7 +16,7 @@ export interface WorkerProcessedImage {
   reductionPercentage: number;
 }
 
-export interface DetectedLayout {
+interface DetectedLayout {
   rows: number;
   cols: number;
 }
@@ -57,13 +57,14 @@ export interface SplitOptions {
 }
 
 export interface MainMessage {
+  requestId: number;
   imageBitmap: ImageBitmap;
   options: SplitOptions;
 }
 
 export type WorkerMessage =
-  | { type: "SUCCESS"; payload: WorkerProcessResult }
-  | { type: "ERROR"; payload: string };
+  | { requestId: number; type: "SUCCESS"; payload: WorkerProcessResult }
+  | { requestId: number; type: "ERROR"; payload: string };
 
 export interface ToastMessage {
   id: number;

@@ -1,30 +1,10 @@
 // @vitest-environment jsdom
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import App from "@/App";
 import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
-
-vi.mock("@gsap/react", () => ({
-  useGSAP: (callback: () => void) => callback(),
-}));
-
-vi.mock("gsap", () => ({
-  default: {
-    fromTo: vi.fn(),
-    matchMedia: () => ({
-      add: (
-        _queries: unknown,
-        callback: (context: { conditions: { reduceMotion: boolean } }) => void,
-      ) => {
-        callback({ conditions: { reduceMotion: true } });
-      },
-      revert: vi.fn(),
-    }),
-    registerPlugin: vi.fn(),
-  },
-}));
 
 vi.mock("@/services/gridSplitterService", () => ({
   extractDominantColors: vi.fn(),

@@ -1,8 +1,5 @@
 # Runtime and package manager
 node_modules/
-.bun/
-bun.lock
-bun.lockb
 
 # Build outputs
 dist/
@@ -11,12 +8,15 @@ coverage/
 .vite/
 .cache/
 .turbo/
+.local/
+.scratch/
+playwright-report/
+test-results/
 *.tsbuildinfo
 
 # Environment files
 .env
 .env.*
-!.env.example
 *.local
 
 # Logs
@@ -28,7 +28,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-.bun-debug.log*
 
 # Editor directories and files
 .vscode/*

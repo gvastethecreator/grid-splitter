@@ -1,29 +1,35 @@
 // @vitest-environment jsdom
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
-import type { WorkerMessage } from "@/types";
+import type { MainMessage, WorkerMessage } from "@/types";
 
-let nextWorkerMessage: WorkerMessage;
+let nextWorkerMessage: Omit<WorkerMessage, "requestId">;
+let autoRespond = true;
+let postedMessages: MainMessage[] = [];
 
 class MockWorker {
-  private listeners = new Set<(event: MessageEvent<WorkerMessage>) => void>();
+  private static listeners = new Set<(event: MessageEvent<WorkerMessage>) => void>();
 
-  addEventListener(_type: "message", listener: (event: MessageEvent<WorkerMessage>) => void) {
-    this.listeners.add(listener);
+  addEventListener(type: string, listener: (event: MessageEvent<WorkerMessage>) => void) {
+    if (type === "message") MockWorker.listeners.add(listener);
   }
 
-  removeEventListener(_type: "message", listener: (event: MessageEvent<WorkerMessage>) => void) {
-    this.listeners.delete(listener);
+  removeEventListener(type: string, listener: (event: MessageEvent<WorkerMessage>) => void) {
+    if (type === "message") MockWorker.listeners.delete(listener);
   }
 
-  postMessage() {
+  static emit(message: WorkerMessage) {
+    const event = { data: message } as MessageEvent<WorkerMessage>;
+    for (const listener of MockWorker.listeners) listener(event);
+  }
+
+  postMessage(message: MainMessage) {
+    postedMessages.push(message);
+    if (!autoRespond) return;
     queueMicrotask(() => {
-      const event = { data: nextWorkerMessage } as MessageEvent<WorkerMessage>;
-      for (const listener of this.listeners) {
-        listener(event);
-      }
+      MockWorker.emit({ ...nextWorkerMessage, requestId: message.requestId } as WorkerMessage);
     });
   }
 }
@@ -32,6 +38,8 @@ const createElement = document.createElement.bind(document);
 
 describe("gridSplitterService", () => {
   beforeEach(() => {
+    autoRespond = true;
+    postedMessages = [];
     vi.stubGlobal("Worker", MockWorker);
     vi.stubGlobal(
       "createImageBitmap",
@@ -117,6 +125,46 @@ describe("gridSplitterService", () => {
         threshold: 30,
       }),
     ).rejects.toThrow("worker failed");
+  });
+
+  it("correlates concurrent responses by request id", async () => {
+    autoRespond = false;
+    const options = {
+      autoDetect: false,
+      bgRemoveColor: "#00ff00",
+      bgRemoveEnabled: false,
+      bgRemoveSmoothness: 15,
+      bgRemoveSpill: 20,
+      bgRemoveTolerance: 25,
+      cols: 2,
+      padding: 0,
+      pixelSnappingColors: 16,
+      pixelSnappingEnabled: false,
+      pixelSnappingPalette: undefined,
+      pixelSnappingQuantize: true,
+      pixelSnappingSize: 64,
+      rows: 2,
+      threshold: 30,
+    };
+    const first = splitImageGridInWorker(new File(["first"], "first.png"), options);
+    const second = splitImageGridInWorker(new File(["second"], "second.png"), options);
+
+    await vi.waitFor(() => expect(postedMessages).toHaveLength(2));
+    const firstId = postedMessages[0]!.requestId;
+    const secondId = postedMessages[1]!.requestId;
+    MockWorker.emit({
+      requestId: secondId,
+      type: "SUCCESS",
+      payload: { detectedLayout: { cols: 4, rows: 4 }, images: [] },
+    });
+    MockWorker.emit({
+      requestId: firstId,
+      type: "SUCCESS",
+      payload: { detectedLayout: { cols: 2, rows: 2 }, images: [] },
+    });
+
+    await expect(first).resolves.toMatchObject({ detectedLayout: { cols: 2, rows: 2 } });
+    await expect(second).resolves.toMatchObject({ detectedLayout: { cols: 4, rows: 4 } });
   });
 
   it("extracts dominant colors from a small sampled canvas", () => {

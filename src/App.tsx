@@ -1,5 +1,3 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import {
   AlertCircle,
   Download,
@@ -41,8 +39,6 @@ import { getAssetCount } from "@/lib/grid";
 import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
 import { ProcessingStatus, type ProcessedImage, type SplitOptions } from "@/types";
 
-gsap.registerPlugin(useGSAP);
-
 const DEFAULT_ROWS = 3;
 const DEFAULT_COLS = 3;
 const DEFAULT_BG_COLOR = "#00ff00";
@@ -59,6 +55,7 @@ const App = () => {
   const shellRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const processingRevisionRef = useRef(0);
 
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
@@ -150,57 +147,49 @@ const App = () => {
     ],
   );
 
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
-      media.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-        },
-        ({ conditions }) => {
-          const duration = conditions?.reduceMotion ? 0 : 0.55;
+  useEffect(() => {
+    const root = shellRef.current;
+    if (!root) {
+      return;
+    }
 
-          if (!originalFile) {
-            gsap.fromTo(
-              heroRef.current,
-              { autoAlpha: 0, y: 16 },
-              { autoAlpha: 1, duration, ease: "power2.out", y: 0 },
-            );
-            return;
-          }
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const duration = reduceMotion ? 0 : 550;
+    const targets = originalFile
+      ? [
+          ...root.querySelectorAll<HTMLElement>('[data-animate="sidebar"]'),
+          ...root.querySelectorAll<HTMLElement>('[data-animate="preview"]'),
+          ...root.querySelectorAll<HTMLElement>('[data-animate="card"]'),
+        ]
+      : heroRef.current
+        ? [heroRef.current]
+        : [];
+    const animations = targets.flatMap((element, index) => {
+      if (typeof element.animate !== "function") {
+        return [];
+      }
 
-          gsap.fromTo(
-            '[data-animate="sidebar"]',
-            { autoAlpha: 0, x: -20 },
-            { autoAlpha: 1, duration, ease: "power2.out", x: 0 },
-          );
-          gsap.fromTo(
-            '[data-animate="preview"]',
-            { autoAlpha: 0, x: 20 },
-            { autoAlpha: 1, duration, ease: "power2.out", x: 0 },
-          );
-          gsap.fromTo(
-            '[data-animate="card"]',
-            { autoAlpha: 0, y: 16 },
-            {
-              autoAlpha: 1,
-              duration: duration * 0.85,
-              ease: "power2.out",
-              stagger: conditions?.reduceMotion ? 0 : 0.04,
-              y: 0,
-            },
-          );
-        },
-      );
+      const isPreview = element.dataset.animate === "preview";
+      const isSidebar = element.dataset.animate === "sidebar";
+      const translate = isPreview ? 20 : isSidebar ? -20 : 0;
+      return [
+        element.animate(
+          [
+            { opacity: 0, transform: `translate(${translate}px, ${translate ? 0 : 16}px)` },
+            { opacity: 1, transform: "translate(0, 0)" },
+          ],
+          {
+            delay: reduceMotion ? 0 : index * 40,
+            duration,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "both",
+          },
+        ),
+      ];
+    });
 
-      return () => media.revert();
-    },
-    {
-      dependencies: [Boolean(originalFile), slices.length],
-      revertOnUpdate: true,
-      scope: shellRef,
-    },
-  );
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [originalFile, slices.length]);
 
   useEffect(() => {
     if (!originalFile) {
@@ -271,10 +260,15 @@ const App = () => {
       return;
     }
 
+    const revision = ++processingRevisionRef.current;
     setStatus(ProcessingStatus.PROCESSING);
 
     try {
       const result = await splitImageGridInWorker(originalFile, processingOptions);
+      if (revision !== processingRevisionRef.current) {
+        revokeSliceUrls(result.images);
+        return;
+      }
       setSlices((current) => {
         revokeSliceUrls(current);
         return result.images;
@@ -296,6 +290,9 @@ const App = () => {
 
       setStatus(ProcessingStatus.COMPLETED);
     } catch (error) {
+      if (revision !== processingRevisionRef.current) {
+        return;
+      }
       console.error(error);
       setStatus(ProcessingStatus.ERROR);
       addToast("error", "Hubo un problema al procesar la imagen.");
@@ -311,7 +308,10 @@ const App = () => {
       void processImage();
     }, 140);
 
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      window.clearTimeout(timeoutId);
+      processingRevisionRef.current += 1;
+    };
   }, [originalFile, processImage]);
 
   const handleCanvasClick = (event: MouseEvent<HTMLCanvasElement>) => {
@@ -381,6 +381,7 @@ const App = () => {
   };
 
   const resetState = () => {
+    processingRevisionRef.current += 1;
     setOriginalFile(null);
     setSourceImage(null);
     setStatus(ProcessingStatus.IDLE);
@@ -513,6 +514,7 @@ const App = () => {
             <span
               aria-live="polite"
               className="status-pill inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)]"
+              role="status"
             >
               <span
                 className={`h-2 w-2 rounded-full ${

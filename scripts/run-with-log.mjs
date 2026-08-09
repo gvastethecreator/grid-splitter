@@ -10,6 +10,11 @@ if (!label || separator !== "--" || commandParts.length === 0) {
 }
 
 const command = commandParts.join(" ");
+const pnpmCli = process.env.npm_execpath;
+if (!pnpmCli) {
+  console.error("No se pudo resolver el ejecutable pnpm de este script.");
+  process.exit(1);
+}
 const start = new Date();
 const timestamp = start.toISOString().replace(/[:.]/g, "-");
 const logsDir = path.resolve(process.cwd(), "logs");
@@ -35,10 +40,10 @@ const header = [
 
 process.stdout.write(`${header}\n`);
 
-const child = spawn(command, {
+const child = spawn(process.execPath, [pnpmCli, "exec", ...commandParts], {
   cwd: process.cwd(),
   env: process.env,
-  shell: true,
+  shell: false,
   stdio: ["inherit", "pipe", "pipe"],
 });
 

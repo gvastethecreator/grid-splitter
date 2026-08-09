@@ -1,7 +1,7 @@
 {
-  "current_commit": "5322f8233f47cc3ba58d579cc06d5bcf88905005",
+  "current_commit": "b566e9de055cc6c15c33ccdb14e5d61acb019575",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-08T11:55:19Z",
+  "generated_at": "2026-08-09T17:07:58Z",
   "scanned_scope": [
     "."
   ],
@@ -11,6 +11,7 @@
     ".hg",
     ".next",
     ".nuxt",
+    ".scratch",
     ".svn",
     ".turbo",
     ".venv",
@@ -32,37 +33,37 @@
       "id": ".",
       "path": ".",
       "file_count": 11,
-      "fingerprint": "6a14a1f0bfe275b2ad32de9f2436221886efb0750bb5208bf2ef125d4679b109"
+      "fingerprint": "3dc1f47d658b197bc11577238684c3cae0f57ed6970ba24c20245a0aa715a2dd"
     },
     {
       "id": ".vscode",
       "path": ".vscode",
       "file_count": 2,
-      "fingerprint": "4a0846ccdf05d3bb494f2c1e8796b6f1a9f017449fdb4d337e59bffbefa836df"
+      "fingerprint": "b2888592375b6184aa40787a7895c123babd42e6b05f1b884295f10f9a4aa7dd"
     },
     {
       "id": "docs",
       "path": "docs",
       "file_count": 6,
-      "fingerprint": "1c2b61076b0667d6b3de7544168442c790d31923d0072d111f6a98674657f431"
+      "fingerprint": "e51e1283a6d6375468704949d667480044f8abf0fa796fce4516be7bb08f216f"
     },
     {
       "id": "logs",
       "path": "logs",
       "file_count": 1,
-      "fingerprint": "922604c9b75c48d1bf1707b93cf64d32af51c2a50ecb3580090061530be76542"
+      "fingerprint": "4f1fa48926641c53daea99794f62944fe9d490a821eef5ae40b04451649fa136"
     },
     {
       "id": "scripts",
       "path": "scripts",
       "file_count": 2,
-      "fingerprint": "ec5f95ec9f3ee8ce7d175918ee60cc85b0ac13feb2ab8ca7292033c863be51aa"
+      "fingerprint": "9c3ee6bbef813954346f039d815e2c77cd490a28a4ceace9b10f5fda499a84b5"
     },
     {
       "id": "src",
       "path": "src",
       "file_count": 36,
-      "fingerprint": "4e91d378b1efeb46cb29319accad249423e67144f60d42fcb180748a2fed5e28"
+      "fingerprint": "aa6bb0be4d88d2f29dcd5573125163c637afe6037fea8dc554e85d6c360791bb"
     }
   ]
 }

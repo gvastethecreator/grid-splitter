@@ -303,9 +303,7 @@ const quantizeCanvasColors = (
       },
     );
     const targetColorCount = Math.min(colorCount, uniquePixels.length);
-    const centroids: RgbTuple[] = [
-      uniquePixels[Math.floor(Math.random() * uniquePixels.length)] ?? [0, 0, 0],
-    ];
+    const centroids: RgbTuple[] = [uniquePixels[0] ?? [0, 0, 0]];
 
     while (centroids.length < targetColorCount) {
       let bestCandidate: RgbTuple | null = null;
@@ -313,9 +311,8 @@ const quantizeCanvasColors = (
       const sampleSize = Math.min(uniquePixels.length, 1000);
 
       for (let index = 0; index < sampleSize; index += 1) {
-        const candidate = uniquePixels[Math.floor(Math.random() * uniquePixels.length)] ?? [
-          0, 0, 0,
-        ];
+        const candidateIndex = Math.floor((index * uniquePixels.length) / sampleSize);
+        const candidate = uniquePixels[candidateIndex] ?? [0, 0, 0];
         let minDistance = Number.POSITIVE_INFINITY;
 
         for (const centroid of centroids) {
@@ -669,13 +666,18 @@ const processGrid = async (
 };
 
 workerScope.onmessage = async (event: MessageEvent<MainMessage>) => {
-  const { imageBitmap, options } = event.data;
+  const { imageBitmap, options, requestId } = event.data;
 
   try {
     const result = await processGrid(imageBitmap, options);
-    workerScope.postMessage({ type: "SUCCESS", payload: result } satisfies WorkerMessage);
+    workerScope.postMessage({
+      requestId,
+      type: "SUCCESS",
+      payload: result,
+    } satisfies WorkerMessage);
   } catch (error) {
     workerScope.postMessage({
+      requestId,
       type: "ERROR",
       payload: error instanceof Error ? error.message : "Error procesando la imagen.",
     } satisfies WorkerMessage);

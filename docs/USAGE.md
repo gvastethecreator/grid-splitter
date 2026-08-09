@@ -3,7 +3,7 @@
 ## Requisitos
 
 - pnpm `>= 11.20`
-- Node `>= 20.19`
+- Node `24.15.0` recomendado (`.node-version`)
 
 ## Instalación
 
@@ -24,6 +24,7 @@ pnpm run check
 pnpm run test
 pnpm run coverage
 pnpm run build
+pnpm run check:deadcode
 ```
 
 ## Flujo funcional
@@ -62,6 +63,8 @@ En `.vscode/tasks.json` se incluyen:
 - `🧠 typecheck`
 - `🧪 test`
 - `📊 coverage`
+- `🧹 Dead code`
+- `🚦 CI`
 
 ## Troubleshooting rápido
 
