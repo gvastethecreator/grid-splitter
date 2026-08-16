@@ -6,8 +6,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite-plus";
 
 const rootDir = fileURLToPath(new URL(".", import.meta.url));
+const repoSlug = "grid-splitter";
+const isPagesBuild = process.env.GITHUB_PAGES === "true";
 
 export default defineConfig({
+  base: isPagesBuild ? `/${repoSlug}/` : "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

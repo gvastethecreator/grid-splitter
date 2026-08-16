@@ -11,7 +11,7 @@ describe("file helpers", () => {
   it("rejects unsupported formats", () => {
     const file = new File(["123"], "notes.txt", { type: "text/plain" });
     expect(validateImageFile(file)).toEqual({
-      reason: "Solo se permiten archivos JPG, PNG o WEBP.",
+      reason: "Only JPG, PNG, and WEBP files are supported.",
       valid: false,
     });
   });
@@ -22,7 +22,7 @@ describe("file helpers", () => {
     });
 
     expect(validateImageFile(file)).toEqual({
-      reason: "La imagen supera el límite de 10 MB.",
+      reason: "The image exceeds the 10 MB limit.",
       valid: false,
     });
   });

@@ -40,11 +40,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           </div>
 
           <h1 className="mb-2 text-xl font-semibold text-[var(--color-text-primary)]">
-            Algo salió mal
+            Something went wrong
           </h1>
           <p className="mb-6 text-sm text-[var(--color-text-secondary)]">
-            La aplicación encontró un error inesperado. Puedes intentar recargar o reiniciar la
-            sesión.
+            The application hit an unexpected error. Try again or reload the page.
           </p>
 
           <pre className="mb-6 max-h-32 overflow-auto rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] p-4 text-left font-mono text-xs text-[var(--color-text-muted)]">
@@ -58,14 +57,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               type="button"
             >
               <RotateCcw className="h-4 w-4" />
-              Reintentar
+              Try again
             </button>
             <button
               className="inline-flex items-center gap-2 rounded-2xl border border-[var(--color-border-soft)] bg-[linear-gradient(180deg,#f4f4f5,#d9dae0)] px-5 py-3 text-sm font-semibold text-black transition hover:translate-y-[-1px]"
               onClick={() => window.location.reload()}
               type="button"
             >
-              Recargar página
+              Reload page
             </button>
           </div>
         </div>

@@ -12,21 +12,21 @@ import type { ToastMessage } from "@/types";
 
 describe("SectionHeader", () => {
   it("renders label text", () => {
-    render(<SectionHeader label="Grilla" />);
-    expect(screen.getByText("Grilla")).toBeInTheDocument();
+    render(<SectionHeader label="Grid" />);
+    expect(screen.getByText("Grid")).toBeInTheDocument();
   });
 
   it("renders optional icon", () => {
     const MockIcon = (props: Record<string, unknown>) => <svg data-testid="icon" {...props} />;
-    render(<SectionHeader icon={MockIcon} label="Fuente" />);
+    render(<SectionHeader icon={MockIcon} label="Source" />);
     expect(screen.getByTestId("icon")).toBeInTheDocument();
   });
 });
 
 describe("SliderControl", () => {
   it("renders label and current value", () => {
-    render(<SliderControl label="Filas" max={10} min={1} onChange={vi.fn()} value={4} />);
-    expect(screen.getByText("Filas")).toBeInTheDocument();
+    render(<SliderControl label="Rows" max={10} min={1} onChange={vi.fn()} value={4} />);
+    expect(screen.getByText("Rows")).toBeInTheDocument();
     expect(screen.getByText("4")).toBeInTheDocument();
   });
 
@@ -50,8 +50,8 @@ describe("SliderControl", () => {
 
 describe("Toggle", () => {
   it("is accessible via aria-label and aria-pressed", () => {
-    render(<Toggle checked={false} label="Activar" onChange={vi.fn()} />);
-    const button = screen.getByRole("button", { name: "Activar" });
+    render(<Toggle checked={false} label="Enable" onChange={vi.fn()} />);
+    const button = screen.getByRole("button", { name: "Enable" });
     expect(button).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -59,15 +59,15 @@ describe("Toggle", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
 
-    render(<Toggle checked={false} label="Activar" onChange={onChange} />);
-    await user.click(screen.getByRole("button", { name: "Activar" }));
+    render(<Toggle checked={false} label="Enable" onChange={onChange} />);
+    await user.click(screen.getByRole("button", { name: "Enable" }));
 
     expect(onChange).toHaveBeenCalledWith(true);
   });
 
   it("shows pressed state when checked", () => {
-    render(<Toggle checked label="Activar" onChange={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Activar" })).toHaveAttribute("aria-pressed", "true");
+    render(<Toggle checked label="Enable" onChange={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Enable" })).toHaveAttribute("aria-pressed", "true");
   });
 });
 
@@ -80,19 +80,19 @@ describe("ToastViewport", () => {
 
   it("renders each toast with its message", () => {
     const toasts: ToastMessage[] = [
-      { id: 1, type: "success", message: "¡Listo!" },
-      { id: 2, type: "error", message: "Falló algo" },
+      { id: 1, type: "success", message: "Ready" },
+      { id: 2, type: "error", message: "Something failed" },
     ];
 
     render(<ToastViewport toasts={toasts} />);
-    expect(screen.getByText("¡Listo!")).toBeInTheDocument();
-    expect(screen.getByText("Falló algo")).toBeInTheDocument();
+    expect(screen.getByText("Ready")).toBeInTheDocument();
+    expect(screen.getByText("Something failed")).toBeInTheDocument();
   });
 
   it("uses different icons for different toast types", () => {
     const toasts: ToastMessage[] = [
       { id: 1, type: "magic", message: "Detectado" },
-      { id: 2, type: "info", message: "Procesando" },
+      { id: 2, type: "info", message: "Processing" },
     ];
 
     const { container } = render(<ToastViewport toasts={toasts} />);

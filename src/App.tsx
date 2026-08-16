@@ -217,7 +217,7 @@ const App = () => {
       }
 
       setStatus(ProcessingStatus.ERROR);
-      addToast("error", "No se pudo cargar la imagen seleccionada.");
+      addToast("error", "The selected image could not be loaded.");
     };
 
     image.src = objectUrl;
@@ -280,7 +280,7 @@ const App = () => {
           setCols(result.detectedLayout.cols);
           addToast(
             "magic",
-            `Grilla detectada automáticamente: ${result.detectedLayout.rows}×${result.detectedLayout.cols}.`,
+            `Grid detected automatically: ${result.detectedLayout.rows}×${result.detectedLayout.cols}.`,
           );
         }
         setShouldAutoDetect(false);
@@ -295,7 +295,7 @@ const App = () => {
       }
       console.error(error);
       setStatus(ProcessingStatus.ERROR);
-      addToast("error", "Hubo un problema al procesar la imagen.");
+      addToast("error", "The image could not be processed.");
     }
   }, [addToast, cols, originalFile, processingOptions, rows]);
 
@@ -335,7 +335,7 @@ const App = () => {
     setBgRemoveColor(pickedColor);
     setBgRemoveEnabled(true);
     setIsPickingColor(false);
-    addToast("success", `Color capturado: ${pickedColor}.`);
+    addToast("success", `Color sampled: ${pickedColor}.`);
   };
 
   const handlePaletteSelect = (paletteName: string, colors: string[]) => {
@@ -365,7 +365,7 @@ const App = () => {
       return;
     }
 
-    addToast("info", `Preparando ${slices.length} assets para descargar.`);
+    addToast("info", `Preparing ${slices.length} assets for download.`);
     slices.forEach((slice, index) => {
       window.setTimeout(() => {
         handleDownload(slice.dataUrl, slice.id);
@@ -411,17 +411,17 @@ const App = () => {
 
   const statusLabel =
     status === ProcessingStatus.COMPLETED
-      ? "Listo"
+      ? "Ready"
       : status === ProcessingStatus.PROCESSING
-        ? "Procesando"
+        ? "Processing"
         : status === ProcessingStatus.ERROR
-          ? "Con error"
-          : "En espera";
+          ? "Error"
+          : "Waiting";
 
   const assetCount = getAssetCount(rows, cols);
   const fileDimensions = sourceImage
     ? `${sourceImage.naturalWidth} × ${sourceImage.naturalHeight} px`
-    : "Sin imagen";
+    : "No image";
   const selectedPalettePreview =
     selectedPaletteName === "Auto" ? imagePalette : (pixelSnappingPalette ?? []);
 
@@ -429,7 +429,7 @@ const App = () => {
     return (
       <div className="app-shell flex items-center justify-center px-6 py-12" ref={shellRef}>
         <a className="skip-link" href="#main-content">
-          Saltar al contenido
+          Skip to content
         </a>
         <ToastViewport toasts={toasts} />
         <div className="hero-glow mx-auto w-full max-w-4xl" id="main-content" ref={heroRef}>
@@ -443,12 +443,11 @@ const App = () => {
                   Grid Splitter Studio
                 </p>
                 <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-text-primary)] md:text-5xl">
-                  Divide collages en assets limpios, rápidos y listos para exportar.
+                  Turn image grids into clean, export-ready assets.
                 </h1>
                 <p className="mx-auto max-w-2xl text-sm leading-7 text-[var(--color-text-secondary)] md:text-base">
-                  La app detecta la grilla, limpia bordes, permite chroma key y aplica un modo
-                  pixel-art sin alterar el diseño base del proyecto. Ahora sí, con toolchain moderno
-                  y sin duct tape invisible.
+                  Detect the grid, trim borders, remove flat backgrounds, and shape pixel-ready
+                  output without sending the source image anywhere.
                 </p>
               </div>
             </div>
@@ -460,9 +459,9 @@ const App = () => {
 
             <div className="mt-8 grid gap-3 text-left md:grid-cols-3">
               {[
-                { icon: Grid3X3, label: "Auto-detección", value: "Grillas variables" },
-                { icon: Eraser, label: "Chroma Key", value: "Limpieza puntual" },
-                { icon: Monitor, label: "Pixel Snapping", value: "Modo retro controlado" },
+                { icon: Grid3X3, label: "Auto-detection", value: "Variable grids" },
+                { icon: Eraser, label: "Chroma Key", value: "Targeted cleanup" },
+                { icon: Monitor, label: "Pixel Snapping", value: "Controlled retro output" },
               ].map(({ icon: Icon, label, value }) => (
                 <div className="surface-card fade-up rounded-2xl px-4 py-4" key={label}>
                   <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] text-[var(--color-accent)]">
@@ -482,12 +481,12 @@ const App = () => {
   return (
     <div className="app-shell" ref={shellRef}>
       <a className="skip-link" href="#preview-section">
-        Saltar a la vista previa
+        Skip to preview
       </a>
       <ToastViewport toasts={toasts} />
 
       <header
-        aria-label="Barra principal"
+        aria-label="Main toolbar"
         className="sticky top-0 z-30 border-b border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-app-bg)_92%,transparent)] backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-[1800px] items-center justify-between px-6 py-4 xl:px-8">
@@ -533,7 +532,7 @@ const App = () => {
             <button
               className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]"
               onClick={resetState}
-              title="Cerrar imagen"
+              title="Close image"
               type="button"
             >
               <X className="h-4 w-4" />
@@ -544,7 +543,7 @@ const App = () => {
 
       <main className="mx-auto flex max-w-[1800px] flex-col gap-6 px-6 py-6 xl:flex-row xl:px-8">
         <aside
-          aria-label="Controles de configuración"
+          aria-label="Settings"
           className="w-full max-w-[420px] shrink-0 xl:sticky xl:top-24 xl:h-[calc(100vh-7rem)]"
           data-animate="sidebar"
         >
@@ -552,7 +551,7 @@ const App = () => {
             <div className="custom-scrollbar flex-1 space-y-8 overflow-y-auto px-5 py-5 md:px-6 md:py-6">
               <section>
                 <div className="mb-4 flex items-center justify-between">
-                  <SectionHeader icon={ImageIcon} label="Fuente" />
+                  <SectionHeader icon={ImageIcon} label="Source" />
                   {isPickingColor ? (
                     <span className="metric-pill rounded-full px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-primary)]">
                       Pixel Pick
@@ -582,17 +581,17 @@ const App = () => {
               </section>
 
               <section>
-                <SectionHeader icon={Grid3X3} label="Grilla" />
+                <SectionHeader icon={Grid3X3} label="Grid" />
                 <div className="control-card rounded-3xl p-5">
                   <SliderControl
-                    label="Filas"
+                    label="Rows"
                     max={6}
                     min={1}
                     onChange={(value) => handleManualGridChange(setRows, value)}
                     value={rows}
                   />
                   <SliderControl
-                    label="Columnas"
+                    label="Columns"
                     max={6}
                     min={1}
                     onChange={(value) => handleManualGridChange(setCols, value)}
@@ -602,7 +601,7 @@ const App = () => {
               </section>
 
               <section>
-                <SectionHeader icon={Scissors} label="Procesado" />
+                <SectionHeader icon={Scissors} label="Processing" />
                 <div className="control-card rounded-3xl p-5">
                   <SliderControl
                     label="Auto Crop"
@@ -628,7 +627,7 @@ const App = () => {
                   <SectionHeader icon={Monitor} label="Pixel Snapping" />
                   <Toggle
                     checked={pixelSnappingEnabled}
-                    label="Activar Pixel Snapping"
+                    label="Enable Pixel Snapping"
                     onChange={setPixelSnappingEnabled}
                   />
                 </div>
@@ -636,7 +635,7 @@ const App = () => {
                 {pixelSnappingEnabled ? (
                   <div className="control-card rounded-3xl p-5">
                     <SliderControl
-                      label="Resolución"
+                      label="Resolution"
                       max={1024}
                       min={16}
                       onChange={setPixelSnappingSize}
@@ -647,7 +646,7 @@ const App = () => {
                     <div className="mt-6 border-t border-[var(--color-border-soft)] pt-5">
                       <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
                         <Palette className="h-3.5 w-3.5" />
-                        <span>Paletas</span>
+                        <span>Palettes</span>
                       </div>
 
                       <div className="grid max-h-56 grid-cols-4 gap-2 overflow-y-auto pr-1">
@@ -686,17 +685,17 @@ const App = () => {
                         <div className="mt-5 space-y-4 border-t border-[var(--color-border-soft)] pt-5">
                           <div className="flex items-center justify-between">
                             <span className="text-sm text-[var(--color-text-secondary)]">
-                              Cuantización automática
+                              Automatic quantization
                             </span>
                             <Toggle
                               checked={pixelSnappingQuantize}
-                              label="Cuantización automática"
+                              label="Automatic quantization"
                               onChange={setPixelSnappingQuantize}
                             />
                           </div>
                           {pixelSnappingQuantize ? (
                             <SliderControl
-                              label="Colores máximos"
+                              label="Maximum colors"
                               max={256}
                               min={2}
                               onChange={setPixelSnappingColors}
@@ -738,14 +737,14 @@ const App = () => {
                           setBgRemoveEnabled(true);
                         }
                       }}
-                      title="Tomar color del canvas"
+                      title="Sample color from canvas"
                       type="button"
                     >
                       <Pipette className="h-4 w-4" />
                     </button>
                     <Toggle
                       checked={bgRemoveEnabled}
-                      label="Activar chroma key"
+                      label="Enable chroma key"
                       onChange={setBgRemoveEnabled}
                     />
                   </div>
@@ -756,10 +755,10 @@ const App = () => {
                     <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-panel)] px-4 py-3">
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-                          Color objetivo
+                          Target color
                         </p>
                         <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                          Usa el picker o escribe el valor HEX.
+                          Use the picker or enter a HEX value.
                         </p>
                       </div>
                       <div className="flex items-center gap-2 rounded-full border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] px-3 py-2">
@@ -767,6 +766,7 @@ const App = () => {
                           #
                         </span>
                         <input
+                          aria-label="Chroma key target color"
                           className="w-20 bg-transparent font-mono text-sm uppercase text-[var(--color-text-primary)] outline-none"
                           maxLength={7}
                           onChange={handleColorInput}
@@ -783,11 +783,12 @@ const App = () => {
                     {imagePalette.length > 0 ? (
                       <div className="mb-5">
                         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-                          Paleta detectada
+                          Detected palette
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {imagePalette.map((color) => (
                             <button
+                              aria-label={`Use ${color.toUpperCase()} as chroma key color`}
                               className={`h-8 w-8 rounded-full border transition ${
                                 bgRemoveColor.toLowerCase() === color.toLowerCase()
                                   ? "scale-110 border-[var(--color-accent-strong)]"
@@ -804,7 +805,7 @@ const App = () => {
                     ) : null}
 
                     <SliderControl
-                      label="Tolerancia"
+                      label="Tolerance"
                       max={100}
                       min={0}
                       onChange={setBgRemoveTolerance}
@@ -812,7 +813,7 @@ const App = () => {
                       value={bgRemoveTolerance}
                     />
                     <SliderControl
-                      label="Suavizado"
+                      label="Smoothing"
                       max={100}
                       min={0}
                       onChange={setBgRemoveSmoothness}
@@ -820,7 +821,7 @@ const App = () => {
                       value={bgRemoveSmoothness}
                     />
                     <SliderControl
-                      label="Eliminar spill"
+                      label="Spill removal"
                       max={100}
                       min={0}
                       onChange={setBgRemoveSpill}
@@ -844,14 +845,14 @@ const App = () => {
                 ) : (
                   <Download className="h-5 w-5" />
                 )}
-                Exportar {assetCount} assets
+                Export {assetCount} assets
               </button>
             </div>
           </div>
         </aside>
 
         <section
-          aria-label="Vista previa de assets"
+          aria-label="Asset preview"
           className="min-h-[60vh] flex-1"
           data-animate="preview"
           id="preview-section"
@@ -859,13 +860,12 @@ const App = () => {
           <div className="surface-panel h-full rounded-[28px] p-5 md:p-6">
             <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <SectionHeader icon={LayoutGrid} label="Vista previa" />
+                <SectionHeader icon={LayoutGrid} label="Preview" />
                 <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-text-primary)]">
-                  Output listo para exportar
+                  Output ready to export
                 </h2>
                 <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                  Cada tarjeta descarga su asset individual. El lote completo también deja log al
-                  ejecutar scripts del proyecto.
+                  Download one slice from its card, or export the full batch from the controls.
                 </p>
               </div>
 
@@ -943,22 +943,22 @@ const App = () => {
                     <Wand2 className="h-5 w-5 text-[var(--color-accent)]" />
                     <div>
                       <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                        Resumen rápido
+                        Quick read
                       </h3>
                       <p className="text-sm text-[var(--color-text-secondary)]">
-                        Auditoría y UX ya aterrizadas.
+                        Local processing, visible results.
                       </p>
                     </div>
                   </div>
                   <ul className="space-y-3 text-sm text-[var(--color-text-secondary)]">
                     <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Toolchain migrado a pnpm + Node.js + Vite 8 + Tailwind v4 + Vitest + OXC.
+                      Runs entirely in your browser. Source images never leave the device.
                     </li>
                     <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Worker dedicado para dividir imágenes sin bloquear la UI principal.
+                      A dedicated worker slices images without blocking the interface.
                     </li>
                     <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Logs automáticos por script para depurar build, lint, tests y coverage.
+                      Manual grid controls recover quickly when auto-detection misses.
                     </li>
                   </ul>
                 </div>
@@ -966,20 +966,16 @@ const App = () => {
                 <div className="surface-card rounded-3xl p-5">
                   <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
                     <AlertCircle className="h-4 w-4 text-[var(--color-accent)]" />
-                    Consejos de uso
+                    Usage tips
                   </div>
                   <ol className="space-y-3 text-sm text-[var(--color-text-secondary)]">
-                    <li>1. Carga una imagen rectangular o cuadrada con la grilla visible.</li>
+                    <li>1. Load a rectangular or square image with visible grid boundaries.</li>
                     <li>
-                      2. Deja que la detección automática haga su magia; si falla, ajusta filas y
-                      columnas manualmente.
+                      2. Let auto-detection run first. If it misses, set rows and columns manually.
                     </li>
+                    <li>3. Enable Pixel Snapping only when you want deliberate retro reduction.</li>
                     <li>
-                      3. Activa Pixel Snapping solo si necesitas estética retro o reducción fuerte.
-                    </li>
-                    <li>
-                      4. Usa el picker de color para limpiar fondos y exporta individualmente o por
-                      lote.
+                      4. Sample a background color, then export individual slices or the full batch.
                     </li>
                   </ol>
                 </div>

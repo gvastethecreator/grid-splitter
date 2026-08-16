@@ -37,7 +37,7 @@ describe("useToasts", () => {
     const { result } = renderHook(() => useToasts());
 
     act(() => {
-      result.current.addToast("info", "Procesando…");
+      result.current.addToast("info", "Processing…");
     });
 
     expect(result.current.toasts).toHaveLength(1);
@@ -54,7 +54,7 @@ describe("useToasts", () => {
 
     act(() => {
       result.current.addToast("error", "Error A");
-      result.current.addToast("success", "Éxito B");
+      result.current.addToast("success", "Success B");
     });
 
     expect(result.current.toasts).toHaveLength(2);
@@ -66,7 +66,7 @@ describe("useToasts", () => {
     });
 
     expect(result.current.toasts).toHaveLength(1);
-    expect(result.current.toasts[0]!.message).toBe("Éxito B");
+    expect(result.current.toasts[0]!.message).toBe("Success B");
   });
 
   it("supports multiple toast types", () => {

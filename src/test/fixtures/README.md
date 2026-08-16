@@ -1,23 +1,23 @@
-# Fixtures para regresión visual
+# Visual regression fixtures
 
-Esta carpeta almacena imágenes de prueba para validar:
+This folder stores test images for validating:
 
-- Recorte correcto de la grilla
-- Detección automática de columnas/filas
-- Cuantización por paleta
-- Chroma key con spill
+- correct grid trimming
+- automatic row and column detection
+- palette quantization
+- chroma key and spill removal
 
-## Cómo agregar un fixture
+## Add a fixture
 
-1. Coloca la imagen en `src/test/fixtures/`
-2. Nómbrala descriptivamente: `grid_3x3_green_bg.png`
-3. Agrega el test correspondiente en `src/test/regression/`
+1. Place the image in `src/test/fixtures/`.
+2. Use a descriptive name such as `grid_3x3_green_bg.png`.
+3. Add the matching test under `src/test/regression/`.
 
-## Convenciones
+## Conventions
 
-| Nombre                     | Descripción                           |
-| -------------------------- | ------------------------------------- |
-| `grid_3x3_green_bg.png`    | Grilla 3×3 con fondo verde chroma     |
-| `grid_2x4_transparent.png` | Grilla 2×4 con canal alpha            |
-| `pixel_art_16x16.png`      | Sprite pixel-art 16×16 para snap test |
-| `single_asset.png`         | Imagen sin grilla (1×1 esperado)      |
+| Name                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `grid_3x3_green_bg.png`    | 3x3 grid with a green chroma background    |
+| `grid_2x4_transparent.png` | 2x4 grid with an alpha channel             |
+| `pixel_art_16x16.png`      | 16x16 pixel-art sprite for snapping tests  |
+| `single_asset.png`         | Image with no grid; expected output is 1x1 |

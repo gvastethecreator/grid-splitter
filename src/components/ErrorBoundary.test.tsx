@@ -37,11 +37,11 @@ describe("ErrorBoundary", () => {
     );
 
     expect(screen.getByRole("alert")).toBeInTheDocument();
-    expect(screen.getByText("Algo salió mal")).toBeInTheDocument();
+    expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("Test crash")).toBeInTheDocument();
   });
 
-  it("resets error state when the user clicks Reintentar", async () => {
+  it("resets error state when the user clicks Try again", async () => {
     const user = userEvent.setup();
 
     render(
@@ -52,9 +52,9 @@ describe("ErrorBoundary", () => {
 
     expect(screen.getByText("Test crash")).toBeInTheDocument();
 
-    // Clicking Reintentar clears the error state via setState.
+    // Clicking Try again clears the error state via setState.
     // The child will throw again immediately, but we verify the handler fires.
-    await user.click(screen.getByRole("button", { name: /reintentar/i }));
+    await user.click(screen.getByRole("button", { name: /try again/i }));
 
     // Still shows error because ThrowingComponent throws again,
     // but the boundary did attempt recovery (state was cleared then re-caught).
@@ -68,6 +68,6 @@ describe("ErrorBoundary", () => {
       </ErrorBoundary>,
     );
 
-    expect(screen.getByRole("button", { name: /recargar/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /reload page/i })).toBeInTheDocument();
   });
 });

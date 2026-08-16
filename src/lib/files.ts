@@ -8,14 +8,14 @@ export const validateImageFile = (file: File): ImageValidationResult => {
   if (!VALID_IMAGE_TYPES.has(file.type)) {
     return {
       valid: false,
-      reason: "Solo se permiten archivos JPG, PNG o WEBP.",
+      reason: "Only JPG, PNG, and WEBP files are supported.",
     };
   }
 
   if (file.size > MAX_IMAGE_FILE_SIZE) {
     return {
       valid: false,
-      reason: "La imagen supera el límite de 10 MB.",
+      reason: "The image exceeds the 10 MB limit.",
     };
   }
 

@@ -21,7 +21,7 @@ export const ImageUploader = ({ onImageSelected, onInvalidFile }: ImageUploaderP
 
       const validation = validateImageFile(file);
       if (!validation.valid) {
-        onInvalidFile(validation.reason ?? "Archivo no válido.");
+        onInvalidFile(validation.reason ?? "Invalid file.");
         return;
       }
 
@@ -85,10 +85,10 @@ export const ImageUploader = ({ onImageSelected, onInvalidFile }: ImageUploaderP
 
         <div className="space-y-2">
           <h2 className="text-lg font-semibold tracking-tight text-[var(--color-text-primary)]">
-            Arrastra tu imagen o selecciónala
+            Drop an image here or choose a file
           </h2>
           <p className="text-sm text-[var(--color-text-secondary)]">
-            Compatible con JPG, PNG y WEBP · hasta 10 MB.
+            JPG, PNG, or WEBP · up to 10 MB.
           </p>
         </div>
       </label>

@@ -8,7 +8,7 @@ import "@/styles/index.css";
 const rootElement = document.getElementById("root");
 
 if (!rootElement) {
-  throw new Error("No se encontró el nodo raíz para montar la aplicación.");
+  throw new Error("The application root element was not found.");
 }
 
 createRoot(rootElement).render(

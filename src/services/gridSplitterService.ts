@@ -33,7 +33,7 @@ const settleWorkerMessage = (event: MessageEvent<WorkerMessage>) => {
 };
 
 const rejectPendingRequests = (event: ErrorEvent) => {
-  const error = new Error(event.message || "El worker de imágenes dejó de responder.");
+  const error = new Error(event.message || "The image worker stopped responding.");
   for (const pending of pendingRequests.values()) {
     pending.reject(error);
   }

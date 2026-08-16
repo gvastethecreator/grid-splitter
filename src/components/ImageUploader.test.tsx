@@ -12,7 +12,7 @@ describe("ImageUploader", () => {
 
     render(<ImageUploader onImageSelected={onImageSelected} onInvalidFile={onInvalidFile} />);
 
-    const input = screen.getByLabelText(/arrastra tu imagen o selecciónala/i);
+    const input = screen.getByLabelText(/drop an image here or choose a file/i);
     const file = new File(["pixel"], "sprite.png", { type: "image/png" });
 
     fireEvent.change(input, { target: { files: [file] } });
@@ -27,7 +27,7 @@ describe("ImageUploader", () => {
 
     render(<ImageUploader onImageSelected={onImageSelected} onInvalidFile={onInvalidFile} />);
 
-    const input = screen.getByLabelText(/arrastra tu imagen o selecciónala/i);
+    const input = screen.getByLabelText(/drop an image here or choose a file/i);
     const file = new File(["notes"], "notes.txt", { type: "text/plain" });
 
     fireEvent.change(input, { target: { files: [file] } });

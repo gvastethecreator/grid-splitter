@@ -1,23 +1,23 @@
-# Guía de uso
+# Usage guide
 
-## Requisitos
+## Requirements
 
 - pnpm `>= 11.20`
-- Node `24.15.0` recomendado (`.node-version`)
+- Node `24.15.0` recommended through `.node-version`
 
-## Instalación
+## Install
 
 ```bash
 pnpm install
 ```
 
-## Desarrollo
+## Develop
 
 ```bash
 pnpm run dev
 ```
 
-## Validación
+## Validate
 
 ```bash
 pnpm run check
@@ -27,19 +27,19 @@ pnpm run build
 pnpm run check:deadcode
 ```
 
-## Flujo funcional
+## Product flow
 
-1. Carga una imagen PNG/JPG/WEBP.
-2. Espera la detección automática inicial.
-3. Ajusta filas/columnas si la heurística falla.
-4. Usa `Auto Crop` y `Padding` para recortar bordes.
-5. Activa `Chroma Key` si necesitas eliminar fondo.
-6. Activa `Pixel Snapping` si necesitas una estética retro o cuantización.
-7. Descarga piezas individuales o exporta todo el lote.
+1. Load a PNG, JPG, or WEBP image.
+2. Wait for the initial automatic grid detection.
+3. Set rows and columns manually if the heuristic misses.
+4. Use `Auto Crop` and `Padding` to trim slice edges.
+5. Enable `Chroma Key` to remove a flat background.
+6. Enable `Pixel Snapping` for deliberate retro reduction or quantization.
+7. Download individual slices or export the complete batch.
 
 ## Logs
 
-Cada script importante deja log en `logs/`:
+Important scripts write their latest log under `logs/`:
 
 - `build.latest.log`
 - `check.latest.log`
@@ -48,12 +48,12 @@ Cada script importante deja log en `logs/`:
 
 ## Coverage
 
-- Resumen JSON: `coverage/coverage-summary.json`
-- Reporte HTML: `coverage/index.html`
+- JSON summary: `coverage/coverage-summary.json`
+- HTML report: `coverage/index.html`
 
-## Tareas de VS Code
+## VS Code tasks
 
-En `.vscode/tasks.json` se incluyen:
+`.vscode/tasks.json` includes:
 
 - `🚀 dev`
 - `🏗️ build`
@@ -66,21 +66,19 @@ En `.vscode/tasks.json` se incluyen:
 - `🧹 Dead code`
 - `🚦 CI`
 
-## Troubleshooting rápido
+## Quick troubleshooting
 
-### `vp` no existe en PATH
+### `vp` is not in `PATH`
 
-No hace falta instalarlo globalmente para el flujo normal del proyecto, porque los scripts usan el binario local desde `node_modules/.bin`.
+No global install is required. Project scripts use the local binary from `node_modules/.bin`.
 
-### `pnpm run check` falla por formato
-
-Ejecuta:
+### `pnpm run check` reports formatting errors
 
 ```bash
 pnpm run format
 pnpm run check
 ```
 
-### Quiero abrir el reporte de cobertura
+### Open the coverage report
 
-Abre `coverage/index.html` en tu navegador.
+Open `coverage/index.html` in a browser.

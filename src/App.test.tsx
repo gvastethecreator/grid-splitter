@@ -90,17 +90,23 @@ describe("App", () => {
 
     render(<App />);
 
-    fireEvent.change(screen.getByLabelText(/arrastra tu imagen o selecciónala/i), {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
       target: { files: [sourceFile] },
     });
 
     await waitFor(() => expect(mockedSplitImageGridInWorker).toHaveBeenCalled());
     await waitFor(() => {
-      expect(screen.getByText(/output listo para exportar/i)).toBeInTheDocument();
+      expect(screen.getByText(/output ready to export/i)).toBeInTheDocument();
     });
 
-    expect(screen.getByRole("button", { name: /exportar 4 assets/i })).toBeEnabled();
-    expect(screen.getByText(/grilla detectada automáticamente: 2×2/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /export 4 assets/i })).toBeEnabled();
+    expect(screen.getByText(/grid detected automatically: 2×2/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /enable chroma key/i }));
+    expect(screen.getByRole("textbox", { name: /chroma key target color/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /use #00ff00 as chroma key color/i }),
+    ).toBeInTheDocument();
   });
 
   it("shows an error toast when processing fails", async () => {
@@ -109,12 +115,12 @@ describe("App", () => {
 
     render(<App />);
 
-    fireEvent.change(screen.getByLabelText(/arrastra tu imagen o selecciónala/i), {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
       target: { files: [sourceFile] },
     });
 
     await waitFor(() => {
-      expect(screen.getByText(/hubo un problema al procesar la imagen/i)).toBeInTheDocument();
+      expect(screen.getByText(/the image could not be processed/i)).toBeInTheDocument();
     });
 
     consoleErrorSpy.mockRestore();
@@ -123,7 +129,7 @@ describe("App", () => {
   it("renders the hero landing page when no file is loaded", () => {
     render(<App />);
     expect(screen.getByText(/grid splitter studio/i)).toBeInTheDocument();
-    expect(screen.getByText(/arrastra tu imagen o selecciónala/i)).toBeInTheDocument();
+    expect(screen.getByText(/drop an image here or choose a file/i)).toBeInTheDocument();
   });
 
   it("resets state when clicking the close button", async () => {
@@ -142,15 +148,13 @@ describe("App", () => {
     });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/arrastra tu imagen o selecciónala/i), {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
       target: { files: [sourceFile] },
     });
 
-    await waitFor(() =>
-      expect(screen.getByText(/output listo para exportar/i)).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText(/output ready to export/i)).toBeInTheDocument());
 
-    fireEvent.click(screen.getByTitle("Cerrar imagen"));
+    fireEvent.click(screen.getByTitle("Close image"));
 
     await waitFor(() => {
       expect(screen.getByText(/grid splitter studio/i)).toBeInTheDocument();
@@ -172,13 +176,11 @@ describe("App", () => {
     });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/arrastra tu imagen o selecciónala/i), {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
       target: { files: [sourceFile] },
     });
 
-    await waitFor(() =>
-      expect(screen.getByText(/output listo para exportar/i)).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText(/output ready to export/i)).toBeInTheDocument());
 
     fireEvent.keyDown(window, { key: "Escape" });
 
@@ -191,10 +193,10 @@ describe("App", () => {
     mockedSplitImageGridInWorker.mockResolvedValue({ images: [] });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/arrastra tu imagen o selecciónala/i), {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
       target: { files: [sourceFile] },
     });
 
-    await waitFor(() => expect(screen.getByText(/saltar a la vista previa/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/skip to preview/i)).toBeInTheDocument());
   });
 });

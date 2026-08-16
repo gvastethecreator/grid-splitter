@@ -1,110 +1,100 @@
-# Grid Splitter Studio
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/header/grid.svg?title=Grid+Splitter&subtitle=Slice+collages,+remove+backgrounds,+and+export+clean+assets+in+your+browser&logo=react&theme=green&align=center&mode=dark" />
+    <img alt="Grid Splitter" src="https://shieldcn.dev/header/grid.svg?title=Grid+Splitter&subtitle=Slice+collages,+remove+backgrounds,+and+export+clean+assets+in+your+browser&logo=react&theme=green&align=center&mode=light" />
+  </picture>
+</p>
 
-A browser-based tool for slicing collages and image grids into clean, exportable assets. Includes auto-crop, chroma key, and pixel snapping. Everything runs locally in your browser — no uploads, no server.
+<p align="center">
+  <a href="https://github.com/gvastethecreator/grid-splitter/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/gvastethecreator/grid-splitter.svg?workflow=CI&branch=main&variant=secondary&size=xs" /></a>
+  <a href="https://github.com/gvastethecreator/grid-splitter/stargazers"><img alt="GitHub stars" src="https://shieldcn.dev/github/stars/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
+  <a href="https://github.com/gvastethecreator/grid-splitter/commits/main"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
+  <a href="https://gvastethecreator.github.io/grid-splitter/"><img alt="Live app" src="https://shieldcn.dev/badge/demo-live-22c55e.svg?logo=githubpages&variant=branded&size=xs" /></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://shieldcn.dev/github/license/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
+</p>
 
-Built with **React 19 · TypeScript 7 · Vite+ 0.2 · Tailwind CSS v4**.
+<p align="center">
+  A private, client-only workbench for slicing image grids, cleaning backgrounds, applying pixel-art constraints, and exporting every asset.
+  <br />
+  <a href="https://gvastethecreator.github.io/grid-splitter/"><strong>Open the live app</strong></a>
+</p>
 
-## Features
+## Product tour
 
-- **Automatic grid detection** based on luminance energy profiles, with manual override on rows and columns.
-- **Auto-crop with padding** to trim solid edges around each cell.
-- **Chroma key** with tolerance, smoothness, and spill suppression. Pick the target color from the canvas with an eyedropper.
-- **Pixel snapping** with optional K-means color quantization or fixed palettes (NES, Game Boy, PICO-8, and more).
-- **Web Worker pipeline** so the UI never blocks while processing.
-- **Keyboard shortcuts**: `Esc` closes the current image or picker, `Ctrl/Cmd + E` exports all assets.
-- **Accessible UI**: skip link, ARIA landmarks, visible focus rings, reduced-motion support.
+| Automatic first pass                                                                                                                             | Manual 3×3 recovery                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screenshots/automatic-pass.webp" alt="Threaded architecture storyboard loaded as one automatically detected grid asset" /> | <img src="docs/assets/screenshots/manual-grid.webp" alt="Threaded architecture storyboard manually divided into nine connected panels" /> |
+| **Chroma key output**                                                                                                                            | **Mobile workbench**                                                                                                                      |
+| <img src="docs/assets/screenshots/chroma-key.webp" alt="Warm paper removed from nine sparse architectural panels" />                             | <img src="docs/assets/screenshots/mobile-workbench.webp" alt="Narrow Grid Splitter workbench with nine threaded storyboard outputs" />    |
 
-## Stack
+## What it does
 
-- Runtime: **Node.js** `>= 20.19`; package manager: **pnpm** `>= 11.20`
-- Build: **Vite 8** with the **Vite+** (`vp`) task layer
-- UI: **React 19**, **Tailwind CSS v4**, Web Animations y **lucide-react** icons
-- Quality: **TypeScript** strict, **Oxlint**, **Oxfmt**, **Vitest** + V8 coverage
+- Detects likely grid rows and columns, with explicit manual controls when detection needs correction.
+- Auto-crops solid borders and adds optional padding to each slice.
+- Removes a chosen background color with tolerance, smoothing, and spill controls.
+- Applies pixel snapping with K-means quantization or fixed palettes such as NES, Game Boy, and PICO-8.
+- Processes images in a Web Worker so the main interface stays responsive.
+- Exports one slice at a time or downloads the complete batch.
+- Keeps every image in the browser. There is no upload service or backend.
 
 ## Quick start
 
-```bash
-pnpm install
+Install Node.js 24.15 or newer and pnpm 11.21 or newer.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Open the URL printed by Vite.
+Open `http://127.0.0.1:5173`.
 
-## Scripts
+## Commands
 
-| Script                    | What it does                                         |
-| ------------------------- | ---------------------------------------------------- |
-| `pnpm run dev`            | Start the dev server (`vp dev`).                     |
-| `pnpm run build`          | Production build with a persistent log in `logs/`.   |
-| `pnpm run preview`        | Serve the production build locally.                  |
-| `pnpm run check`          | Format check + lint + typecheck (`vp check`).        |
-| `pnpm run lint`           | Run Oxlint.                                          |
-| `pnpm run lint:fix`       | Auto-fix lint issues.                                |
-| `pnpm run format`         | Format the repo with Oxfmt.                          |
-| `pnpm run typecheck`      | `tsc --noEmit` against `tsconfig.json`.              |
-| `pnpm run test`           | Vitest in run mode.                                  |
-| `pnpm run test:watch`     | Vitest in watch mode.                                |
-| `pnpm run coverage`       | Vitest with V8 coverage; HTML report in `coverage/`. |
-| `pnpm run fixtures`       | Regenera los cuatro PNG sintéticos de prueba.        |
-| `pnpm run check:deadcode` | Detecta archivos, exports y dependencias sin uso.    |
-| `pnpm run ci`             | `check` + `coverage` + `build`.                      |
+| Command                   | Purpose                                         |
+| ------------------------- | ----------------------------------------------- |
+| `pnpm run dev`            | Start the local Vite+ server.                   |
+| `pnpm run check`          | Check format, lint, and types.                  |
+| `pnpm run test`           | Run the Vitest suite.                           |
+| `pnpm run coverage`       | Run tests with V8 coverage.                     |
+| `pnpm run build`          | Build the production app.                       |
+| `pnpm run check:deadcode` | Audit unused files, exports, and dependencies.  |
+| `pnpm run ci`             | Run checks, coverage, and the production build. |
 
-## Configuration
+## Architecture
 
-The project does not require environment variables or external services.
-
-## How it works
+The main thread owns input and controls. `gridSplitter.worker.ts` receives an `ImageBitmap` plus the current options and returns PNG blobs for the preview and export surface.
 
 ```text
 src/
-  components/        UI primitives and feature components
-  config/            Static config (palette presets)
-  hooks/             React hooks
-  lib/               Pure helpers (colors, files, grid, download)
-  services/          Bridge between React and the worker
-  styles/            Global CSS and design tokens
-  test/              Test setup, fixtures, regression suite
-  types/             Shared types
-  workers/           gridSplitter.worker.ts (image pipeline)
+  components/   feature and UI components
+  config/       palette presets
+  hooks/        React state helpers
+  lib/          pure image and file helpers
+  services/     worker request bridge
+  styles/       global tokens and styles
+  test/         fixtures and regressions
+  types/        shared contracts
+  workers/      image-processing pipeline
 ```
-
-The main thread loads an image, ships an `ImageBitmap` to the worker with the current options, and receives back PNG blobs that get converted to `blob:` URLs for the preview grid.
-
-## Logs
-
-Build, lint, test, coverage, and check write timestamped logs under `logs/`. A `*.latest.log` symlink-style copy is also kept for quick access.
-
-## Testing
-
-- **59 tests** across helpers, hooks, UI primitives, app behaviour, request correlation, and the gridSplitter service.
-- **8 visual regression tests** in `src/test/regression/visual.test.ts` running against synthetic PNG fixtures generated by `scripts/generate-fixtures.mjs`.
-
-Run them with `pnpm run test` or `pnpm run coverage`.
-
-## Browser support
-
-Modern Chromium, Firefox, and Safari with support for `OffscreenCanvas` and `ImageBitmap` in Web Workers.
 
 ## Documentation
 
-Additional design notes live under `docs/` (currently in Spanish):
+- [Architecture](docs/ARCHITECTURE.md)
+- [Dependencies](docs/DEPENDENCIES.md)
+- [Usage](docs/USAGE.md)
+- [Technical debt](docs/TECH_DEBT.md)
+- [Maintenance review](docs/MAINTENANCE_2026-08-09.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
-- `docs/PROJECT_REVIEW.md` — audit and rationale for the current architecture.
-- `docs/ARCHITECTURE.md` — module layout and processing flow.
-- `docs/DEPENDENCIES.md` — third-party packages and references.
-- `docs/USAGE.md` — functional walkthrough.
-- `docs/IMPLEMENTATION_LOG.md` — change history.
-- `docs/TECH_DEBT.md` — known follow-ups.
-- `docs/MAINTENANCE_2026-08-09.md` — latest dependencies, migrations and verification.
+## Support
 
-## Contributing
+<p align="center">
+  <a href="https://github.com/sponsors/gvastethecreator"><img src="https://shieldcn.dev/badge/%E2%9D%A4-sponsor+this+project-red.svg?animate=pulse" alt="Sponsor this project" /></a>
+</p>
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Security
-
-See [SECURITY.md](./SECURITY.md). The app is fully client-side; no image data ever leaves the browser.
+Support continued development through [GitHub Sponsors](https://github.com/sponsors/gvastethecreator) or [Ko-fi](https://ko-fi.com/gvaste).
 
 ## License
 
-[MIT](./LICENSE) © 2026 gvastethecreator
+[MIT](LICENSE) © 2026 gvastethecreator.

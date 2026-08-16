@@ -1,7 +1,9 @@
 {
-  "generated_at": "2026-08-09T17:07:58Z",
-  "generated_from_commit": "b566e9de055cc6c15c33ccdb14e5d61acb019575",
-  "scope": ["."],
+  "generated_at": "2026-08-15T09:31:34Z",
+  "generated_from_commit": "19e882cbc4556df1f578ac4a74b58df957fb6b19",
+  "scope": [
+    "."
+  ],
   "nodes": [
     {
       "id": "external-dependencies",
@@ -9,9 +11,13 @@
       "role": "Represents external packages referenced by tracked source files.",
       "type": "external",
       "boundary": "External",
-      "entrypoints": ["src/App.tsx:lucide-react"],
+      "entrypoints": [
+        "src/App.tsx:lucide-react"
+      ],
       "tests": [],
-      "constraints": ["Only dependencies with literal tracked-source references appear here."],
+      "constraints": [
+        "Only dependencies with literal tracked-source references appear here."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -28,9 +34,13 @@
       "role": "Owns the tracked files for the index module.",
       "type": "module",
       "boundary": "Index",
-      "entrypoints": ["index.html:Grid Splitter Studio"],
+      "entrypoints": [
+        "index.html:Grid Splitter Studio"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -47,15 +57,19 @@
       "role": "Owns the tracked files for the repository module.",
       "type": "module",
       "boundary": "Repository",
-      "entrypoints": ["README.md:Grid Splitter Studio"],
+      "entrypoints": [
+        "README.md:Product tour"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
           {
             "path": "README.md",
-            "symbol": "Grid Splitter Studio"
+            "symbol": "Product tour"
           }
         ]
       }
@@ -66,9 +80,13 @@
       "role": "Owns the tracked files for the scripts module.",
       "type": "service",
       "boundary": "Scripts",
-      "entrypoints": ["scripts/generate-fixtures.mjs:createMinimalPng"],
+      "entrypoints": [
+        "scripts/generate-fixtures.mjs:createMinimalPng"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -85,9 +103,15 @@
       "role": "Owns the tracked files for the src module.",
       "type": "module",
       "boundary": "Src",
-      "entrypoints": ["src/App.tsx:ChangeEvent"],
-      "tests": ["src/App.test.tsx"],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "entrypoints": [
+        "src/App.tsx:ChangeEvent"
+      ],
+      "tests": [
+        "src/App.test.tsx"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -104,13 +128,17 @@
       "role": "Owns the tracked files for the src / components module.",
       "type": "interface",
       "boundary": "Src",
-      "entrypoints": ["src/components/ErrorBoundary.tsx:ErrorBoundary"],
+      "entrypoints": [
+        "src/components/ErrorBoundary.tsx:ErrorBoundary"
+      ],
       "tests": [
         "src/components/ErrorBoundary.test.tsx",
         "src/components/ImageUploader.test.tsx",
         "src/components/ui/ui.test.tsx"
       ],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -127,9 +155,13 @@
       "role": "Owns the tracked files for the src / config module.",
       "type": "module",
       "boundary": "Src",
-      "entrypoints": ["src/config/palettePresets.ts:PALETTE_PRESETS"],
+      "entrypoints": [
+        "src/config/palettePresets.ts:PALETTE_PRESETS"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -146,9 +178,15 @@
       "role": "Owns the tracked files for the src / hooks module.",
       "type": "module",
       "boundary": "Src",
-      "entrypoints": ["src/hooks/useToasts.ts:TOAST_DURATION"],
-      "tests": ["src/hooks/useToasts.test.ts"],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "entrypoints": [
+        "src/hooks/useToasts.ts:TOAST_DURATION"
+      ],
+      "tests": [
+        "src/hooks/useToasts.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -165,7 +203,9 @@
       "role": "Owns the tracked files for the src / lib module.",
       "type": "module",
       "boundary": "Src",
-      "entrypoints": ["src/lib/colors.ts:SHORT_HEX_PATTERN"],
+      "entrypoints": [
+        "src/lib/colors.ts:SHORT_HEX_PATTERN"
+      ],
       "tests": [
         "src/lib/colors.test.ts",
         "src/lib/download.test.ts",
@@ -173,7 +213,9 @@
         "src/lib/grid.test.ts",
         "src/test/regression/visual.test.ts"
       ],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -190,9 +232,16 @@
       "role": "Owns the tracked files for the src / services module.",
       "type": "service",
       "boundary": "Src",
-      "entrypoints": ["src/services/gridSplitterService.ts:pendingRequests"],
-      "tests": ["src/App.test.tsx", "src/services/gridSplitterService.test.ts"],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "entrypoints": [
+        "src/services/gridSplitterService.ts:pendingRequests"
+      ],
+      "tests": [
+        "src/App.test.tsx",
+        "src/services/gridSplitterService.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -213,7 +262,9 @@
         "src/styles/index.css:@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap\");"
       ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -230,9 +281,16 @@
       "role": "Owns the tracked files for the src / types module.",
       "type": "module",
       "boundary": "Src",
-      "entrypoints": ["src/types/index.ts:ProcessedImage"],
-      "tests": ["src/components/ui/ui.test.tsx", "src/services/gridSplitterService.test.ts"],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "entrypoints": [
+        "src/types/index.ts:ProcessedImage"
+      ],
+      "tests": [
+        "src/components/ui/ui.test.tsx",
+        "src/services/gridSplitterService.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -249,9 +307,13 @@
       "role": "Owns the tracked files for the src / workers module.",
       "type": "queue",
       "boundary": "Src",
-      "entrypoints": ["src/workers/gridSplitter.worker.ts:RgbTuple"],
+      "entrypoints": [
+        "src/workers/gridSplitter.worker.ts:RgbTuple"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -268,9 +330,13 @@
       "role": "Owns the tracked files for the vite.config module.",
       "type": "module",
       "boundary": "Vite.Config",
-      "entrypoints": ["vite.config.ts:rootDir"],
+      "entrypoints": [
+        "vite.config.ts:rootDir"
+      ],
       "tests": [],
-      "constraints": ["This baseline uses tracked source and explicit dependency references only."],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
       "evidence": {
         "status": "verified",
         "locations": [
@@ -311,20 +377,6 @@
           {
             "path": "package.json",
             "symbol": "./scripts/generate-fixtures.mjs"
-          }
-        ]
-      }
-    },
-    {
-      "from": "repository",
-      "to": "scripts",
-      "type": "reads",
-      "evidence": {
-        "status": "verified",
-        "locations": [
-          {
-            "path": "README.md",
-            "symbol": "scripts/generate-fixtures.mjs"
           }
         ]
       }
@@ -779,27 +831,55 @@
   "flows": [
     {
       "trigger": "Tracked reference index.html:/src/main.tsx",
-      "steps": ["index", "src", "src-components", "src-lib", "external-dependencies"],
+      "steps": [
+        "index",
+        "src",
+        "src-components",
+        "src-lib",
+        "external-dependencies"
+      ],
       "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
     },
     {
       "trigger": "Tracked reference index.html:/src/main.tsx to src-types",
-      "steps": ["index", "src", "src-components", "src-lib", "src-types"],
+      "steps": [
+        "index",
+        "src",
+        "src-components",
+        "src-lib",
+        "src-types"
+      ],
       "outcome": "The verified dependency path reaches src-types through 4 step(s)."
     },
     {
       "trigger": "Tracked reference index.html:/src/main.tsx to external-dependencies",
-      "steps": ["index", "src", "src-services", "src-lib", "external-dependencies"],
+      "steps": [
+        "index",
+        "src",
+        "src-services",
+        "src-lib",
+        "external-dependencies"
+      ],
       "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
     },
     {
       "trigger": "Tracked reference src/App.tsx:@/components/ImageUploader",
-      "steps": ["src", "src-components", "src-lib", "external-dependencies"],
+      "steps": [
+        "src",
+        "src-components",
+        "src-lib",
+        "external-dependencies"
+      ],
       "outcome": "The verified dependency path reaches external-dependencies through 3 step(s)."
     },
     {
       "trigger": "Tracked reference src/App.tsx:@/components/ImageUploader to src-types",
-      "steps": ["src", "src-components", "src-lib", "src-types"],
+      "steps": [
+        "src",
+        "src-components",
+        "src-lib",
+        "src-types"
+      ],
       "outcome": "The verified dependency path reaches src-types through 3 step(s)."
     }
   ]

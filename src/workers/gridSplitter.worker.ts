@@ -679,7 +679,7 @@ workerScope.onmessage = async (event: MessageEvent<MainMessage>) => {
     workerScope.postMessage({
       requestId,
       type: "ERROR",
-      payload: error instanceof Error ? error.message : "Error procesando la imagen.",
+      payload: error instanceof Error ? error.message : "Error processing the image.",
     } satisfies WorkerMessage);
   } finally {
     imageBitmap.close();
