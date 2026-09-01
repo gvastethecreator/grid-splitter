@@ -39,20 +39,20 @@
 
 ## Quick start
 
-Install Node.js 24.15 or newer and pnpm 11.21 or newer.
+Install Node.js 24.15 or newer and pnpm 12.0.0 or newer.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Open `http://127.0.0.1:5173`.
+Open `http://127.0.0.1:13234`.
 
 ## Commands
 
 | Command                   | Purpose                                         |
 | ------------------------- | ----------------------------------------------- |
-| `pnpm run dev`            | Start the local Vite+ server.                   |
+| `pnpm run dev`            | Start the local Vite+ server on port 13234.     |
 | `pnpm run check`          | Check format, lint, and types.                  |
 | `pnpm run test`           | Run the Vitest suite.                           |
 | `pnpm run coverage`       | Run tests with V8 coverage.                     |
@@ -79,11 +79,7 @@ src/
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Dependencies](docs/DEPENDENCIES.md)
 - [Usage](docs/USAGE.md)
-- [Technical debt](docs/TECH_DEBT.md)
-- [Maintenance review](docs/MAINTENANCE_2026-08-09.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 

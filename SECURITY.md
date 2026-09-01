@@ -2,9 +2,9 @@
 
 ## Scope
 
-Grid Splitter Studio is a fully client-side image-processing tool. It does not collect, transmit, or store user data on any server. All processing happens in the browser using Web Workers and OffscreenCanvas.
+Grid Splitter is a client-only image-processing tool. It does not collect, transmit, or store user data on a server. All processing happens in the browser with Web Workers and OffscreenCanvas.
 
-Even so, the project takes security reports seriously, especially for issues such as:
+The project still takes security reports seriously, especially for:
 
 - Cross-site scripting (XSS) through crafted image filenames or HTML injection.
 - Denial of service through malformed inputs to the worker.
@@ -12,21 +12,21 @@ Even so, the project takes security reports seriously, especially for issues suc
 
 ## Reporting a vulnerability
 
-If you believe you have found a security issue, please do **not** open a public issue.
+If you believe you have found a security issue, do **not** open a public issue.
 
-Instead, report it privately via GitHub's [Private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability) on the repository, or contact the maintainer through the address listed on their GitHub profile.
+Report it privately through GitHub [Private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability) on this repository, or contact the maintainer through the address on their GitHub profile.
 
-When reporting, please include:
+When you report, include:
 
 - A description of the issue and its potential impact.
-- Steps to reproduce, or a minimal proof of concept.
+- Steps to reproduce, or a minimal reproduction.
 - The affected version or commit, if known.
 
 You can expect:
 
-- An acknowledgement within a reasonable timeframe.
+- An acknowledgment within a reasonable timeframe.
 - A follow-up after triage with the planned fix or mitigation.
-- Credit in the release notes if you would like to be named.
+- Credit in the release notes if you want to be named.
 
 ## Supported versions
 

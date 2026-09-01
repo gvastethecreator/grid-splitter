@@ -2,16 +2,18 @@
 
 ## Requirements
 
-- pnpm `>= 11.20`
-- Node `24.15.0` recommended through `.node-version`
+- pnpm `>= 12`
+- Node `24.15.0` through `.node-version`
 
 ## Install
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ## Develop
+
+The dev server listens on port 13234.
 
 ```bash
 pnpm run dev
@@ -30,16 +32,16 @@ pnpm run check:deadcode
 ## Product flow
 
 1. Load a PNG, JPG, or WEBP image.
-2. Wait for the initial automatic grid detection.
-3. Set rows and columns manually if the heuristic misses.
+2. Wait for the first automatic grid detection.
+3. If the heuristic misses, set rows and columns manually.
 4. Use `Auto Crop` and `Padding` to trim slice edges.
 5. Enable `Chroma Key` to remove a flat background.
-6. Enable `Pixel Snapping` for deliberate retro reduction or quantization.
+6. Enable `Pixel Snapping` for retro reduction or quantization.
 7. Download individual slices or export the complete batch.
 
 ## Logs
 
-Important scripts write their latest log under `logs/`:
+Important scripts write the latest log under `logs/`:
 
 - `build.latest.log`
 - `check.latest.log`
@@ -53,18 +55,20 @@ Important scripts write their latest log under `logs/`:
 
 ## VS Code tasks
 
-`.vscode/tasks.json` includes:
+`.vscode/tasks.json` includes, in daily-use order:
 
-- `🚀 dev`
-- `🏗️ build`
-- `🔎 check`
-- `🧹 lint`
-- `🎨 format`
-- `🧠 typecheck`
-- `🧪 test`
-- `📊 coverage`
+- `▶️ Dev`
+- `🧪 Test`
+- `🧹 Lint`
+- `✨ Format`
+- `🧠 Typecheck`
+- `✅ Check`
+- `🏗️ Build`
+- `📊 Coverage`
 - `🧹 Dead code`
+- `🖼️ Fixtures`
 - `🚦 CI`
+- `📦 Install`
 
 ## Quick troubleshooting
 

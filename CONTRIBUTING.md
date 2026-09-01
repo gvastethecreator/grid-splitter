@@ -1,27 +1,27 @@
 # Contributing
 
-Thanks for your interest in Grid Splitter Studio. The project is small and focused, so the contribution flow stays lightweight.
+Thanks for your interest in Grid Splitter. The project is small, so the contribution flow stays light.
 
 ## Before you start
 
 - Open an issue if you want to discuss a non-trivial change before coding.
 - For typos, broken links, or small UX fixes, a direct pull request is fine.
-- The app processes images entirely in the browser. Please keep it that way: no server-side rendering, no network calls for image data.
+- The app processes images entirely in the browser. Keep it that way: no server-side rendering, and no network calls for image data.
 
 ## Development setup
 
 Requirements:
 
-- pnpm `>= 11.20`
-- Node.js `>= 20.19`
+- pnpm `>= 12`
+- Node.js `24.15.0` (see `.node-version`). Engines also accept `^22.22.2` and `>=26.0.0`.
 
 Install dependencies:
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
-Run the dev server:
+Start the dev server (port 13234):
 
 ```bash
 pnpm run dev
@@ -29,7 +29,7 @@ pnpm run dev
 
 ## Quality gates
 
-Before sending a PR, please make sure these pass locally:
+Before you send a pull request, run these locally:
 
 ```bash
 pnpm run check     # format + lint + typecheck
@@ -43,27 +43,27 @@ If you change image-processing logic, also run:
 pnpm run coverage
 ```
 
-and verify the regression tests in `src/test/regression/visual.test.ts` still cover the new behaviour.
+Then make sure the regression tests in `src/test/regression/visual.test.ts` still cover the new behavior.
 
 ## Commit style
 
 - One topic per commit.
 - Imperative mood (`add`, `fix`, `refactor`).
-- Conventional-Commits style is welcome (`feat:`, `fix:`, `chore:`, `docs:`) but not required.
+- Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`) are welcome but not required.
 
 ## Code conventions
 
-- TypeScript strict mode is on. Add types, do not suppress.
+- TypeScript strict mode is on. Add types. Do not suppress them.
 - React components are function components with hooks.
-- Styling uses Tailwind CSS v4 utility classes and the design tokens declared in `src/styles/index.css`.
-- Lint and format are enforced by Oxlint and Oxfmt. Run `pnpm run format` to auto-fix style issues.
+- Styling uses Tailwind CSS v4 utility classes and the design tokens in `src/styles/index.css`.
+- Lint and format are enforced by Oxlint and Oxfmt. Run `pnpm run format` to fix style issues.
 
 ## Reporting bugs
 
 Open an issue with:
 
 - Steps to reproduce.
-- Expected vs. actual behaviour.
+- Expected vs. actual behavior.
 - Browser and OS.
 - A small sample image if the bug is image-specific (and the image is yours to share).
 
