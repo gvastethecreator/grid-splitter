@@ -20,5 +20,5 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "vite.config.ts", "scripts/**/*.mjs"]
+  "include": ["src", "vite.config.ts", "vitest.config.ts", "scripts/**/*.mjs"]
 }

@@ -12,9 +12,10 @@ if (!label || separator !== "--" || commandParts.length === 0) {
 const command = commandParts.join(" ");
 const pnpmCli = process.env.npm_execpath;
 if (!pnpmCli) {
-  console.error("No se pudo resolver el ejecutable pnpm de este script.");
+  console.error("Could not resolve the pnpm executable for this script.");
   process.exit(1);
 }
+const isNativePnpm = path.extname(pnpmCli).toLowerCase() === ".exe";
 const start = new Date();
 const timestamp = start.toISOString().replace(/[:.]/g, "-");
 const logsDir = path.resolve(process.cwd(), "logs");
@@ -40,12 +41,16 @@ const header = [
 
 process.stdout.write(`${header}\n`);
 
-const child = spawn(process.execPath, [pnpmCli, "exec", ...commandParts], {
-  cwd: process.cwd(),
-  env: process.env,
-  shell: false,
-  stdio: ["inherit", "pipe", "pipe"],
-});
+const child = spawn(
+  isNativePnpm ? pnpmCli : process.execPath,
+  isNativePnpm ? ["exec", ...commandParts] : [pnpmCli, "exec", ...commandParts],
+  {
+    cwd: process.cwd(),
+    env: process.env,
+    shell: false,
+    stdio: ["inherit", "pipe", "pipe"],
+  },
+);
 
 child.stdout.on("data", (chunk) => {
   process.stdout.write(append(chunk));

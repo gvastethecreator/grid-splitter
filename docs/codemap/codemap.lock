@@ -1,20 +1,22 @@
 {
-  "source_commit": "19e882cbc4556df1f578ac4a74b58df957fb6b19",
+  "source_commit": "9b92ff755373ef14cc1204ee59a50b29c7359550",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-15T09:31:34Z",
+  "generated_at": "2026-09-05T05:08:00Z",
   "scanned_scope": [
     "."
   ],
   "excluded_directories": [
+    ".agents",
     ".cache",
     ".git",
     ".hg",
     ".next",
     ".nuxt",
-    ".scratch",
+    ".obsidian",
     ".svn",
     ".turbo",
     ".venv",
+    ".vscode",
     "__pycache__",
     "build",
     "coverage",
@@ -27,43 +29,43 @@
     "vendor",
     "venv"
   ],
-  "fingerprint_algorithm": "sha256-path-content-v1",
+  "fingerprint_algorithm": "sha256-path-content-v2",
   "modules": [
     {
       "id": ".",
       "path": ".",
-      "file_count": 12,
-      "fingerprint": "272b0837213a23aa2ff007e33313cabd133f7f0249d27e26d6996a3578c8ed96"
+      "file_count": 13,
+      "fingerprint": "a5a0f688efae5fef669f971914cdb72a22fd82b38d6f1fbedcc132f93f1d8191"
     },
     {
-      "id": ".vscode",
-      "path": ".vscode",
-      "file_count": 2,
-      "fingerprint": "b2888592375b6184aa40787a7895c123babd42e6b05f1b884295f10f9a4aa7dd"
+      "id": ".github",
+      "path": ".github",
+      "file_count": 3,
+      "fingerprint": "01682fbaa4fb95f7076cfe05088c769c4fd1b9165881dc54f4c2773055f13986"
     },
     {
       "id": "docs",
       "path": "docs",
-      "file_count": 7,
-      "fingerprint": "f1cdab612aba28a549bd3809850a49c18d374bfe64c9eaa51c55d6de94f9ce9e"
+      "file_count": 5,
+      "fingerprint": "5ace18593421b0f1dc2298f96a48e7638532f209382e9a7bb4d8e235fce37438"
     },
     {
       "id": "logs",
       "path": "logs",
       "file_count": 1,
-      "fingerprint": "a5f3e3e3cf3695cec035e39780531404945a6762a268369186e6b87bdf4c0832"
+      "fingerprint": "1aee00a19eb52bd74dbf793fa35391a6a3a68ccc28b188aef8bb78b44bda53f1"
     },
     {
       "id": "scripts",
       "path": "scripts",
       "file_count": 2,
-      "fingerprint": "9c3ee6bbef813954346f039d815e2c77cd490a28a4ceace9b10f5fda499a84b5"
+      "fingerprint": "da55d96c1e78769f114ebb623787d1fb2e247b6b9deee87bba9cf9e3267e03cd"
     },
     {
       "id": "src",
       "path": "src",
       "file_count": 36,
-      "fingerprint": "8d754453c77923de10540791dee4e44ea5d98286b2875cef8f2152173fe0f94d"
+      "fingerprint": "81cb6010bb1cb897dc3c4ef79b43bee380a36bedcd4c1765672bde6802addf83"
     }
   ]
 }

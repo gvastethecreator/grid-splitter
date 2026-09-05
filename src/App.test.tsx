@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "@/App";
 import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
+import { createDefaultSplitOptions } from "@/lib/splitOptions";
 
 vi.mock("@/services/gridSplitterService", () => ({
   extractDominantColors: vi.fn(),
@@ -15,6 +16,53 @@ const mockedExtractDominantColors = vi.mocked(extractDominantColors);
 const mockedSplitImageGridInWorker = vi.mocked(splitImageGridInWorker);
 
 const sourceFile = new File(["pixel-grid"], "grid.png", { type: "image/png" });
+
+const fourSlices = {
+  detectedLayout: { cols: 2, rows: 2 },
+  images: [
+    {
+      dataUrl: "blob:asset-1",
+      height: 200,
+      id: 0,
+      originalIndex: 0,
+      reductionPercentage: 12,
+      width: 200,
+    },
+    {
+      dataUrl: "blob:asset-2",
+      height: 200,
+      id: 1,
+      originalIndex: 1,
+      reductionPercentage: 0,
+      width: 200,
+    },
+    {
+      dataUrl: "blob:asset-3",
+      height: 200,
+      id: 2,
+      originalIndex: 2,
+      reductionPercentage: 8,
+      width: 200,
+    },
+    {
+      dataUrl: "blob:asset-4",
+      height: 200,
+      id: 3,
+      originalIndex: 3,
+      reductionPercentage: 4,
+      width: 200,
+    },
+  ],
+};
+
+const uploadSource = async () => {
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
+      target: { files: [sourceFile] },
+    });
+    await Promise.resolve();
+  });
+};
 
 beforeAll(() => {
   vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:mock-image");
@@ -50,49 +98,10 @@ beforeEach(() => {
 
 describe("App", () => {
   it("processes an uploaded image and renders the workspace", async () => {
-    mockedSplitImageGridInWorker.mockResolvedValue({
-      detectedLayout: { cols: 2, rows: 2 },
-      images: [
-        {
-          dataUrl: "blob:asset-1",
-          height: 200,
-          id: 0,
-          originalIndex: 0,
-          reductionPercentage: 12,
-          width: 200,
-        },
-        {
-          dataUrl: "blob:asset-2",
-          height: 200,
-          id: 1,
-          originalIndex: 1,
-          reductionPercentage: 0,
-          width: 200,
-        },
-        {
-          dataUrl: "blob:asset-3",
-          height: 200,
-          id: 2,
-          originalIndex: 2,
-          reductionPercentage: 8,
-          width: 200,
-        },
-        {
-          dataUrl: "blob:asset-4",
-          height: 200,
-          id: 3,
-          originalIndex: 3,
-          reductionPercentage: 4,
-          width: 200,
-        },
-      ],
-    });
+    mockedSplitImageGridInWorker.mockResolvedValue(fourSlices);
 
     render(<App />);
-
-    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
-      target: { files: [sourceFile] },
-    });
+    await uploadSource();
 
     await waitFor(() => expect(mockedSplitImageGridInWorker).toHaveBeenCalled());
     await waitFor(() => {
@@ -101,29 +110,114 @@ describe("App", () => {
 
     expect(screen.getByRole("button", { name: /export 4 assets/i })).toBeEnabled();
     expect(screen.getByText(/grid detected automatically: 2×2/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /detect grid/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /close image/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /enable chroma key/i }));
     expect(screen.getByRole("textbox", { name: /chroma key target color/i })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /use #00ff00 as chroma key color/i }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /sample color from canvas/i })).toBeInTheDocument();
+    expect(screen.getByText(/esc closes the image/i)).toBeInTheDocument();
   });
 
-  it("shows an error toast when processing fails", async () => {
-    const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    mockedSplitImageGridInWorker.mockRejectedValue(new Error("boom"));
+  it("does not run a second worker job after auto-detect settles", async () => {
+    mockedSplitImageGridInWorker.mockResolvedValue(fourSlices);
 
     render(<App />);
+    await uploadSource();
 
-    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
-      target: { files: [sourceFile] },
+    await waitFor(() => {
+      expect(screen.getByText(/output ready to export/i)).toBeInTheDocument();
     });
+
+    const callsAfterReady = mockedSplitImageGridInWorker.mock.calls.length;
+    expect(callsAfterReady).toBe(1);
+    expect(mockedSplitImageGridInWorker.mock.calls[0]?.[1]).toMatchObject({ autoDetect: true });
+
+    await new Promise((resolve) => {
+      window.setTimeout(resolve, 400);
+    });
+
+    expect(mockedSplitImageGridInWorker.mock.calls.length).toBe(1);
+  });
+
+  it("shows processing copy until the worker resolves", async () => {
+    let resolveProcess: ((value: typeof fourSlices) => void) | undefined;
+    mockedSplitImageGridInWorker.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveProcess = resolve;
+        }),
+    );
+
+    render(<App />);
+    await uploadSource();
+
+    await waitFor(() => {
+      expect(screen.getByText(/processing slices/i)).toBeInTheDocument();
+    });
+
+    resolveProcess?.(fourSlices);
+
+    await waitFor(() => {
+      expect(screen.getByText(/output ready to export/i)).toBeInTheDocument();
+    });
+  });
+
+  it("shows an error toast when processing fails and retries from the workspace", async () => {
+    const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockedSplitImageGridInWorker.mockRejectedValueOnce(new Error("boom"));
+    mockedSplitImageGridInWorker.mockResolvedValueOnce({
+      images: [
+        {
+          dataUrl: "blob:retry",
+          height: 64,
+          id: 0,
+          originalIndex: 0,
+          reductionPercentage: 0,
+          width: 64,
+        },
+      ],
+    });
+
+    render(<App />);
+    await uploadSource();
 
     await waitFor(() => {
       expect(screen.getByText(/the image could not be processed/i)).toBeInTheDocument();
     });
+    expect(screen.getByText(/processing failed/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /retry processing/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/output ready to export/i)).toBeInTheDocument();
+    });
+    expect(mockedSplitImageGridInWorker).toHaveBeenCalledTimes(2);
 
     consoleErrorSpy.mockRestore();
+  });
+
+  it("re-runs auto-detect from the grid control", async () => {
+    mockedSplitImageGridInWorker.mockResolvedValue(fourSlices);
+
+    render(<App />);
+    await uploadSource();
+
+    await waitFor(() => {
+      expect(screen.getByText(/output ready to export/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /detect grid/i }));
+
+    await waitFor(() => {
+      expect(mockedSplitImageGridInWorker.mock.calls.length).toBeGreaterThan(1);
+    });
+
+    const lastOptions = mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1];
+    expect(lastOptions).toMatchObject({ autoDetect: true });
   });
 
   it("renders the hero landing page when no file is loaded", () => {
@@ -148,13 +242,11 @@ describe("App", () => {
     });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
-      target: { files: [sourceFile] },
-    });
+    await uploadSource();
 
     await waitFor(() => expect(screen.getByText(/output ready to export/i)).toBeInTheDocument());
 
-    fireEvent.click(screen.getByTitle("Close image"));
+    fireEvent.click(screen.getByRole("button", { name: /close image/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/grid splitter studio/i)).toBeInTheDocument();
@@ -176,9 +268,7 @@ describe("App", () => {
     });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
-      target: { files: [sourceFile] },
-    });
+    await uploadSource();
 
     await waitFor(() => expect(screen.getByText(/output ready to export/i)).toBeInTheDocument());
 
@@ -193,10 +283,18 @@ describe("App", () => {
     mockedSplitImageGridInWorker.mockResolvedValue({ images: [] });
 
     render(<App />);
-    fireEvent.change(screen.getByLabelText(/drop an image here or choose a file/i), {
-      target: { files: [sourceFile] },
-    });
+    await uploadSource();
 
     await waitFor(() => expect(screen.getByText(/skip to preview/i)).toBeInTheDocument());
+  });
+
+  it("keeps createDefaultSplitOptions aligned with the first worker payload", async () => {
+    mockedSplitImageGridInWorker.mockResolvedValue(fourSlices);
+    render(<App />);
+    await uploadSource();
+    await waitFor(() => expect(mockedSplitImageGridInWorker).toHaveBeenCalled());
+    expect(mockedSplitImageGridInWorker.mock.calls[0]?.[1]).toMatchObject(
+      createDefaultSplitOptions({ autoDetect: true }),
+    );
   });
 });

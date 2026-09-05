@@ -39,7 +39,7 @@
 
 ## Quick start
 
-Install Node.js 24.15 or newer and pnpm 12.0.0 or newer.
+Install Node.js 24.15 or newer and pnpm 11.21.0 or newer.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -62,7 +62,7 @@ Open `http://127.0.0.1:13234`.
 
 ## Architecture
 
-The main thread owns input and controls. `gridSplitter.worker.ts` receives an `ImageBitmap` plus the current options and returns PNG blobs for the preview and export surface.
+The main thread owns input and controls. Pixel algorithms live in `src/lib/` (chroma key, trim, detect, quantize). `gridSplitter.worker.ts` adapts those functions to `OffscreenCanvas`, receives an `ImageBitmap` plus the current options, and returns PNG blobs.
 
 ```text
 src/
@@ -74,8 +74,10 @@ src/
   styles/       global tokens and styles
   test/         fixtures and regressions
   types/        shared contracts
-  workers/      image-processing pipeline
+  workers/      canvas adapter over lib algorithms
 ```
+
+Tests use root `vitest.config.ts` with Vitest 5 and `@vitest/coverage-v8` 5.0.0. Do not put the `test` block back in `vite.config.ts`: Vite+ 0.2.9 still vendors Vitest 4.1.10 and rejects a mismatched coverage provider.
 
 ## Documentation
 

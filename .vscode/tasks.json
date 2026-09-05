@@ -2,13 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "📦 Install",
-      "type": "shell",
-      "command": "pnpm",
-      "args": ["install", "--frozen-lockfile"]
-    },
-    {
-      "label": "🚀 Dev",
+      "label": "▶️ Dev",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "dev"],
@@ -16,24 +10,11 @@
       "group": "build"
     },
     {
-      "label": "🏗️ Build",
+      "label": "🧪 Test",
       "type": "shell",
       "command": "pnpm",
-      "args": ["run", "build"],
-      "group": "build"
-    },
-    {
-      "label": "✅ Check",
-      "type": "shell",
-      "command": "pnpm",
-      "args": ["run", "check"]
-    },
-    {
-      "label": "🧠 Typecheck",
-      "type": "shell",
-      "command": "pnpm",
-      "args": ["run", "typecheck"],
-      "problemMatcher": ["$tsc"]
+      "args": ["run", "test"],
+      "group": "test"
     },
     {
       "label": "🧹 Lint",
@@ -48,11 +29,24 @@
       "args": ["run", "format"]
     },
     {
-      "label": "🧪 Test",
+      "label": "🧠 Typecheck",
       "type": "shell",
       "command": "pnpm",
-      "args": ["run", "test"],
-      "group": "test"
+      "args": ["run", "typecheck"],
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "✅ Check",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "check"]
+    },
+    {
+      "label": "🏗️ Build",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "build"],
+      "group": "build"
     },
     {
       "label": "📊 Coverage",
@@ -68,11 +62,23 @@
       "args": ["run", "check:deadcode"]
     },
     {
+      "label": "🖼️ Fixtures",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "fixtures"]
+    },
+    {
       "label": "🚦 CI",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "ci"],
       "group": "test"
+    },
+    {
+      "label": "📦 Install",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["install", "--frozen-lockfile"]
     }
   ]
 }

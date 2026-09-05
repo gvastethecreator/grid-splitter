@@ -54,6 +54,7 @@ export const ImageUploader = ({ onImageSelected, onInvalidFile }: ImageUploaderP
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     handleFiles(event.target.files);
+    event.target.value = "";
   };
 
   return (

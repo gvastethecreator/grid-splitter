@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { ToastMessage } from "@/types";
 
 const TOAST_DURATION = 4000;
+let nextToastId = 1;
 
 export const useToasts = () => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -13,7 +14,7 @@ export const useToasts = () => {
 
   const addToast = useCallback(
     (type: ToastMessage["type"], message: string) => {
-      const id = Date.now() + Math.floor(Math.random() * 1000);
+      const id = nextToastId++;
       setToasts((current) => [...current, { id, type, message }]);
       window.setTimeout(() => removeToast(id), TOAST_DURATION);
     },

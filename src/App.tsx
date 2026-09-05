@@ -1,19 +1,16 @@
 import {
-  AlertCircle,
   Download,
   Eraser,
   Grid3X3,
   Image as ImageIcon,
-  LayoutGrid,
   Loader2,
-  Maximize2,
   Monitor,
   Palette,
   Pipette,
+  RotateCcw,
   Scissors,
   Sparkles,
   Wand2,
-  X,
 } from "lucide-react";
 import {
   useCallback,
@@ -25,23 +22,30 @@ import {
   type MouseEvent,
 } from "react";
 
-import { ImageUploader } from "@/components/ImageUploader";
+import { HeroLanding } from "@/components/HeroLanding";
+import { PreviewStage } from "@/components/PreviewStage";
+import { WorkbenchHeader } from "@/components/WorkbenchHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SliderControl } from "@/components/ui/SliderControl";
 import { ToastViewport } from "@/components/ui/ToastViewport";
 import { Toggle } from "@/components/ui/Toggle";
 import { PALETTE_PRESETS } from "@/config/palettePresets";
+import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useToasts } from "@/hooks/useToasts";
 import { normalizeHexColor, rgbToHex } from "@/lib/colors";
 import { createSliceFileName, downloadDataUrl } from "@/lib/download";
 import { formatFileSize } from "@/lib/files";
 import { getAssetCount } from "@/lib/grid";
-import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
+import { extractDominantColors } from "@/lib/palette";
+import {
+  DEFAULT_BG_COLOR,
+  DEFAULT_COLS,
+  DEFAULT_ROWS,
+  PROCESS_DEBOUNCE_MS,
+  shouldSkipAutoDetectFollowUp,
+} from "@/lib/splitOptions";
+import { splitImageGridInWorker } from "@/services/gridSplitterService";
 import { ProcessingStatus, type ProcessedImage, type SplitOptions } from "@/types";
-
-const DEFAULT_ROWS = 3;
-const DEFAULT_COLS = 3;
-const DEFAULT_BG_COLOR = "#00ff00";
 
 const revokeSliceUrls = (images: ProcessedImage[]) => {
   for (const image of images) {
@@ -56,6 +60,7 @@ const App = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const processingRevisionRef = useRef(0);
+  const skipNextProcessRef = useRef(false);
 
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
@@ -85,30 +90,6 @@ const App = () => {
   const [isPickingColor, setIsPickingColor] = useState(false);
 
   const { addToast, toasts } = useToasts();
-
-  /* ── Keyboard shortcuts ── */
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (isPickingColor) {
-          setIsPickingColor(false);
-          return;
-        }
-
-        if (originalFile) {
-          resetState();
-        }
-      }
-
-      if ((event.ctrlKey || event.metaKey) && event.key === "e" && originalFile) {
-        event.preventDefault();
-        handleDownloadAll();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  });
 
   const processingOptions = useMemo<SplitOptions>(
     () => ({
@@ -159,7 +140,6 @@ const App = () => {
       ? [
           ...root.querySelectorAll<HTMLElement>('[data-animate="sidebar"]'),
           ...root.querySelectorAll<HTMLElement>('[data-animate="preview"]'),
-          ...root.querySelectorAll<HTMLElement>('[data-animate="card"]'),
         ]
       : heroRef.current
         ? [heroRef.current]
@@ -189,7 +169,7 @@ const App = () => {
     });
 
     return () => animations.forEach((animation) => animation.cancel());
-  }, [originalFile, slices.length]);
+  }, [originalFile]);
 
   useEffect(() => {
     if (!originalFile) {
@@ -274,17 +254,18 @@ const App = () => {
         return result.images;
       });
 
-      if (processingOptions.autoDetect && result.detectedLayout) {
-        if (result.detectedLayout.rows !== rows || result.detectedLayout.cols !== cols) {
-          setRows(result.detectedLayout.rows);
-          setCols(result.detectedLayout.cols);
-          addToast(
-            "magic",
-            `Grid detected automatically: ${result.detectedLayout.rows}×${result.detectedLayout.cols}.`,
-          );
+      if (shouldSkipAutoDetectFollowUp(processingOptions.autoDetect ?? false)) {
+        skipNextProcessRef.current = true;
+        if (result.detectedLayout) {
+          if (result.detectedLayout.rows !== rows || result.detectedLayout.cols !== cols) {
+            setRows(result.detectedLayout.rows);
+            setCols(result.detectedLayout.cols);
+            addToast(
+              "magic",
+              `Grid detected automatically: ${result.detectedLayout.rows}×${result.detectedLayout.cols}.`,
+            );
+          }
         }
-        setShouldAutoDetect(false);
-      } else if (processingOptions.autoDetect) {
         setShouldAutoDetect(false);
       }
 
@@ -304,9 +285,14 @@ const App = () => {
       return;
     }
 
+    if (skipNextProcessRef.current) {
+      skipNextProcessRef.current = false;
+      return;
+    }
+
     const timeoutId = window.setTimeout(() => {
       void processImage();
-    }, 140);
+    }, PROCESS_DEBOUNCE_MS);
 
     return () => {
       window.clearTimeout(timeoutId);
@@ -356,11 +342,11 @@ const App = () => {
     setShouldAutoDetect(false);
   };
 
-  const handleDownload = (dataUrl: string, index: number) => {
+  const handleDownload = useCallback((dataUrl: string, index: number) => {
     downloadDataUrl(dataUrl, createSliceFileName(index));
-  };
+  }, []);
 
-  const handleDownloadAll = () => {
+  const handleDownloadAll = useCallback(() => {
     if (slices.length === 0) {
       return;
     }
@@ -371,7 +357,7 @@ const App = () => {
         handleDownload(slice.dataUrl, slice.id);
       }, index * 120);
     });
-  };
+  }, [addToast, handleDownload, slices]);
 
   const handleColorInput = (event: ChangeEvent<HTMLInputElement>) => {
     const rawValue = event.target.value.trim();
@@ -380,8 +366,9 @@ const App = () => {
     }
   };
 
-  const resetState = () => {
+  const resetState = useCallback(() => {
     processingRevisionRef.current += 1;
+    skipNextProcessRef.current = false;
     setOriginalFile(null);
     setSourceImage(null);
     setStatus(ProcessingStatus.IDLE);
@@ -407,6 +394,35 @@ const App = () => {
     setPixelSnappingPalette(undefined);
     setSelectedPaletteName("Auto");
     setIsPickingColor(false);
+  }, []);
+
+  const handleEscape = useCallback(() => {
+    if (isPickingColor) {
+      setIsPickingColor(false);
+      return;
+    }
+
+    if (originalFile) {
+      resetState();
+    }
+  }, [isPickingColor, originalFile, resetState]);
+
+  const handleExportShortcut = useCallback(() => {
+    if (originalFile) {
+      handleDownloadAll();
+    }
+  }, [handleDownloadAll, originalFile]);
+
+  useKeyboardShortcuts({ onEscape: handleEscape, onExport: handleExportShortcut });
+
+  const handleRetry = () => {
+    skipNextProcessRef.current = false;
+    void processImage();
+  };
+
+  const handleRedetect = () => {
+    skipNextProcessRef.current = false;
+    setShouldAutoDetect(true);
   };
 
   const statusLabel =
@@ -432,48 +448,11 @@ const App = () => {
           Skip to content
         </a>
         <ToastViewport toasts={toasts} />
-        <div className="hero-glow mx-auto w-full max-w-4xl" id="main-content" ref={heroRef}>
-          <div className="surface-panel rounded-[32px] px-8 py-10 md:px-14 md:py-14">
-            <div className="mb-10 flex flex-col gap-5 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] shadow-[var(--shadow-soft)]">
-                <LayoutGrid className="h-8 w-8 text-[var(--color-accent)]" />
-              </div>
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-text-muted)]">
-                  Grid Splitter Studio
-                </p>
-                <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-text-primary)] md:text-5xl">
-                  Turn image grids into clean, export-ready assets.
-                </h1>
-                <p className="mx-auto max-w-2xl text-sm leading-7 text-[var(--color-text-secondary)] md:text-base">
-                  Detect the grid, trim borders, remove flat backgrounds, and shape pixel-ready
-                  output without sending the source image anywhere.
-                </p>
-              </div>
-            </div>
-
-            <ImageUploader
-              onImageSelected={setOriginalFile}
-              onInvalidFile={(reason) => addToast("error", reason)}
-            />
-
-            <div className="mt-8 grid gap-3 text-left md:grid-cols-3">
-              {[
-                { icon: Grid3X3, label: "Auto-detection", value: "Variable grids" },
-                { icon: Eraser, label: "Chroma Key", value: "Targeted cleanup" },
-                { icon: Monitor, label: "Pixel Snapping", value: "Controlled retro output" },
-              ].map(({ icon: Icon, label, value }) => (
-                <div className="surface-card fade-up rounded-2xl px-4 py-4" key={label}>
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] text-[var(--color-accent)]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">{label}</p>
-                  <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <HeroLanding
+          heroRef={heroRef}
+          onImageSelected={setOriginalFile}
+          onInvalidFile={(reason) => addToast("error", reason)}
+        />
       </div>
     );
   }
@@ -485,61 +464,12 @@ const App = () => {
       </a>
       <ToastViewport toasts={toasts} />
 
-      <header
-        aria-label="Main toolbar"
-        className="sticky top-0 z-30 border-b border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-app-bg)_92%,transparent)] backdrop-blur-xl"
-      >
-        <div className="mx-auto flex max-w-[1800px] items-center justify-between px-6 py-4 xl:px-8">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] shadow-[var(--shadow-soft)]">
-              <LayoutGrid className="h-5 w-5 text-[var(--color-accent)]" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-3">
-                <h1 className="truncate text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-text-primary)]">
-                  Splitter
-                </h1>
-                <span className="metric-pill hidden rounded-full px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] md:inline-flex">
-                  React 19 · Vite 8
-                </span>
-              </div>
-              <p className="truncate text-sm text-[var(--color-text-secondary)]">
-                {originalFile.name}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span
-              aria-live="polite"
-              className="status-pill inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)]"
-              role="status"
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  status === ProcessingStatus.COMPLETED
-                    ? "bg-[var(--color-success)]"
-                    : status === ProcessingStatus.PROCESSING
-                      ? "animate-pulse bg-[var(--color-accent)]"
-                      : status === ProcessingStatus.ERROR
-                        ? "bg-[var(--color-error)]"
-                        : "bg-white/20"
-                }`}
-              />
-              {statusLabel}
-            </span>
-
-            <button
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]"
-              onClick={resetState}
-              title="Close image"
-              type="button"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </header>
+      <WorkbenchHeader
+        fileName={originalFile.name}
+        onClose={resetState}
+        status={status}
+        statusLabel={statusLabel}
+      />
 
       <main className="mx-auto flex max-w-[1800px] flex-col gap-6 px-6 py-6 xl:flex-row xl:px-8">
         <aside
@@ -581,7 +511,17 @@ const App = () => {
               </section>
 
               <section>
-                <SectionHeader icon={Grid3X3} label="Grid" />
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <SectionHeader icon={Grid3X3} label="Grid" />
+                  <button
+                    className="inline-flex items-center gap-2 rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]"
+                    onClick={handleRedetect}
+                    type="button"
+                  >
+                    <Wand2 className="h-3.5 w-3.5" />
+                    Detect grid
+                  </button>
+                </div>
                 <div className="control-card rounded-3xl p-5">
                   <SliderControl
                     label="Rows"
@@ -652,6 +592,7 @@ const App = () => {
                       <div className="grid max-h-56 grid-cols-4 gap-2 overflow-y-auto pr-1">
                         {PALETTE_PRESETS.map((preset) => (
                           <button
+                            aria-label={`Select ${preset.name} palette`}
                             className={`rounded-2xl border p-2 text-center transition ${
                               selectedPaletteName === preset.name
                                 ? "border-[var(--color-border-strong)] bg-[var(--color-surface-strong)]"
@@ -726,6 +667,7 @@ const App = () => {
                   <SectionHeader icon={Eraser} label="Chroma Key" />
                   <div className="flex items-center gap-3">
                     <button
+                      aria-label="Sample color from canvas"
                       className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition ${
                         isPickingColor
                           ? "border-[var(--color-accent-strong)] bg-[var(--color-accent)] text-black"
@@ -833,10 +775,20 @@ const App = () => {
               </section>
             </div>
 
-            <div className="border-t border-[var(--color-border-soft)] p-5 md:p-6">
+            <div className="space-y-3 border-t border-[var(--color-border-soft)] p-5 md:p-6">
+              {status === ProcessingStatus.ERROR ? (
+                <button
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-text-primary)] transition hover:border-[var(--color-border-strong)]"
+                  onClick={handleRetry}
+                  type="button"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Retry processing
+                </button>
+              ) : null}
               <button
                 className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-[var(--color-border-soft)] bg-[linear-gradient(180deg,#f4f4f5,#d9dae0)] px-5 py-4 text-sm font-semibold uppercase tracking-[0.22em] text-black transition hover:translate-y-[-1px] hover:shadow-[var(--shadow-soft)] disabled:cursor-not-allowed disabled:opacity-40"
-                disabled={status !== ProcessingStatus.COMPLETED}
+                disabled={status !== ProcessingStatus.COMPLETED || slices.length === 0}
                 onClick={handleDownloadAll}
                 type="button"
               >
@@ -845,144 +797,22 @@ const App = () => {
                 ) : (
                   <Download className="h-5 w-5" />
                 )}
-                Export {assetCount} assets
+                Export {slices.length} assets
               </button>
             </div>
           </div>
         </aside>
 
-        <section
-          aria-label="Asset preview"
-          className="min-h-[60vh] flex-1"
-          data-animate="preview"
-          id="preview-section"
-        >
-          <div className="surface-panel h-full rounded-[28px] p-5 md:p-6">
-            <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <SectionHeader icon={LayoutGrid} label="Preview" />
-                <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-text-primary)]">
-                  Output ready to export
-                </h2>
-                <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-                  Download one slice from its card, or export the full batch from the controls.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <span className="metric-pill rounded-full px-3 py-2 text-xs font-medium">
-                  {slices.length} assets
-                </span>
-                <span className="metric-pill rounded-full px-3 py-2 text-xs font-medium">
-                  {rows} × {cols}
-                </span>
-                <span className="metric-pill rounded-full px-3 py-2 text-xs font-medium">
-                  {selectedPaletteName}
-                </span>
-              </div>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_260px]">
-              <div>
-                <div
-                  className="grid gap-4"
-                  style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-                >
-                  {slices.length > 0
-                    ? slices.map((slice) => (
-                        <button
-                          className="preview-card group relative aspect-square overflow-hidden rounded-3xl p-3 text-left transition hover:-translate-y-1"
-                          data-animate="card"
-                          key={slice.id}
-                          onClick={() => handleDownload(slice.dataUrl, slice.id)}
-                          type="button"
-                        >
-                          <div className="checkerboard flex h-full items-center justify-center overflow-hidden rounded-[22px] border border-[var(--color-border-soft)]">
-                            <img
-                              alt={`Slice ${slice.id + 1}`}
-                              className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
-                              src={slice.dataUrl}
-                              style={{
-                                imageRendering: pixelSnappingEnabled ? "pixelated" : "auto",
-                              }}
-                            />
-                          </div>
-
-                          <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
-                            #{slice.id + 1}
-                          </span>
-
-                          <div className="absolute bottom-5 right-5 flex flex-col items-end gap-2">
-                            <span className="rounded-full border border-white/10 bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur">
-                              <Maximize2 className="mr-1 inline h-3 w-3" />
-                              {slice.width} × {slice.height}
-                            </span>
-                            {slice.reductionPercentage > 0 ? (
-                              <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-black">
-                                <Scissors className="mr-1 inline h-3 w-3" />-
-                                {slice.reductionPercentage}%
-                              </span>
-                            ) : null}
-                          </div>
-                        </button>
-                      ))
-                    : Array.from({ length: assetCount }).map((_, index) => (
-                        <div
-                          className="preview-card flex aspect-square items-center justify-center rounded-3xl border border-dashed border-[var(--color-border-soft)] text-[var(--color-text-muted)]"
-                          key={`placeholder-${index}`}
-                        >
-                          <Loader2 className="h-5 w-5 animate-spin opacity-30" />
-                        </div>
-                      ))}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="surface-card rounded-3xl p-5">
-                  <div className="mb-4 flex items-center gap-3">
-                    <Wand2 className="h-5 w-5 text-[var(--color-accent)]" />
-                    <div>
-                      <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                        Quick read
-                      </h3>
-                      <p className="text-sm text-[var(--color-text-secondary)]">
-                        Local processing, visible results.
-                      </p>
-                    </div>
-                  </div>
-                  <ul className="space-y-3 text-sm text-[var(--color-text-secondary)]">
-                    <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Runs entirely in your browser. Source images never leave the device.
-                    </li>
-                    <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      A dedicated worker slices images without blocking the interface.
-                    </li>
-                    <li className="rounded-2xl border border-[var(--color-border-soft)] px-3 py-3">
-                      Manual grid controls recover quickly when auto-detection misses.
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="surface-card rounded-3xl p-5">
-                  <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
-                    <AlertCircle className="h-4 w-4 text-[var(--color-accent)]" />
-                    Usage tips
-                  </div>
-                  <ol className="space-y-3 text-sm text-[var(--color-text-secondary)]">
-                    <li>1. Load a rectangular or square image with visible grid boundaries.</li>
-                    <li>
-                      2. Let auto-detection run first. If it misses, set rows and columns manually.
-                    </li>
-                    <li>3. Enable Pixel Snapping only when you want deliberate retro reduction.</li>
-                    <li>
-                      4. Sample a background color, then export individual slices or the full batch.
-                    </li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PreviewStage
+          assetCount={assetCount}
+          cols={cols}
+          onDownloadSlice={handleDownload}
+          pixelSnappingEnabled={pixelSnappingEnabled}
+          rows={rows}
+          selectedPaletteName={selectedPaletteName}
+          slices={slices}
+          status={status}
+        />
       </main>
     </div>
   );

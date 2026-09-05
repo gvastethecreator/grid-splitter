@@ -1,5 +1,7 @@
-import { rgbToHex } from "@/lib/colors";
+import { extractDominantColors } from "@/lib/palette";
 import type { MainMessage, ProcessResult, SplitOptions, WorkerMessage } from "@/types";
+
+export { extractDominantColors };
 
 let workerInstance: Worker | null = null;
 let nextRequestId = 1;
@@ -54,6 +56,15 @@ const getWorker = (): Worker => {
   return workerInstance;
 };
 
+export const resetGridSplitterWorker = (): void => {
+  for (const pending of pendingRequests.values()) {
+    pending.reject(new Error("The image worker was reset."));
+  }
+  pendingRequests.clear();
+  workerInstance?.terminate();
+  workerInstance = null;
+};
+
 export const splitImageGridInWorker = async (
   file: File,
   options: SplitOptions,
@@ -72,41 +83,4 @@ export const splitImageGridInWorker = async (
       reject(error instanceof Error ? error : new Error(String(error)));
     }
   });
-};
-
-export const extractDominantColors = (image: HTMLImageElement, count = 6): string[] => {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const context = canvas.getContext("2d");
-
-  if (!context) {
-    return [];
-  }
-
-  context.drawImage(image, 0, 0, 64, 64);
-  const pixels = context.getImageData(0, 0, 64, 64).data;
-  const colorCounts = new Map<string, number>();
-
-  for (let index = 0; index < pixels.length; index += 8) {
-    const alpha = pixels[index + 3] ?? 0;
-    if (alpha < 128) {
-      continue;
-    }
-
-    const red = Math.round((pixels[index] ?? 0) / 10) * 10;
-    const green = Math.round((pixels[index + 1] ?? 0) / 10) * 10;
-    const blue = Math.round((pixels[index + 2] ?? 0) / 10) * 10;
-    const key = `${red},${green},${blue}`;
-
-    colorCounts.set(key, (colorCounts.get(key) ?? 0) + 1);
-  }
-
-  return [...colorCounts.entries()]
-    .sort((left, right) => right[1] - left[1])
-    .slice(0, count)
-    .map(([value]) => {
-      const [red = 0, green = 0, blue = 0] = value.split(",").map(Number);
-      return rgbToHex(red, green, blue);
-    });
 };

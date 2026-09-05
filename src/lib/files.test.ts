@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it } from "vitest";
 
 import { MAX_IMAGE_FILE_SIZE, formatFileSize, validateImageFile } from "@/lib/files";
 

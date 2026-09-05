@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { extractDominantColors, splitImageGridInWorker } from "@/services/gridSplitterService";
+import { createDefaultSplitOptions } from "@/lib/splitOptions";
+import {
+  extractDominantColors,
+  resetGridSplitterWorker,
+  splitImageGridInWorker,
+} from "@/services/gridSplitterService";
 import type { MainMessage, WorkerMessage } from "@/types";
 
 let nextWorkerMessage: Omit<WorkerMessage, "requestId">;
@@ -32,6 +37,8 @@ class MockWorker {
       MockWorker.emit({ ...nextWorkerMessage, requestId: message.requestId } as WorkerMessage);
     });
   }
+
+  terminate() {}
 }
 
 const createElement = document.createElement.bind(document);
@@ -50,6 +57,7 @@ describe("gridSplitterService", () => {
   });
 
   afterEach(() => {
+    resetGridSplitterWorker();
     vi.restoreAllMocks();
   });
 
@@ -72,23 +80,7 @@ describe("gridSplitterService", () => {
     };
 
     const file = new File(["grid"], "grid.png", { type: "image/png" });
-    const result = await splitImageGridInWorker(file, {
-      autoDetect: true,
-      bgRemoveColor: "#00ff00",
-      bgRemoveEnabled: false,
-      bgRemoveSmoothness: 15,
-      bgRemoveSpill: 20,
-      bgRemoveTolerance: 25,
-      cols: 3,
-      padding: 0,
-      pixelSnappingColors: 16,
-      pixelSnappingEnabled: false,
-      pixelSnappingPalette: undefined,
-      pixelSnappingQuantize: true,
-      pixelSnappingSize: 64,
-      rows: 3,
-      threshold: 30,
-    });
+    const result = await splitImageGridInWorker(file, createDefaultSplitOptions());
 
     expect(result.detectedLayout).toEqual({ cols: 2, rows: 2 });
     expect(result.images[0]).toMatchObject({
@@ -107,45 +99,16 @@ describe("gridSplitterService", () => {
     };
 
     await expect(
-      splitImageGridInWorker(new File(["grid"], "grid.png", { type: "image/png" }), {
-        autoDetect: false,
-        bgRemoveColor: "#00ff00",
-        bgRemoveEnabled: false,
-        bgRemoveSmoothness: 15,
-        bgRemoveSpill: 20,
-        bgRemoveTolerance: 25,
-        cols: 3,
-        padding: 0,
-        pixelSnappingColors: 16,
-        pixelSnappingEnabled: false,
-        pixelSnappingPalette: undefined,
-        pixelSnappingQuantize: true,
-        pixelSnappingSize: 64,
-        rows: 3,
-        threshold: 30,
-      }),
+      splitImageGridInWorker(
+        new File(["grid"], "grid.png", { type: "image/png" }),
+        createDefaultSplitOptions({ autoDetect: false }),
+      ),
     ).rejects.toThrow("worker failed");
   });
 
   it("correlates concurrent responses by request id", async () => {
     autoRespond = false;
-    const options = {
-      autoDetect: false,
-      bgRemoveColor: "#00ff00",
-      bgRemoveEnabled: false,
-      bgRemoveSmoothness: 15,
-      bgRemoveSpill: 20,
-      bgRemoveTolerance: 25,
-      cols: 2,
-      padding: 0,
-      pixelSnappingColors: 16,
-      pixelSnappingEnabled: false,
-      pixelSnappingPalette: undefined,
-      pixelSnappingQuantize: true,
-      pixelSnappingSize: 64,
-      rows: 2,
-      threshold: 30,
-    };
+    const options = createDefaultSplitOptions({ autoDetect: false, cols: 2, rows: 2 });
     const first = splitImageGridInWorker(new File(["first"], "first.png"), options);
     const second = splitImageGridInWorker(new File(["second"], "second.png"), options);
 

@@ -33,11 +33,11 @@
     "check": "node ./scripts/run-with-log.mjs check -- vp check",
     "lint": "node ./scripts/run-with-log.mjs lint -- oxlint .",
     "lint:fix": "node ./scripts/run-with-log.mjs lint-fix -- oxlint . --fix",
-    "format": "node ./scripts/run-with-log.mjs format -- oxfmt .",
-    "format:check": "node ./scripts/run-with-log.mjs format-check -- oxfmt . --check",
+    "format": "node ./scripts/run-with-log.mjs format -- vp fmt",
+    "format:check": "node ./scripts/run-with-log.mjs format-check -- vp fmt --check",
     "typecheck": "node ./scripts/run-with-log.mjs typecheck -- tsc --noEmit -p tsconfig.json",
     "test": "node ./scripts/run-with-log.mjs test -- vitest run",
-    "test:watch": "vp test",
+    "test:watch": "vitest",
     "coverage": "node ./scripts/run-with-log.mjs coverage -- vitest run --coverage",
     "fixtures": "node ./scripts/generate-fixtures.mjs",
     "check:deadcode": "knip",
@@ -64,7 +64,7 @@
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.9",
     "vite-plus": "^0.2.9",
-    "vitest": "4.1.10"
+    "vitest": "catalog:"
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0",

@@ -12,7 +12,7 @@ Thanks for your interest in Grid Splitter. The project is small, so the contribu
 
 Requirements:
 
-- pnpm `>= 12`
+- pnpm `11.21.0` (see `packageManager`). Engines accept `>=11.21.0`.
 - Node.js `24.15.0` (see `.node-version`). Engines also accept `^22.22.2` and `>=26.0.0`.
 
 Install dependencies:
