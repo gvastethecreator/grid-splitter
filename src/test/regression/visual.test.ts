@@ -69,7 +69,7 @@ describe("regression: nombres de archivo estables para cada fixture", () => {
     expect(count).toBe(9);
 
     const names = Array.from({ length: count }, (_, i) => createSliceFileName(i));
-    expect(names[0]).toBe("slice_1.png");
-    expect(names[8]).toBe("slice_9.png");
+    expect(names[0]).toBe("slice_01.png");
+    expect(names[8]).toBe("slice_09.png");
   });
 });

@@ -1,72 +1,69 @@
-import { LayoutGrid, X } from "lucide-react";
+import { Download, Grid3X3, Loader2, Scan, X } from "lucide-react";
 
 import { ProcessingStatus } from "@/types";
 
+type Mode = "grid" | "dynamic";
+
 interface WorkbenchHeaderProps {
+  canExport: boolean;
+  count: number;
   fileName: string;
+  isZipping: boolean;
+  mode: Mode;
   onClose: () => void;
+  onExport: () => void;
+  onModeChange: (mode: Mode) => void;
   status: ProcessingStatus;
-  statusLabel: string;
 }
 
 export const WorkbenchHeader = ({
+  canExport,
+  count,
   fileName,
+  isZipping,
+  mode,
   onClose,
+  onExport,
+  onModeChange,
   status,
-  statusLabel,
 }: WorkbenchHeaderProps) => (
-  <header
-    aria-label="Main toolbar"
-    className="sticky top-0 z-30 border-b border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-app-bg)_92%,transparent)] backdrop-blur-xl"
-  >
-    <div className="mx-auto flex max-w-[1800px] items-center justify-between px-6 py-4 xl:px-8">
-      <div className="flex min-w-0 items-center gap-4">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] shadow-[var(--shadow-soft)]">
-          <LayoutGrid className="h-5 w-5 text-[var(--color-accent)]" />
-        </div>
-        <div className="min-w-0">
-          <div className="flex items-center gap-3">
-            <h1 className="truncate text-sm font-semibold uppercase tracking-[0.22em] text-[var(--color-text-primary)]">
-              Splitter
-            </h1>
-            <span className="metric-pill hidden rounded-full px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] md:inline-flex">
-              React 19 · Vite 8
-            </span>
-          </div>
-          <p className="truncate text-sm text-[var(--color-text-secondary)]">{fileName}</p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3">
-        <span
-          aria-live="polite"
-          className="status-pill inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)]"
-          role="status"
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              status === ProcessingStatus.COMPLETED
-                ? "bg-[var(--color-success)]"
-                : status === ProcessingStatus.PROCESSING
-                  ? "animate-pulse bg-[var(--color-accent)]"
-                  : status === ProcessingStatus.ERROR
-                    ? "bg-[var(--color-error)]"
-                    : "bg-white/20"
-            }`}
-          />
-          {statusLabel}
-        </span>
-
-        <button
-          aria-label="Close image"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]"
-          onClick={onClose}
-          title="Close image"
-          type="button"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
+  <header aria-label="Main toolbar" className="topbar">
+    <span className="brand">
+      <Grid3X3 aria-hidden="true" size={18} />
+      grid<span>splitter</span>
+    </span>
+    <span className="file-name" title={fileName}>
+      {fileName}
+    </span>
+    <div aria-label="Split mode" className="segmented" role="group">
+      <button aria-pressed={mode === "grid"} onClick={() => onModeChange("grid")} type="button">
+        <Grid3X3 aria-hidden="true" size={15} />
+        Grid
+      </button>
+      <button
+        aria-pressed={mode === "dynamic"}
+        onClick={() => onModeChange("dynamic")}
+        type="button"
+      >
+        <Scan aria-hidden="true" size={15} />
+        Dynamic
+      </button>
     </div>
+    <span aria-live="polite" className={`status status-${status.toLowerCase()}`} role="status">
+      {status === ProcessingStatus.PROCESSING ? "Processing" : null}
+      {status === ProcessingStatus.ERROR ? "Needs attention" : null}
+    </span>
+    <button className="primary" disabled={!canExport || isZipping} onClick={onExport} type="button">
+      {status === ProcessingStatus.PROCESSING || isZipping ? (
+        <Loader2 aria-hidden="true" className="animate-spin" size={16} />
+      ) : (
+        <Download aria-hidden="true" size={16} />
+      )}
+      Download ZIP
+      <span className="count">{count}</span>
+    </button>
+    <button aria-label="Close image" className="icon-button" onClick={onClose} type="button">
+      <X aria-hidden="true" size={17} />
+    </button>
   </header>
 );

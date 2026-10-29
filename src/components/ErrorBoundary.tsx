@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         role="alert"
       >
         <div className="surface-panel w-full max-w-lg rounded-[28px] px-8 py-10 text-center">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)]">
+          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-surface-elevated)]">
             <AlertCircle className="h-7 w-7 text-[var(--color-error)]" />
           </div>
 
@@ -46,13 +46,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             The application hit an unexpected error. Try again or reload the page.
           </p>
 
-          <pre className="mb-6 max-h-32 overflow-auto rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] p-4 text-left font-mono text-xs text-[var(--color-text-muted)]">
+          <pre className="mb-6 max-h-32 overflow-auto rounded-2xl bg-[var(--color-surface-elevated)] p-4 text-left font-mono text-xs text-[var(--color-text-muted)]">
             {this.state.error.message}
           </pre>
 
           <div className="flex justify-center gap-3">
             <button
-              className="inline-flex items-center gap-2 rounded-2xl border border-[var(--color-border-soft)] bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition hover:border-[var(--color-border-strong)]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition hover:bg-[var(--color-surface-strong)]"
               onClick={this.handleReset}
               type="button"
             >
@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Try again
             </button>
             <button
-              className="inline-flex items-center gap-2 rounded-2xl border border-[var(--color-border-soft)] bg-[linear-gradient(180deg,#f4f4f5,#d9dae0)] px-5 py-3 text-sm font-semibold text-black transition hover:translate-y-[-1px]"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-on-accent)] transition hover:translate-y-[-1px]"
               onClick={() => window.location.reload()}
               type="button"
             >

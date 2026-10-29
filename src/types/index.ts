@@ -5,6 +5,7 @@ export interface ProcessedImage {
   width: number;
   height: number;
   reductionPercentage: number;
+  sourceBounds?: GridCell;
 }
 
 export interface WorkerProcessedImage {
@@ -14,6 +15,7 @@ export interface WorkerProcessedImage {
   width: number;
   height: number;
   reductionPercentage: number;
+  sourceBounds?: GridCell;
 }
 
 interface DetectedLayout {
@@ -23,11 +25,14 @@ interface DetectedLayout {
 
 export interface ProcessResult {
   images: ProcessedImage[];
+  /** Dynamic mode: stray fragments left out of `images`. */
+  excludedStrays?: GridCell[];
   detectedLayout?: DetectedLayout;
 }
 
 export interface WorkerProcessResult {
   images: WorkerProcessedImage[];
+  excludedStrays?: GridCell[];
   detectedLayout?: DetectedLayout;
 }
 
@@ -38,7 +43,24 @@ export enum ProcessingStatus {
   ERROR = "ERROR",
 }
 
+export interface SpriteDetectOptions {
+  /** Alpha at or above this value seeds a sprite (strong pixel). */
+  alphaHigh: number;
+  /** Alpha at or above this value may join a sprite through the halo (weak pixel). */
+  alphaLow: number;
+  /** Maximum distance in pixels a sprite grows through weak pixels. */
+  haloRadius: number;
+  /** Strong components smaller than this stay pending and merge into the nearest sprite. */
+  minStrongPixels: number;
+}
+
 export interface SplitOptions {
+  mode?: "grid" | "dynamic";
+  /** Dynamic mode: expected sprite count, 0 finds every solid component. */
+  spriteCount: number;
+  /** Dynamic mode: cut far-away stray fragments as their own images instead of excluding them. */
+  includeStrays: boolean;
+  sprites: SpriteDetectOptions;
   autoDetect?: boolean;
   threshold: number;
   padding: number;

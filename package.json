@@ -44,6 +44,7 @@
     "ci": "pnpm run check && pnpm run coverage && pnpm run build"
   },
   "dependencies": {
+    "fflate": "^0.8.3",
     "lucide-react": "^1.31.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

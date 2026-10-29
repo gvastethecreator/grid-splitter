@@ -8,10 +8,8 @@ export const Toggle = ({ checked, label, onChange }: ToggleProps) => (
   <button
     aria-label={label}
     aria-pressed={checked}
-    className={`relative inline-flex h-6 w-11 items-center rounded-full border transition ${
-      checked
-        ? "border-[var(--color-accent-strong)] bg-[var(--color-accent)]"
-        : "border-[var(--color-border-soft)] bg-[var(--color-surface-strong)]"
+    className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
+      checked ? "bg-[var(--color-accent)]" : "bg-[var(--color-surface-strong)]"
     }`}
     onClick={() => onChange(!checked)}
     type="button"

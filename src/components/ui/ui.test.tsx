@@ -4,24 +4,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SliderControl } from "@/components/ui/SliderControl";
 import { ToastViewport } from "@/components/ui/ToastViewport";
 import { Toggle } from "@/components/ui/Toggle";
+import { NumberControl } from "@/components/ui/NumberControl";
 import type { ToastMessage } from "@/types";
-
-describe("SectionHeader", () => {
-  it("renders label text", () => {
-    render(<SectionHeader label="Grid" />);
-    expect(screen.getByText("Grid")).toBeInTheDocument();
-  });
-
-  it("renders optional icon", () => {
-    const MockIcon = (props: Record<string, unknown>) => <svg data-testid="icon" {...props} />;
-    render(<SectionHeader icon={MockIcon} label="Source" />);
-    expect(screen.getByTestId("icon")).toBeInTheDocument();
-  });
-});
 
 describe("SliderControl", () => {
   it("renders label and current value", () => {
@@ -45,6 +32,29 @@ describe("SliderControl", () => {
     fireEvent.change(slider, { target: { value: "50" } });
 
     expect(onChange).toHaveBeenCalledWith(50);
+  });
+});
+
+describe("NumberControl", () => {
+  it("allows replacing a value, restores empty input and bounds invalid values on blur", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <NumberControl label="Rows" min={1} max={6} value={3} onChange={onChange} />,
+    );
+    const input = screen.getByRole("spinbutton", { name: "Rows" });
+    await user.clear(input);
+    expect(onChange).not.toHaveBeenCalled();
+    await user.type(input, "4");
+    expect(onChange).toHaveBeenLastCalledWith(4);
+    rerender(<NumberControl label="Rows" min={1} max={6} value={4} onChange={onChange} />);
+    await user.clear(input);
+    await user.tab();
+    expect(input).toHaveValue(4);
+    await user.clear(input);
+    await user.type(input, "9{Enter}");
+    expect(onChange).toHaveBeenLastCalledWith(6);
+    expect(input).toHaveValue(6);
   });
 });
 

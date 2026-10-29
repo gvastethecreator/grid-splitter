@@ -2,6 +2,7 @@
 
 import { applyChromaKey } from "@/lib/chromaKey";
 import { buildDetectedCells, computeWorkSize, detectGridFromBuffer } from "@/lib/detectGrid";
+import { detectSprites } from "@/lib/detectSprites";
 import { buildManualGrid, getScaledDimensions } from "@/lib/grid";
 import { quantizePixelBuffer } from "@/lib/pixelSnap";
 import { findTrimBounds } from "@/lib/trimImage";
@@ -121,12 +122,36 @@ const processCell = async (
   cell: GridCell,
   index: number,
   options: SplitOptions,
+  spriteLabels?: Uint32Array,
 ): Promise<WorkerProcessedImage> => {
-  let cellCanvas = new OffscreenCanvas(cell.w, cell.h);
+  const padding = spriteLabels ? options.padding : 0;
+  let cellCanvas = new OffscreenCanvas(cell.w + padding * 2, cell.h + padding * 2);
   const cellContext = cellCanvas.getContext("2d");
-  cellContext?.drawImage(mainCanvas, cell.x, cell.y, cell.w, cell.h, 0, 0, cell.w, cell.h);
+  cellContext?.drawImage(
+    mainCanvas,
+    cell.x,
+    cell.y,
+    cell.w,
+    cell.h,
+    padding,
+    padding,
+    cell.w,
+    cell.h,
+  );
 
-  if (options.bgRemoveEnabled) {
+  if (spriteLabels && cellContext) {
+    const pixels = cellContext.getImageData(padding, padding, cell.w, cell.h);
+    for (let y = 0; y < cell.h; y += 1) {
+      for (let x = 0; x < cell.w; x += 1) {
+        if (spriteLabels[(cell.y + y) * mainCanvas.width + cell.x + x] !== index + 1) {
+          pixels.data.fill(0, (y * cell.w + x) * 4, (y * cell.w + x + 1) * 4);
+        }
+      }
+    }
+    cellContext.putImageData(pixels, padding, padding);
+  }
+
+  if (options.bgRemoveEnabled && !spriteLabels) {
     applyChromaToCanvas(
       cellCanvas,
       options.bgRemoveColor,
@@ -137,7 +162,7 @@ const processCell = async (
   }
 
   let reductionPercentage = 0;
-  if (options.threshold > 0) {
+  if (options.threshold > 0 && !spriteLabels) {
     const trimmed = trimCanvas(cellCanvas, options.threshold, options.padding);
     cellCanvas = trimmed.canvas;
     reductionPercentage = trimmed.reductionPercentage;
@@ -160,6 +185,7 @@ const processCell = async (
     originalIndex: index,
     reductionPercentage,
     width: cellCanvas.width,
+    sourceBounds: cell,
   };
 };
 
@@ -169,8 +195,33 @@ const processGrid = async (
 ): Promise<WorkerProcessResult> => {
   let gridCells: GridCell[];
   let detectedLayout: WorkerProcessResult["detectedLayout"];
+  let spriteLabels: Uint32Array | undefined;
+  let excludedStrays: GridCell[] | undefined;
+  const mainCanvas = new OffscreenCanvas(image.width, image.height);
+  const mainContext = mainCanvas.getContext("2d");
+  if (!mainContext) throw new Error("Could not create the image canvas.");
+  mainContext.drawImage(image, 0, 0);
 
-  if (options.autoDetect) {
+  if (options.mode === "dynamic") {
+    if (options.bgRemoveEnabled) {
+      applyChromaToCanvas(
+        mainCanvas,
+        options.bgRemoveColor,
+        options.bgRemoveTolerance,
+        options.bgRemoveSmoothness,
+        options.bgRemoveSpill,
+      );
+    }
+    const detected = detectSprites(
+      mainContext.getImageData(0, 0, image.width, image.height),
+      options.spriteCount,
+      options.sprites,
+    );
+    const strays = detected.strays.map((stray) => stray.cell);
+    gridCells = options.includeStrays ? [...detected.cells, ...strays] : detected.cells;
+    excludedStrays = options.includeStrays ? [] : strays;
+    spriteLabels = detected.labels;
+  } else if (options.autoDetect) {
     const detectedGrid = detectGrid(image);
     if (detectedGrid) {
       detectedLayout = { rows: detectedGrid.rows.length, cols: detectedGrid.cols.length };
@@ -182,15 +233,11 @@ const processGrid = async (
     gridCells = buildManualGrid(image.width, image.height, options.rows, options.cols);
   }
 
-  const mainCanvas = new OffscreenCanvas(image.width, image.height);
-  const mainContext = mainCanvas.getContext("2d");
-  mainContext?.drawImage(image, 0, 0);
-
   const images = await Promise.all(
-    gridCells.map((cell, index) => processCell(mainCanvas, cell, index, options)),
+    gridCells.map((cell, index) => processCell(mainCanvas, cell, index, options, spriteLabels)),
   );
 
-  return { detectedLayout, images };
+  return { detectedLayout, excludedStrays, images };
 };
 
 const handleMessage = async (message: MainMessage) => {

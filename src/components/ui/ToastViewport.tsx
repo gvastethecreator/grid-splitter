@@ -25,7 +25,7 @@ export const ToastViewport = ({ toasts }: ToastViewportProps) => (
 
       return (
         <div
-          className="toast-enter pointer-events-auto flex items-start gap-3 rounded-2xl border border-[var(--color-border-soft)] bg-[color-mix(in_srgb,var(--color-surface-elevated)_92%,transparent)] px-4 py-3 text-sm text-[var(--color-text-primary)] shadow-[var(--shadow-elevated)] backdrop-blur"
+          className="toast-enter pointer-events-auto flex items-start gap-3 rounded-2xl bg-[color-mix(in_srgb,var(--color-surface-elevated)_92%,transparent)] px-4 py-3 text-sm text-[var(--color-text-primary)] shadow-[var(--shadow-elevated)] backdrop-blur"
           key={toast.id}
         >
           <Icon className={`mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent)] ${iconClassName}`} />

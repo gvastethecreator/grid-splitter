@@ -47,5 +47,8 @@ Thumbs.db
 *.bak
 *.tmp
 
+# Vitest 5 artifacts
+.vitest/
+
 # Internal readiness reports (not for public repo)
 PUBLIC_READINESS_REPORT.md
