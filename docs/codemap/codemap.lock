@@ -1,71 +1,495 @@
 {
-  "source_commit": "9b92ff755373ef14cc1204ee59a50b29c7359550",
+  "schema_version": 2,
+  "source_commit": "0cc5997a2b771e21b9f763d6faf2ce55cc8ff683",
   "working_tree_dirty": true,
-  "generated_at": "2026-09-05T05:08:00Z",
-  "scanned_scope": [
-    "."
-  ],
-  "excluded_directories": [
-    ".agents",
-    ".cache",
-    ".git",
-    ".hg",
-    ".next",
-    ".nuxt",
-    ".obsidian",
-    ".svn",
-    ".turbo",
-    ".venv",
-    ".vscode",
-    "__pycache__",
-    "build",
-    "coverage",
-    "dist",
-    "docs/codemap",
-    "generated",
-    "node_modules",
-    "out",
-    "target",
-    "vendor",
-    "venv"
-  ],
-  "fingerprint_algorithm": "sha256-path-content-v2",
-  "modules": [
-    {
-      "id": ".",
-      "path": ".",
-      "file_count": 13,
-      "fingerprint": "a5a0f688efae5fef669f971914cdb72a22fd82b38d6f1fbedcc132f93f1d8191"
+  "generated_at": "2026-10-29T19:47:50Z",
+  "generation_id": "2f3ed7a9c98a49e78c40f0727e468933a90165060f0d2980a07d2ad0dbc16cd1",
+  "analysis": {
+    "version": "syntax-1",
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
+  },
+  "inventory": {
+    "policy": {
+      "inventory": "working-tree",
+      "scope": [
+        "."
+      ],
+      "exclude": [
+        ".agents",
+        ".cache",
+        ".git",
+        ".hg",
+        ".next",
+        ".nuxt",
+        ".obsidian",
+        ".scratch",
+        ".svn",
+        ".turbo",
+        ".venv",
+        ".vscode",
+        "__pycache__",
+        "build",
+        "coverage",
+        "dist",
+        "docs/codemap",
+        "generated",
+        "node_modules",
+        "out",
+        "target",
+        "vendor",
+        "venv"
+      ],
+      "config_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     },
-    {
-      "id": ".github",
-      "path": ".github",
-      "file_count": 3,
-      "fingerprint": "01682fbaa4fb95f7076cfe05088c769c4fd1b9165881dc54f4c2773055f13986"
-    },
-    {
-      "id": "docs",
-      "path": "docs",
-      "file_count": 5,
-      "fingerprint": "5ace18593421b0f1dc2298f96a48e7638532f209382e9a7bb4d8e235fce37438"
-    },
-    {
-      "id": "logs",
-      "path": "logs",
-      "file_count": 1,
-      "fingerprint": "1aee00a19eb52bd74dbf793fa35391a6a3a68ccc28b188aef8bb78b44bda53f1"
-    },
-    {
-      "id": "scripts",
-      "path": "scripts",
-      "file_count": 2,
-      "fingerprint": "da55d96c1e78769f114ebb623787d1fb2e247b6b9deee87bba9cf9e3267e03cd"
-    },
-    {
-      "id": "src",
-      "path": "src",
-      "file_count": 36,
-      "fingerprint": "81cb6010bb1cb897dc3c4ef79b43bee380a36bedcd4c1765672bde6802addf83"
-    }
-  ]
+    "files": [
+      {
+        "path": "package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d3ca761a4427a373cf54e10c2e43f10b014886d5dbafbee1e846fddca7f7d18a",
+        "size": 2515
+      },
+      {
+        "path": "scripts/generate-fixtures.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6e39a3162c924ed5a46f202ea20ad78e38fbc66934d8d58962cd1de2a0f52059",
+        "size": 3713
+      },
+      {
+        "path": "scripts/run-with-log.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "53d6d1a81240da017cfb74fbd14d74e3c8f57a7fefb469d34197ac60c7b2008c",
+        "size": 2126
+      },
+      {
+        "path": "src/App.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c64b29532d0ed535dfc194b67e89a30753df9860234d6203c5630ab49cfa285d",
+        "size": 12651
+      },
+      {
+        "path": "src/App.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f8c38221c680900534ef03c1553b6ad6266e159ecff51414fbb6e8b15437bf58",
+        "size": 10615
+      },
+      {
+        "path": "src/components/EmptyState.tsx",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "018cafa348e614a89e9c526e5228763b5544cf5be2fe0c5bae2377676e7c0049",
+        "size": 694
+      },
+      {
+        "path": "src/components/ErrorBoundary.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1948570dd100f2bf069b84120950c67a0c3bf0bbe288c11a3ee3637d2175489b",
+        "size": 2140
+      },
+      {
+        "path": "src/components/ErrorBoundary.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "30f0e22ebc37a05bbac8e2796a585368971356c5822396773a5c76706b7fbe4a",
+        "size": 2631
+      },
+      {
+        "path": "src/components/HeroLanding.tsx",
+        "origin": "tracked",
+        "state": "missing",
+        "digest": null,
+        "size": 0
+      },
+      {
+        "path": "src/components/ImageUploader.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e8b6cd461e912321dad8636d14985a577150f34b2b7c7b350c5aa3a648cf1e1d",
+        "size": 865
+      },
+      {
+        "path": "src/components/ImageUploader.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d0be4b4fa804756a5ba4a8fd739be1a8fd183fbafc09871fbe336cb58f2c00f6",
+        "size": 1041
+      },
+      {
+        "path": "src/components/PreviewStage.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "877ef03b17fa05f33e0464f5d564d75567bf9b147032aeff72c31873eacd7d97",
+        "size": 1999
+      },
+      {
+        "path": "src/components/SettingsPanel.tsx",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "56c9f0c85df845057511663d8a722b676a600430678698c0508920d27fc5ae4b",
+        "size": 11703
+      },
+      {
+        "path": "src/components/SourcePreview.tsx",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "a7e2711c159fb9c3357ffb57db9d4476c77a2aaf790ffa4ccd410a91318b6fe3",
+        "size": 3333
+      },
+      {
+        "path": "src/components/WorkbenchHeader.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5d944b00f75763467006475ba0f4337ab3777ce7393a8ee29c7d87dedbee57f8",
+        "size": 2078
+      },
+      {
+        "path": "src/components/ui/NumberControl.tsx",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "c46974dc08685a7adaa3077b19b2240b94c6d3f35fd09930dffd1547037ef711",
+        "size": 1327
+      },
+      {
+        "path": "src/components/ui/SectionHeader.tsx",
+        "origin": "tracked",
+        "state": "missing",
+        "digest": null,
+        "size": 0
+      },
+      {
+        "path": "src/components/ui/SliderControl.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3fcb64f24353089917ca24000631828715115583a894b65a9ada032a9251a4f4",
+        "size": 1317
+      },
+      {
+        "path": "src/components/ui/ToastViewport.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "df13bbf06634fed734235ed8c9633a68c1f89127c030881459a3c7150a82e44a",
+        "size": 1192
+      },
+      {
+        "path": "src/components/ui/Toggle.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ea8275e1f1dd666ee0d1de62d8cd2549558bad109b3d032445d5eab551db09bc",
+        "size": 659
+      },
+      {
+        "path": "src/components/ui/ui.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "704b2ed6cace8d5b4797d6cb8c60aa952a0859c5bfb7c282be0d0e5e35bd3543",
+        "size": 4268
+      },
+      {
+        "path": "src/config/palettePresets.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2e1343c13de85925865ad38feecd9380ff010b82f8c385ff435f8be5583776ee",
+        "size": 10179
+      },
+      {
+        "path": "src/hooks/useImageIntake.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "a352a0ba2fb281a99d99df875794be91e83e26c2eed772ddc293afb6ca36333b",
+        "size": 2298
+      },
+      {
+        "path": "src/hooks/useKeyboardShortcuts.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8a99d44e6d04119e92934a9a05f63b7a7a4033f1910f8c0da6b20dd3c9810e8b",
+        "size": 702
+      },
+      {
+        "path": "src/hooks/useKeyboardShortcuts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "cbe329214f45bdb81b2c493f1591908f9ff471037d7063e2028667a12470ab4a",
+        "size": 683
+      },
+      {
+        "path": "src/hooks/useToasts.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "18176228d3bf1a09fd248350c46a32abe5c2ecdc02a592817575e42108a7b07b",
+        "size": 2159
+      },
+      {
+        "path": "src/hooks/useToasts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8a890938de194bbf3a04030ce9c39d3ac5c7b3a041ecbda6ac596be7b7ffc375",
+        "size": 798
+      },
+      {
+        "path": "src/lib/chromaKey.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "49c2c550980e29b315bcf3879d544fcafe130893689b4df6602a9b20bcf8d5e1",
+        "size": 879
+      },
+      {
+        "path": "src/lib/chromaKey.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5a032bbef6915a75883bce03e85ec11cb9096cffc5af1ff566be74e038eba1ef",
+        "size": 2159
+      },
+      {
+        "path": "src/lib/colors.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5744c9e2cf12abd43f51053fadd64e4ef894b6727b09a4d5677627c1f6296077",
+        "size": 586
+      },
+      {
+        "path": "src/lib/colors.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "aa498b90d211f64041fc719cd641a55fd47737f93c228f63300001ef1e20a669",
+        "size": 1246
+      },
+      {
+        "path": "src/lib/detectGrid.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
+        "size": 2380
+      },
+      {
+        "path": "src/lib/detectGrid.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
+        "size": 4251
+      },
+      {
+        "path": "src/lib/detectSprites.test.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
+        "size": 5475
+      },
+      {
+        "path": "src/lib/detectSprites.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
+        "size": 10873
+      },
+      {
+        "path": "src/lib/download.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3e56ac50674a50454be51527993070402f581a05d183d13d095bc984c7d799ff",
+        "size": 1628
+      },
+      {
+        "path": "src/lib/download.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a0a4987c8214fb8ef7b41309925039e29a55950798338cc24b1870bc300e62d8",
+        "size": 1284
+      },
+      {
+        "path": "src/lib/files.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a3529d094b956e81520495a8bc7c1ee8da92b11360702c9491418e952364b5d9",
+        "size": 3099
+      },
+      {
+        "path": "src/lib/files.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a624597ef7e36c22372cb948a67ec30325fe5cb860ea238d48d5b0bf10568331",
+        "size": 4007
+      },
+      {
+        "path": "src/lib/grid.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d2880cea2074d08539a5f063b8d5c05e12505d2273fb1ca9812e821d37966d5d",
+        "size": 2104
+      },
+      {
+        "path": "src/lib/grid.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1fd9a7986cc8fc76ca8146fcdac5900da655176c93f09048beb2ec57038db1b8",
+        "size": 1824
+      },
+      {
+        "path": "src/lib/palette.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "942f859d599a0e296574b0c03c9a7e4739e9c6a4af07c35aa260667911ef6356",
+        "size": 754
+      },
+      {
+        "path": "src/lib/palette.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b616252169f0deca1dae54f94d66dbed41529ba09262c0c8b04a8af1d1f7cc66",
+        "size": 1358
+      },
+      {
+        "path": "src/lib/pixelSnap.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b7b863928e5a1216797f587900b0f0f1ea5e38bb4a8f6d79fd8b38e96ae87555",
+        "size": 1822
+      },
+      {
+        "path": "src/lib/pixelSnap.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8b51f501d2156aa0d81d07ceaa75480317db7d1fb3637ea513e8e47be51d387a",
+        "size": 5215
+      },
+      {
+        "path": "src/lib/pixels.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5684161a815864976cde6abeb57d9117f2ae4403db6fcbed067f08e8508c639b",
+        "size": 646
+      },
+      {
+        "path": "src/lib/pixels.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a27644e9d676590864c84f93df81b4477452699a46ba8ec173268cb58ad367cc",
+        "size": 1377
+      },
+      {
+        "path": "src/lib/splitOptions.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a4677813fa1d3b94a468270d06b4e3995e8b42c9f7ba4fc04dfd6deee86db72b",
+        "size": 934
+      },
+      {
+        "path": "src/lib/splitOptions.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4f3a2739b0162494a1877cbf604af26b3f4baf1b06e7e7e0e7059719cea143f4",
+        "size": 1124
+      },
+      {
+        "path": "src/lib/trimImage.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "14a0ea8e06dc416b5da9e5d48d26f9ff0bab1ddd42b917e31713feb613951e76",
+        "size": 1700
+      },
+      {
+        "path": "src/lib/trimImage.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "86255816e150297f8e5039573e15784c13bd86f53ca540a6d3cb0d67c7820063",
+        "size": 2753
+      },
+      {
+        "path": "src/main.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "49246773cc082ad9386771cbf73476beaa7440102cf14b980d4f3de4c1342396",
+        "size": 464
+      },
+      {
+        "path": "src/services/gridSplitterService.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bdd6fde2dcd1e81a31114fb165353252e091e099853fd2a976cdbc48fd4f180e",
+        "size": 4946
+      },
+      {
+        "path": "src/services/gridSplitterService.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f0910f81fcc1672e85064bdf3e4a6002a3a8eb6cc1fa8386b48fa254977f130c",
+        "size": 2522
+      },
+      {
+        "path": "src/test/imageBytes.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "b58f8b32347cfc74dab333a960a0054ed38627cf7f717406c2b638809386a64f",
+        "size": 610
+      },
+      {
+        "path": "src/test/regression/visual.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ee29027fad02360837640189d65b4569f8dcad1976887198088b705ecfd0feb5",
+        "size": 2498
+      },
+      {
+        "path": "src/test/setup.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+        "size": 43
+      },
+      {
+        "path": "src/types/index.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "df5a51e29a14dba4921acc76ad318e36b6c1dff568149e99d343a43ac304e9d8",
+        "size": 2687
+      },
+      {
+        "path": "src/vite-env.d.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+        "size": 38
+      },
+      {
+        "path": "src/workers/gridSplitter.worker.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
+        "size": 7914
+      },
+      {
+        "path": "tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "52279af99ec6df7e86ae32241dad43248a614f8a61ab2dba0ebc01c092096db8",
+        "size": 724
+      },
+      {
+        "path": "vite.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4d0a6ab1c0eab38e02709cd0c5b3e5c519ed020a0a219563f78952b72b983a35",
+        "size": 664
+      },
+      {
+        "path": "vitest.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "276af186c47db0fabb677d6c9395ef66613d6d955eedd455696a212a349d851c",
+        "size": 724
+      }
+    ],
+    "digest": "84bbb969c3a4692a80ce501736c7f8a145215e390949f6451d788bdd94694863"
+  },
+  "source_digest": "fcebbfa0786680c6256cb343d4b20db3dd4e26a4f1f68440af8a577998524861",
+  "artifact_hashes": {
+    "codemap.json": "9d5593f0261c8518f774e02fe4836117611698695a233344128acd96e3b29051",
+    "codemap.md": "e84f29f6d03e95a387fe1ebf1a246fa1a3628ba0d7431aa8e6b5b5374db64dcd",
+    "codemap.html": "d9e3d02fe54f6b66ea746ebc9efaa8d14c9bb88023b03cce62c1db74c2a0a908"
+  }
 }

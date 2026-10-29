@@ -21,6 +21,8 @@
 
 ## Product tour
 
+These screenshots show the previous interface. The current workbench is one screen: a large source preview with numbered cut boundaries, a **Grid | Dynamic** switch, only the settings of the active mode (the rest under **Advanced**), and the finished cuts in a strip below.
+
 | Automatic first pass                                                                                                                             | Manual 3×3 recovery                                                                                                                       |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | <img src="docs/assets/screenshots/automatic-pass.webp" alt="Threaded architecture storyboard loaded as one automatically detected grid asset" /> | <img src="docs/assets/screenshots/manual-grid.webp" alt="Threaded architecture storyboard manually divided into nine connected panels" /> |
@@ -30,11 +32,13 @@
 ## What it does
 
 - Detects likely grid rows and columns, with explicit manual controls when detection needs correction.
+- Separates uneven sprites with **Dynamic** cuts: alpha-first hysteresis (solid seeds, a soft halo for antialiasing), with small pieces near a sprite merged into it and far-away specks flagged as strays (excluded by default, optional as separate cuts). Every visible pixel stays in the detection data.
 - Auto-crops solid borders and adds optional padding to each slice.
 - Removes a chosen background color with tolerance, smoothing, and spill controls.
 - Applies pixel snapping with K-means quantization or fixed palettes such as NES, Game Boy, and PICO-8.
 - Processes images in a Web Worker so the main interface stays responsive.
-- Exports one slice at a time or downloads the complete batch.
+- Exports one PNG at a time or every cut as a single ZIP.
+- Rejects images over 33.5 MP (8192 × 4096) from the file header, before decoding, so a huge PNG cannot freeze the tab.
 - Keeps every image in the browser. There is no upload service or backend.
 
 ## Quick start
