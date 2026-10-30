@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-10-30T07:04:34Z",
-  "generated_from_commit": "ae78f411cac50e6320fab0fbeb8b4d8038a6b34d",
+  "generated_at": "2026-10-30T17:43:10Z",
+  "generated_from_commit": "12fc1ed54c58181adc66b5d2241de058b8f483a5",
   "scope": ["."],
   "analysis": {
     "version": "syntax-1",
@@ -43,8 +43,8 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "c27faf1b9a111ee03d60d1dc5a5c1dfca50915c6097dba7f20c28d7b83665db2",
-        "size": 2637
+        "digest": "ccfa6ba2c6d467bce61e9178b52c8292ca5f796b7abac6b073502e2cb8dc2587",
+        "size": 2584
       },
       {
         "path": "scripts/generate-fixtures.mjs",
@@ -243,34 +243,6 @@
         "size": 1246
       },
       {
-        "path": "src/lib/detectGrid.test.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectGrid.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectSprites.test.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectSprites.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
         "path": "src/lib/download.test.ts",
         "origin": "tracked",
         "state": "present",
@@ -302,15 +274,15 @@
         "path": "src/lib/grid.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
-        "size": 1606
+        "digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
+        "size": 1561
       },
       {
         "path": "src/lib/grid.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "9da03f662705792c70552110f11413184303f87fa99f20de2a048c7121cc507b",
-        "size": 1104
+        "digest": "198bec54d24ecec650e8c04f99a510ccd8175ff5a0ca161831b8b588673060ec",
+        "size": 1062
       },
       {
         "path": "src/lib/palette.test.ts",
@@ -365,8 +337,8 @@
         "path": "src/lib/splitOptions.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
-        "size": 969
+        "digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
+        "size": 936
       },
       {
         "path": "src/lib/trimImage.test.ts",
@@ -414,8 +386,8 @@
         "path": "src/test/regression/visual.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
-        "size": 2606
+        "digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
+        "size": 2530
       },
       {
         "path": "src/test/setup.ts",
@@ -428,8 +400,8 @@
         "path": "src/types/index.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
-        "size": 2366
+        "digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
+        "size": 2268
       },
       {
         "path": "src/vite-env.d.ts",
@@ -442,8 +414,8 @@
         "path": "src/workers/gridSplitter.worker.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
-        "size": 8162
+        "digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
+        "size": 7884
       },
       {
         "path": "tsconfig.json",
@@ -467,11 +439,11 @@
         "size": 724
       }
     ],
-    "digest": "7e52c2b146560aaf8fda09c90a0478fea2c8adbc2af7b5bcc35c653c062c132c"
+    "digest": "a2aba22e7bc28e1fbda52ff338bff8dcba9e7505b9ea4f1134dc477835c5ff98"
   },
   "coverage": {
-    "discovered_files": 88,
-    "included_files": 61,
+    "discovered_files": 84,
+    "included_files": 57,
     "analyzed_files": 56,
     "configuration_files": 1,
     "file_statuses": [
@@ -590,22 +562,6 @@
       {
         "path": "src/lib/colors.ts",
         "status": "analyzed"
-      },
-      {
-        "path": "src/lib/detectGrid.test.ts",
-        "status": "missing"
-      },
-      {
-        "path": "src/lib/detectGrid.ts",
-        "status": "missing"
-      },
-      {
-        "path": "src/lib/detectSprites.test.ts",
-        "status": "missing"
-      },
-      {
-        "path": "src/lib/detectSprites.ts",
-        "status": "missing"
       },
       {
         "path": "src/lib/download.test.ts",
@@ -3318,7 +3274,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -3332,7 +3288,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readFileSync"
@@ -3371,7 +3327,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -3430,7 +3386,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -3444,7 +3400,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:path",
             "target_symbol": "join"
@@ -3459,7 +3415,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:path",
             "target_symbol": "join"
@@ -3498,7 +3454,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -3829,7 +3785,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -3843,7 +3799,7 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -3858,7 +3814,7 @@
             "start_line": 53,
             "end_line": 53,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -3873,7 +3829,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -3892,7 +3848,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           },
@@ -3902,7 +3858,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           },
@@ -3912,7 +3868,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
+            "source_digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -4183,7 +4139,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -4281,7 +4237,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -7156,11 +7112,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "describe(\"grid helpers\", () => {\r\n  it(\"scales using the longest side as reference\", () => {\r\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\r\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\r\n  });\r\n\r\n  it(\"returns minimum dimensions for invalid inputs\", () => {\r\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\r\n  });\r\n\r\n  it(\"returns equal dimensions for a square image\", () => {\r\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\r\n  });\r\n\r\n  it(\"computes reduction percentage\", () => {\r\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\r\n  });\r\n\r\n  it(\"returns 0 reduction for invalid or no-change cases\", () => {\r\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\r\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\r\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\r\n  });\r\n\r\n  it(\"computes asset counts from rows and columns\", () => {\r\n    expect(getAssetCount(4, 5)).toBe(20);\r\n  });\r\n\r\n  it(\"clamps value within min/max bounds\", () => {\r\n    expect(clamp(5, 0, 10)).toBe(5);\r\n    expect(clamp(-1, 0, 10)).toBe(0);\r\n    expect(clamp(20, 0, 10)).toBe(10);\r\n  });\r\n})",
+            "symbol": "describe(\"grid helpers\", () => {\n  it(\"scales using the longest side as reference\", () => {\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\n  });\n\n  it(\"returns minimum dimensions for invalid inputs\", () => {\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\n  });\n\n  it(\"returns equal dimensions for a square image\", () => {\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\n  });\n\n  it(\"computes reduction percentage\", () => {\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\n  });\n\n  it(\"returns 0 reduction for invalid or no-change cases\", () => {\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\n  });\n\n  it(\"computes asset counts from rows and columns\", () => {\n    expect(getAssetCount(4, 5)).toBe(20);\n  });\n\n  it(\"clamps value within min/max bounds\", () => {\n    expect(clamp(5, 0, 10)).toBe(5);\n    expect(clamp(-1, 0, 10)).toBe(0);\n    expect(clamp(20, 0, 10)).toBe(10);\n  });\n})",
             "start_line": 10,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -7171,11 +7127,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"scales using the longest side as reference\", () => {\r\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\r\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\r\n  })",
+            "symbol": "it(\"scales using the longest side as reference\", () => {\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\n  })",
             "start_line": 11,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7190,7 +7146,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7205,7 +7161,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7216,11 +7172,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"returns minimum dimensions for invalid inputs\", () => {\r\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\r\n  })",
+            "symbol": "it(\"returns minimum dimensions for invalid inputs\", () => {\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\n  })",
             "start_line": 16,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7235,7 +7191,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7250,7 +7206,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7265,7 +7221,7 @@
             "start_line": 19,
             "end_line": 19,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7276,11 +7232,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"returns equal dimensions for a square image\", () => {\r\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\r\n  })",
+            "symbol": "it(\"returns equal dimensions for a square image\", () => {\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\n  })",
             "start_line": 22,
             "end_line": 24,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7295,7 +7251,7 @@
             "start_line": 23,
             "end_line": 23,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7306,11 +7262,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"computes reduction percentage\", () => {\r\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\r\n  })",
+            "symbol": "it(\"computes reduction percentage\", () => {\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\n  })",
             "start_line": 26,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7325,7 +7281,7 @@
             "start_line": 27,
             "end_line": 27,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7336,11 +7292,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"returns 0 reduction for invalid or no-change cases\", () => {\r\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\r\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\r\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\r\n  })",
+            "symbol": "it(\"returns 0 reduction for invalid or no-change cases\", () => {\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\n  })",
             "start_line": 30,
             "end_line": 34,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7355,7 +7311,7 @@
             "start_line": 31,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7370,7 +7326,7 @@
             "start_line": 32,
             "end_line": 32,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7385,7 +7341,7 @@
             "start_line": 33,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7396,11 +7352,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"computes asset counts from rows and columns\", () => {\r\n    expect(getAssetCount(4, 5)).toBe(20);\r\n  })",
+            "symbol": "it(\"computes asset counts from rows and columns\", () => {\n    expect(getAssetCount(4, 5)).toBe(20);\n  })",
             "start_line": 36,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7415,7 +7371,7 @@
             "start_line": 37,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7426,11 +7382,11 @@
           "type": "calls",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"clamps value within min/max bounds\", () => {\r\n    expect(clamp(5, 0, 10)).toBe(5);\r\n    expect(clamp(-1, 0, 10)).toBe(0);\r\n    expect(clamp(20, 0, 10)).toBe(10);\r\n  })",
+            "symbol": "it(\"clamps value within min/max bounds\", () => {\n    expect(clamp(5, 0, 10)).toBe(5);\n    expect(clamp(-1, 0, 10)).toBe(0);\n    expect(clamp(20, 0, 10)).toBe(10);\n  })",
             "start_line": 40,
             "end_line": 44,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -7445,7 +7401,7 @@
             "start_line": 41,
             "end_line": 41,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7460,7 +7416,7 @@
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -7475,7 +7431,7 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8386,11 +8342,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "describe(\"regression: fixtures como archivos válidos\", () => {\r\n  const fixtureNames = [\r\n    \"grid_3x3_green_bg.png\",\r\n    \"grid_2x4_transparent.png\",\r\n    \"pixel_art_16x16.png\",\r\n    \"single_asset.png\",\r\n  ];\r\n\r\n  for (const name of fixtureNames) {\r\n    it(`acepta ${name} como imagen válida`, () => {\r\n      const file = loadFixture(name);\r\n      const result = validateImageFile(file);\r\n      expect(result.valid).toBe(true);\r\n    });\r\n  }\r\n})",
+            "symbol": "describe(\"regression: fixtures como archivos válidos\", () => {\n  const fixtureNames = [\n    \"grid_3x3_green_bg.png\",\n    \"grid_2x4_transparent.png\",\n    \"pixel_art_16x16.png\",\n    \"single_asset.png\",\n  ];\n\n  for (const name of fixtureNames) {\n    it(`acepta ${name} como imagen válida`, () => {\n      const file = loadFixture(name);\n      const result = validateImageFile(file);\n      expect(result.valid).toBe(true);\n    });\n  }\n})",
             "start_line": 24,
             "end_line": 39,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -8401,11 +8357,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(`acepta ${name} como imagen válida`, () => {\r\n      const file = loadFixture(name);\r\n      const result = validateImageFile(file);\r\n      expect(result.valid).toBe(true);\r\n    })",
+            "symbol": "it(`acepta ${name} como imagen válida`, () => {\n      const file = loadFixture(name);\n      const result = validateImageFile(file);\n      expect(result.valid).toBe(true);\n    })",
             "start_line": 33,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -8420,7 +8376,7 @@
             "start_line": 36,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8431,11 +8387,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "describe(\"regression: grid manual sobre dimensiones de fixtures\", () => {\r\n  it(\"genera 9 celdas para una grilla 3×3 sobre 96×96\", () => {\r\n    const cells = buildManualGrid(96, 96, 3, 3);\r\n    expect(cells).toHaveLength(9);\r\n\r\n    // Cada celda interna es 32×32\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n    // La última celda cubre el remanente\r\n    expect(cells[8]).toEqual({ x: 64, y: 64, w: 32, h: 32 });\r\n  });\r\n\r\n  it(\"genera 8 celdas para una grilla 2×4 sobre 64×128\", () => {\r\n    const cells = buildManualGrid(64, 128, 4, 2);\r\n    expect(cells).toHaveLength(8);\r\n\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n    expect(cells[7]).toEqual({ x: 32, y: 96, w: 32, h: 32 });\r\n  });\r\n\r\n  it(\"produce 1 celda para una imagen sin grilla\", () => {\r\n    const cells = buildManualGrid(32, 32, 1, 1);\r\n    expect(cells).toHaveLength(1);\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n  });\r\n})",
+            "symbol": "describe(\"regression: grid manual sobre dimensiones de fixtures\", () => {\n  it(\"genera 9 celdas para una grilla 3×3 sobre 96×96\", () => {\n    const cells = buildManualGrid(96, 96, 3, 3);\n    expect(cells).toHaveLength(9);\n\n    // Cada celda interna es 32×32\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n    // La última celda cubre el remanente\n    expect(cells[8]).toEqual({ x: 64, y: 64, w: 32, h: 32 });\n  });\n\n  it(\"genera 8 celdas para una grilla 2×4 sobre 64×128\", () => {\n    const cells = buildManualGrid(64, 128, 4, 2);\n    expect(cells).toHaveLength(8);\n\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n    expect(cells[7]).toEqual({ x: 32, y: 96, w: 32, h: 32 });\n  });\n\n  it(\"produce 1 celda para una imagen sin grilla\", () => {\n    const cells = buildManualGrid(32, 32, 1, 1);\n    expect(cells).toHaveLength(1);\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n  });\n})",
             "start_line": 41,
             "end_line": 65,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -8446,11 +8402,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(\"genera 9 celdas para una grilla 3×3 sobre 96×96\", () => {\r\n    const cells = buildManualGrid(96, 96, 3, 3);\r\n    expect(cells).toHaveLength(9);\r\n\r\n    // Cada celda interna es 32×32\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n    // La última celda cubre el remanente\r\n    expect(cells[8]).toEqual({ x: 64, y: 64, w: 32, h: 32 });\r\n  })",
+            "symbol": "it(\"genera 9 celdas para una grilla 3×3 sobre 96×96\", () => {\n    const cells = buildManualGrid(96, 96, 3, 3);\n    expect(cells).toHaveLength(9);\n\n    // Cada celda interna es 32×32\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n    // La última celda cubre el remanente\n    expect(cells[8]).toEqual({ x: 64, y: 64, w: 32, h: 32 });\n  })",
             "start_line": 42,
             "end_line": 50,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -8465,7 +8421,7 @@
             "start_line": 44,
             "end_line": 44,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8480,7 +8436,7 @@
             "start_line": 47,
             "end_line": 47,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8495,7 +8451,7 @@
             "start_line": 49,
             "end_line": 49,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8506,11 +8462,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(\"genera 8 celdas para una grilla 2×4 sobre 64×128\", () => {\r\n    const cells = buildManualGrid(64, 128, 4, 2);\r\n    expect(cells).toHaveLength(8);\r\n\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n    expect(cells[7]).toEqual({ x: 32, y: 96, w: 32, h: 32 });\r\n  })",
+            "symbol": "it(\"genera 8 celdas para una grilla 2×4 sobre 64×128\", () => {\n    const cells = buildManualGrid(64, 128, 4, 2);\n    expect(cells).toHaveLength(8);\n\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n    expect(cells[7]).toEqual({ x: 32, y: 96, w: 32, h: 32 });\n  })",
             "start_line": 52,
             "end_line": 58,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -8525,7 +8481,7 @@
             "start_line": 54,
             "end_line": 54,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8540,7 +8496,7 @@
             "start_line": 56,
             "end_line": 56,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8555,7 +8511,7 @@
             "start_line": 57,
             "end_line": 57,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8566,11 +8522,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(\"produce 1 celda para una imagen sin grilla\", () => {\r\n    const cells = buildManualGrid(32, 32, 1, 1);\r\n    expect(cells).toHaveLength(1);\r\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\r\n  })",
+            "symbol": "it(\"produce 1 celda para una imagen sin grilla\", () => {\n    const cells = buildManualGrid(32, 32, 1, 1);\n    expect(cells).toHaveLength(1);\n    expect(cells[0]).toEqual({ x: 0, y: 0, w: 32, h: 32 });\n  })",
             "start_line": 60,
             "end_line": 64,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -8585,7 +8541,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8600,7 +8556,7 @@
             "start_line": 63,
             "end_line": 63,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8611,11 +8567,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "describe(\"regression: nombres de archivo estables para cada fixture\", () => {\r\n  it(\"genera nombres secuenciales para un batch de 9 assets\", () => {\r\n    const count = getAssetCount(3, 3);\r\n    expect(count).toBe(9);\r\n\r\n    const names = Array.from({ length: count }, (_, i) => createSliceFileName(i));\r\n    expect(names[0]).toBe(\"slice_01.png\");\r\n    expect(names[8]).toBe(\"slice_09.png\");\r\n  });\r\n})",
+            "symbol": "describe(\"regression: nombres de archivo estables para cada fixture\", () => {\n  it(\"genera nombres secuenciales para un batch de 9 assets\", () => {\n    const count = getAssetCount(3, 3);\n    expect(count).toBe(9);\n\n    const names = Array.from({ length: count }, (_, i) => createSliceFileName(i));\n    expect(names[0]).toBe(\"slice_01.png\");\n    expect(names[8]).toBe(\"slice_09.png\");\n  });\n})",
             "start_line": 67,
             "end_line": 76,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
@@ -8626,11 +8582,11 @@
           "type": "calls",
           "location": {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(\"genera nombres secuenciales para un batch de 9 assets\", () => {\r\n    const count = getAssetCount(3, 3);\r\n    expect(count).toBe(9);\r\n\r\n    const names = Array.from({ length: count }, (_, i) => createSliceFileName(i));\r\n    expect(names[0]).toBe(\"slice_01.png\");\r\n    expect(names[8]).toBe(\"slice_09.png\");\r\n  })",
+            "symbol": "it(\"genera nombres secuenciales para un batch de 9 assets\", () => {\n    const count = getAssetCount(3, 3);\n    expect(count).toBe(9);\n\n    const names = Array.from({ length: count }, (_, i) => createSliceFileName(i));\n    expect(names[0]).toBe(\"slice_01.png\");\n    expect(names[8]).toBe(\"slice_09.png\");\n  })",
             "start_line": 68,
             "end_line": 75,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -8645,7 +8601,7 @@
             "start_line": 70,
             "end_line": 70,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8660,7 +8616,7 @@
             "start_line": 73,
             "end_line": 73,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8675,7 +8631,7 @@
             "start_line": 74,
             "end_line": 74,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -8936,7 +8892,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "json-manifest",
-            "source_digest": "c27faf1b9a111ee03d60d1dc5a5c1dfca50915c6097dba7f20c28d7b83665db2",
+            "source_digest": "ccfa6ba2c6d467bce61e9178b52c8292ca5f796b7abac6b073502e2cb8dc2587",
             "kind": "file"
           }
         ]
@@ -11437,7 +11393,7 @@
             "start_line": 15,
             "end_line": 15,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/download.ts"
           }
@@ -11526,7 +11482,7 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/download.ts",
             "target_symbol": "createSliceFileName"
@@ -11741,7 +11697,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/files.ts"
           }
@@ -11965,7 +11921,7 @@
             "start_line": 35,
             "end_line": 35,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/files.ts",
             "target_symbol": "validateImageFile"
@@ -12084,7 +12040,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "file"
           }
         ]
@@ -12128,11 +12084,11 @@
           "type": "imports",
           "location": {
             "path": "src/lib/grid.test.ts",
-            "symbol": "import {\r\n  calculateReductionPercentage,\r\n  clamp,\r\n  getAssetCount,\r\n  getScaledDimensions,\r\n} from \"@/lib/grid\";",
+            "symbol": "import {\n  calculateReductionPercentage,\n  clamp,\n  getAssetCount,\n  getScaledDimensions,\n} from \"@/lib/grid\";",
             "start_line": 3,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "import",
             "resolved_target": "src/lib/grid.ts"
           }
@@ -12146,7 +12102,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/grid.ts"
           }
@@ -12160,7 +12116,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12175,7 +12131,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12190,7 +12146,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12205,7 +12161,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12220,7 +12176,7 @@
             "start_line": 19,
             "end_line": 19,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12235,7 +12191,7 @@
             "start_line": 23,
             "end_line": 23,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -12250,7 +12206,7 @@
             "start_line": 27,
             "end_line": 27,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "calculateReductionPercentage"
@@ -12265,7 +12221,7 @@
             "start_line": 31,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "calculateReductionPercentage"
@@ -12280,7 +12236,7 @@
             "start_line": 32,
             "end_line": 32,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "calculateReductionPercentage"
@@ -12295,7 +12251,7 @@
             "start_line": 33,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "calculateReductionPercentage"
@@ -12310,7 +12266,7 @@
             "start_line": 37,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getAssetCount"
@@ -12325,7 +12281,7 @@
             "start_line": 41,
             "end_line": 41,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "clamp"
@@ -12340,7 +12296,7 @@
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "clamp"
@@ -12355,7 +12311,7 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "clamp"
@@ -12370,7 +12326,7 @@
             "start_line": 69,
             "end_line": 69,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getAssetCount"
@@ -12389,7 +12345,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9da03f662705792c70552110f11413184303f87fa99f20de2a048c7121cc507b",
+            "source_digest": "198bec54d24ecec650e8c04f99a510ccd8175ff5a0ca161831b8b588673060ec",
             "kind": "definition"
           },
           {
@@ -12398,7 +12354,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9da03f662705792c70552110f11413184303f87fa99f20de2a048c7121cc507b",
+            "source_digest": "198bec54d24ecec650e8c04f99a510ccd8175ff5a0ca161831b8b588673060ec",
             "kind": "definition"
           },
           {
@@ -12407,7 +12363,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9da03f662705792c70552110f11413184303f87fa99f20de2a048c7121cc507b",
+            "source_digest": "198bec54d24ecec650e8c04f99a510ccd8175ff5a0ca161831b8b588673060ec",
             "kind": "definition"
           }
         ]
@@ -13432,7 +13388,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "definition"
           },
           {
@@ -13441,7 +13397,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "definition"
           },
           {
@@ -13450,7 +13406,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "definition"
           }
         ]
@@ -14142,7 +14098,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "definition"
           },
           {
@@ -14151,7 +14107,7 @@
             "start_line": 19,
             "end_line": 19,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "definition"
           }
         ]
@@ -14330,7 +14286,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
+            "source_digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
             "kind": "definition"
           },
           {
@@ -14339,7 +14295,7 @@
             "start_line": 15,
             "end_line": 15,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
+            "source_digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
             "kind": "definition"
           },
           {
@@ -14348,7 +14304,7 @@
             "start_line": 25,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
+            "source_digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
             "kind": "definition"
           }
         ]
@@ -14495,7 +14451,7 @@
             "start_line": 23,
             "end_line": 23,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "definition"
           },
           {
@@ -14504,7 +14460,7 @@
             "start_line": 25,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "definition"
           },
           {
@@ -14513,7 +14469,7 @@
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "definition"
           }
         ]
@@ -18806,22 +18762,22 @@
         "locations": [
           {
             "path": "src/lib/grid.test.ts",
-            "symbol": "describe(\"grid helpers\", () => {\r\n  it(\"scales using the longest side as reference\", () => {\r\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\r\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\r\n  });\r\n\r\n  it(\"returns minimum dimensions for invalid inputs\", () => {\r\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\r\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\r\n  });\r\n\r\n  it(\"returns equal dimensions for a square image\", () => {\r\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\r\n  });\r\n\r\n  it(\"computes reduction percentage\", () => {\r\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\r\n  });\r\n\r\n  it(\"returns 0 reduction for invalid or no-change cases\", () => {\r\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\r\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\r\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\r\n  });\r\n\r\n  it(\"computes asset counts from rows and columns\", () => {\r\n    expect(getAssetCount(4, 5)).toBe(20);\r\n  });\r\n\r\n  it(\"clamps value within min/max bounds\", () => {\r\n    expect(clamp(5, 0, 10)).toBe(5);\r\n    expect(clamp(-1, 0, 10)).toBe(0);\r\n    expect(clamp(20, 0, 10)).toBe(10);\r\n  });\r\n})",
+            "symbol": "describe(\"grid helpers\", () => {\n  it(\"scales using the longest side as reference\", () => {\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\n  });\n\n  it(\"returns minimum dimensions for invalid inputs\", () => {\n    expect(getScaledDimensions(0, 100, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, -5, 60)).toEqual({ width: 1, height: 1 });\n    expect(getScaledDimensions(100, 100, 0)).toEqual({ width: 1, height: 1 });\n  });\n\n  it(\"returns equal dimensions for a square image\", () => {\n    expect(getScaledDimensions(200, 200, 64)).toEqual({ width: 64, height: 64 });\n  });\n\n  it(\"computes reduction percentage\", () => {\n    expect(calculateReductionPercentage(100, 100, 75, 75)).toBe(44);\n  });\n\n  it(\"returns 0 reduction for invalid or no-change cases\", () => {\n    expect(calculateReductionPercentage(0, 100, 50, 50)).toBe(0);\n    expect(calculateReductionPercentage(100, 100, 100, 100)).toBe(0);\n    expect(calculateReductionPercentage(50, 50, 100, 100)).toBe(0);\n  });\n\n  it(\"computes asset counts from rows and columns\", () => {\n    expect(getAssetCount(4, 5)).toBe(20);\n  });\n\n  it(\"clamps value within min/max bounds\", () => {\n    expect(clamp(5, 0, 10)).toBe(5);\n    expect(clamp(-1, 0, 10)).toBe(0);\n    expect(clamp(20, 0, 10)).toBe(10);\n  });\n})",
             "start_line": 10,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
           },
           {
             "path": "src/lib/grid.test.ts",
-            "symbol": "it(\"scales using the longest side as reference\", () => {\r\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\r\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\r\n  })",
+            "symbol": "it(\"scales using the longest side as reference\", () => {\n    expect(getScaledDimensions(300, 150, 60)).toEqual({ width: 60, height: 30 });\n    expect(getScaledDimensions(150, 300, 60)).toEqual({ width: 30, height: 60 });\n  })",
             "start_line": 11,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -18832,7 +18788,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -18856,7 +18812,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -18879,7 +18835,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -18890,7 +18846,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -18901,7 +18857,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -18921,11 +18877,11 @@
         "locations": [
           {
             "path": "src/lib/grid.test.ts",
-            "symbol": "import {\r\n  calculateReductionPercentage,\r\n  clamp,\r\n  getAssetCount,\r\n  getScaledDimensions,\r\n} from \"@/lib/grid\";",
+            "symbol": "import {\n  calculateReductionPercentage,\n  clamp,\n  getAssetCount,\n  getScaledDimensions,\n} from \"@/lib/grid\";",
             "start_line": 3,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
+            "source_digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
             "kind": "import",
             "resolved_target": "src/lib/grid.ts"
           }
@@ -19721,7 +19677,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -19744,7 +19700,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
+            "source_digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
             "kind": "import",
             "resolved_target": "src/types/index.ts"
           }
@@ -20437,7 +20393,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readFileSync"
@@ -20461,7 +20417,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -20484,7 +20440,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:path",
             "target_symbol": "join"
@@ -20495,7 +20451,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:node:path",
             "target_symbol": "join"
@@ -20519,7 +20475,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -20542,7 +20498,7 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -20553,7 +20509,7 @@
             "start_line": 53,
             "end_line": 53,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -20564,7 +20520,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "buildManualGrid"
@@ -20588,7 +20544,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -20607,22 +20563,22 @@
         "locations": [
           {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "describe(\"regression: fixtures como archivos válidos\", () => {\r\n  const fixtureNames = [\r\n    \"grid_3x3_green_bg.png\",\r\n    \"grid_2x4_transparent.png\",\r\n    \"pixel_art_16x16.png\",\r\n    \"single_asset.png\",\r\n  ];\r\n\r\n  for (const name of fixtureNames) {\r\n    it(`acepta ${name} como imagen válida`, () => {\r\n      const file = loadFixture(name);\r\n      const result = validateImageFile(file);\r\n      expect(result.valid).toBe(true);\r\n    });\r\n  }\r\n})",
+            "symbol": "describe(\"regression: fixtures como archivos válidos\", () => {\n  const fixtureNames = [\n    \"grid_3x3_green_bg.png\",\n    \"grid_2x4_transparent.png\",\n    \"pixel_art_16x16.png\",\n    \"single_asset.png\",\n  ];\n\n  for (const name of fixtureNames) {\n    it(`acepta ${name} como imagen válida`, () => {\n      const file = loadFixture(name);\n      const result = validateImageFile(file);\n      expect(result.valid).toBe(true);\n    });\n  }\n})",
             "start_line": 24,
             "end_line": 39,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "describe"
           },
           {
             "path": "src/test/regression/visual.test.ts",
-            "symbol": "it(`acepta ${name} como imagen válida`, () => {\r\n      const file = loadFixture(name);\r\n      const result = validateImageFile(file);\r\n      expect(result.valid).toBe(true);\r\n    })",
+            "symbol": "it(`acepta ${name} como imagen válida`, () => {\n      const file = loadFixture(name);\n      const result = validateImageFile(file);\n      expect(result.valid).toBe(true);\n    })",
             "start_line": 33,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "it"
@@ -20633,7 +20589,7 @@
             "start_line": 36,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "external:javascript:vitest",
             "target_symbol": "expect"
@@ -20657,7 +20613,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "external:javascript:vitest"
           }
@@ -20680,7 +20636,7 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/download.ts",
             "target_symbol": "createSliceFileName"
@@ -20704,7 +20660,7 @@
             "start_line": 15,
             "end_line": 15,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/download.ts"
           }
@@ -20727,7 +20683,7 @@
             "start_line": 35,
             "end_line": 35,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/files.ts",
             "target_symbol": "validateImageFile"
@@ -20751,7 +20707,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/files.ts"
           }
@@ -20774,7 +20730,7 @@
             "start_line": 69,
             "end_line": 69,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getAssetCount"
@@ -20798,7 +20754,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
+            "source_digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
             "kind": "import",
             "resolved_target": "src/lib/grid.ts"
           }
@@ -20844,7 +20800,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
+            "source_digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -20867,7 +20823,7 @@
             "start_line": 113,
             "end_line": 113,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "computeWorkSize"
@@ -20878,18 +20834,18 @@
             "start_line": 122,
             "end_line": 122,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "detectGridFromBuffer"
           },
           {
             "path": "src/workers/gridSplitter.worker.ts",
-            "symbol": "detectSprites(\r\n      mainContext.getImageData(0, 0, image.width, image.height),\r\n      options.spriteCount,\r\n      options.sprites,\r\n    )",
+            "symbol": "detectSprites(\n      mainContext.getImageData(0, 0, image.width, image.height),\n      options.spriteCount,\n      options.sprites,\n    )",
             "start_line": 220,
             "end_line": 224,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "external:javascript:sprite-detect",
             "target_symbol": "detectSprites"
@@ -20909,11 +20865,11 @@
         "locations": [
           {
             "path": "src/workers/gridSplitter.worker.ts",
-            "symbol": "import {\r\n  buildDetectedCells,\r\n  buildManualGrid,\r\n  computeWorkSize,\r\n  detectGridFromBuffer,\r\n  detectSprites,\r\n} from \"sprite-detect\";",
+            "symbol": "import {\n  buildDetectedCells,\n  buildManualGrid,\n  computeWorkSize,\n  detectGridFromBuffer,\n  detectSprites,\n} from \"sprite-detect\";",
             "start_line": 4,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "external:javascript:sprite-detect"
           }
@@ -20936,7 +20892,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "src/lib/chromaKey.ts",
             "target_symbol": "applyChromaKey"
@@ -20960,7 +20916,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "src/lib/chromaKey.ts"
           }
@@ -20983,7 +20939,7 @@
             "start_line": 82,
             "end_line": 82,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "src/lib/grid.ts",
             "target_symbol": "getScaledDimensions"
@@ -21007,7 +20963,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "src/lib/grid.ts"
           }
@@ -21030,7 +20986,7 @@
             "start_line": 105,
             "end_line": 105,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "src/lib/pixelSnap.ts",
             "target_symbol": "quantizePixelBuffer"
@@ -21054,7 +21010,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "src/lib/pixelSnap.ts"
           }
@@ -21077,7 +21033,7 @@
             "start_line": 53,
             "end_line": 53,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "call",
             "resolved_target": "src/lib/trimImage.ts",
             "target_symbol": "findTrimBounds"
@@ -21101,7 +21057,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "src/lib/trimImage.ts"
           }
@@ -21120,11 +21076,11 @@
         "locations": [
           {
             "path": "src/workers/gridSplitter.worker.ts",
-            "symbol": "import type {\r\n  GridCell,\r\n  MainMessage,\r\n  SplitOptions,\r\n  WorkerMessage,\r\n  WorkerProcessResult,\r\n  WorkerProcessedImage,\r\n} from \"@/types\";",
+            "symbol": "import type {\n  GridCell,\n  MainMessage,\n  SplitOptions,\n  WorkerMessage,\n  WorkerProcessResult,\n  WorkerProcessedImage,\n} from \"@/types\";",
             "start_line": 14,
             "end_line": 21,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
+            "source_digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
             "kind": "import",
             "resolved_target": "src/types/index.ts"
           }
@@ -21939,766 +21895,16 @@
     }
   ],
   "triggers": [],
-  "source_digest": "bad713d0bbd8c8597fac9dc17437b34b568b6334d119fa5142286ea737c3d291",
+  "source_digest": "b2877542e6cb603b3bff7c82a67e09c592650e7bf7ea511e34b6f3475ab6c17f",
   "changes": {
-    "added_nodes": [
-      {
-        "id": "external:javascript:sprite-detect",
-        "path": "external:javascript:sprite-detect",
-        "type": "external",
-        "boundary": "External"
-      }
-    ],
-    "removed_nodes": [
-      {
-        "id": "src/lib/detectGrid.test.ts",
-        "path": "src/lib/detectGrid.test.ts",
-        "type": "module",
-        "boundary": "Repository",
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "checkerRect",
-              "start_line": 11,
-              "end_line": 11,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "definition"
-            }
-          ]
-        }
-      },
-      {
-        "id": "src/lib/detectGrid.ts",
-        "path": "src/lib/detectGrid.ts",
-        "type": "module",
-        "boundary": "Repository",
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "GridBand",
-              "start_line": 4,
-              "end_line": 4,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "DetectedGridBands",
-              "start_line": 9,
-              "end_line": 9,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "WorkSize",
-              "start_line": 14,
-              "end_line": 14,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "definition"
-            }
-          ]
-        }
-      },
-      {
-        "id": "src/lib/detectSprites.test.ts",
-        "path": "src/lib/detectSprites.test.ts",
-        "type": "module",
-        "boundary": "Repository",
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "W",
-              "start_line": 4,
-              "end_line": 4,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "H",
-              "start_line": 5,
-              "end_line": 5,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "sheet",
-              "start_line": 7,
-              "end_line": 7,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "definition"
-            }
-          ]
-        }
-      },
-      {
-        "id": "src/lib/detectSprites.ts",
-        "path": "src/lib/detectSprites.ts",
-        "type": "module",
-        "boundary": "Repository",
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "SpriteFlag",
-              "start_line": 13,
-              "end_line": 13,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "StrayFragment",
-              "start_line": 15,
-              "end_line": 15,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "definition"
-            },
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "DetectedSprites",
-              "start_line": 22,
-              "end_line": 22,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "definition"
-            }
-          ]
-        }
-      }
-    ],
-    "added_edges": [
-      {
-        "from": "src/lib/splitOptions.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "imports",
-        "type_only": false
-      },
-      {
-        "from": "src/test/regression/visual.test.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "calls",
-        "type_only": false
-      },
-      {
-        "from": "src/test/regression/visual.test.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "imports",
-        "type_only": false
-      },
-      {
-        "from": "src/types/index.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "imports",
-        "type_only": true
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "calls",
-        "type_only": false
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "external:javascript:sprite-detect",
-        "type": "imports",
-        "type_only": false
-      }
-    ],
-    "removed_edges": [
-      {
-        "from": "src/lib/detectGrid.test.ts",
-        "to": "external:javascript:vitest",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "describe(\"detectGrid\", () => {\n  it(\"keeps small images at native work size instead of stretching to 600\", () => {\n    expect(computeWorkSize(96, 64)).toEqual({ workWidth: 96, workHeight: 64, scale: 1 });\n  });\n\n  it(\"scales wide images down to the max side\", () => {\n    const size = computeWorkSize(1200, 600);\n    expect(size.workWidth).toBe(600);\n    expect(size.workHeight).toBe(300);\n    expect(size.scale).toBe(0.5);\n  });\n\n  it(\"finds two high-energy bands separated by a quiet gap\", () => {\n    const profile = new Float32Array(40);\n    profile.fill(0);\n    profile.fill(100, 2, 14);\n    profile.fill(100, 26, 38);\n\n    const segments = findSegments(profile, 40);\n    expect(segments).toHaveLength(2);\n    expect(segments?.[0]?.start).toBe(2);\n    expect(segments?.[1]?.start).toBe(26);\n  });\n\n  it(\"detects a 2×2 block layout from an energy-separated buffer\", () => {\n    const width = 40;\n    const height = 40;\n    const data = new Uint8ClampedArray(width * height * 4);\n    data.fill(128);\n    for (let index = 3; index < data.length; index += 4) {\n      data[index] = 255;\n    }\n\n    checkerRect(data, width, 0, 0, 16, 16);\n    checkerRect(data, width, 24, 0, 40, 16);\n    checkerRect(data, width, 0, 24, 16, 40);\n    checkerRect(data, width, 24, 24, 40, 40);\n\n    const energyY = getEnergyProfile(data, width, height, \"y\");\n    expect(energyY[8]).toBeGreaterThan(energyY[20] ?? 0);\n\n    const detected = detectGridFromBuffer({ data, width, height }, 1);\n    expect(detected?.rows).toHaveLength(2);\n    expect(detected?.cols).toHaveLength(2);\n\n    const cells = buildDetectedCells(detected!);\n    expect(cells).toHaveLength(4);\n    expect(cells[0]?.w).toBeGreaterThan(0);\n    expect(cells[0]?.h).toBeGreaterThan(0);\n  });\n})",
-              "start_line": 32,
-              "end_line": 82,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "describe"
-            },
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "it(\"keeps small images at native work size instead of stretching to 600\", () => {\n    expect(computeWorkSize(96, 64)).toEqual({ workWidth: 96, workHeight: 64, scale: 1 });\n  })",
-              "start_line": 33,
-              "end_line": 35,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "it"
-            },
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "expect(computeWorkSize(96, 64))",
-              "start_line": 34,
-              "end_line": 34,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "expect"
-            }
-          ]
-        },
-        "evidence_count": 18
-      },
-      {
-        "from": "src/lib/detectGrid.test.ts",
-        "to": "external:javascript:vitest",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "import { describe, expect, it } from \"vitest\";",
-              "start_line": 1,
-              "end_line": 1,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "import",
-              "resolved_target": "external:javascript:vitest"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectGrid.test.ts",
-        "to": "src/lib/detectGrid.ts",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "computeWorkSize(96, 64)",
-              "start_line": 34,
-              "end_line": 34,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "computeWorkSize"
-            },
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "computeWorkSize(1200, 600)",
-              "start_line": 38,
-              "end_line": 38,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "computeWorkSize"
-            },
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "findSegments(profile, 40)",
-              "start_line": 50,
-              "end_line": 50,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "findSegments"
-            }
-          ]
-        },
-        "evidence_count": 6
-      },
-      {
-        "from": "src/lib/detectGrid.test.ts",
-        "to": "src/lib/detectGrid.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.test.ts",
-              "symbol": "import {\n  buildDetectedCells,\n  computeWorkSize,\n  detectGridFromBuffer,\n  findSegments,\n  getEnergyProfile,\n} from \"@/lib/detectGrid\";",
-              "start_line": 3,
-              "end_line": 9,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a2914d876b738337b935e13df5ffcaacb08b788c2f34f54a524e081a1ecb27a9",
-              "kind": "import",
-              "resolved_target": "src/lib/detectGrid.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectGrid.ts",
-        "to": "src/lib/pixels.ts",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "getByte(data, current)",
-              "start_line": 49,
-              "end_line": 49,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "call",
-              "resolved_target": "src/lib/pixels.ts",
-              "target_symbol": "getByte"
-            },
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "getByte(data, previous)",
-              "start_line": 49,
-              "end_line": 49,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "call",
-              "resolved_target": "src/lib/pixels.ts",
-              "target_symbol": "getByte"
-            },
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "getByte(data, current + 1)",
-              "start_line": 50,
-              "end_line": 50,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "call",
-              "resolved_target": "src/lib/pixels.ts",
-              "target_symbol": "getByte"
-            }
-          ]
-        },
-        "evidence_count": 12
-      },
-      {
-        "from": "src/lib/detectGrid.ts",
-        "to": "src/lib/pixels.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "import { getByte, type PixelBuffer } from \"@/lib/pixels\";",
-              "start_line": 1,
-              "end_line": 1,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "import",
-              "resolved_target": "src/lib/pixels.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectGrid.ts",
-        "to": "src/types/index.ts",
-        "type": "imports",
-        "type_only": true,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectGrid.ts",
-              "symbol": "import type { GridCell } from \"@/types\";",
-              "start_line": 2,
-              "end_line": 2,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "afb88f78c1fcc53460a0ad3265d10ca4c79a3993479f5a45b8ba00740e569fa2",
-              "kind": "import",
-              "resolved_target": "src/types/index.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectSprites.test.ts",
-        "to": "external:javascript:vitest",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "expect(labels[pixel] !== 0)",
-              "start_line": 31,
-              "end_line": 31,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "expect"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "describe(\"detectSprites (alpha hysteresis)\", () => {\n  it(\"keeps the antialiased edge with its sprite, and still owns it when the halo is off\", () => {\n    const buffer = sheet((put) => {\n      rect(put, [3, 4, 10, 18]);\n      rect(put, [2, 4, 2, 18], 30); // weak edge column left of sprite 1\n      rect(put, [11, 4, 11, 18], 30); // weak edge column right of sprite 1\n      rect(put, [24, 2, 37, 19]);\n      rect(put, [24, 20, 37, 20], 1); // below alpha_low: only the pending rule keeps it\n    });\n    const { cells, labels, flags } = detectSprites(buffer);\n    expect(cells).toEqual([\n      { x: 2, y: 4, w: 10, h: 15 },\n      { x: 24, y: 2, w: 14, h: 19 },\n    ]);\n    expect(labels[10 * W + 2]).toBe(1);\n    expect(labels[20 * W + 30]).toBe(2);\n    expect(flags).toEqual([[], [\"fragments_merged\"]]);\n    expectEveryVisiblePixelOwned(buffer, labels);\n\n    const noHalo = detectSprites(buffer, 0, { haloRadius: 0 });\n    expect(noHalo.cells).toEqual(cells);\n    expect(noHalo.flags[0]).toEqual([\"fragments_merged\"]);\n    expectEveryVisiblePixelOwned(buffer, noHalo.labels);\n  });\n\n  it(\"merges a tiny fragment near a sprite (within twice the halo) instead of dropping or splitting it\", () => {\n    const buffer = sheet((put) => {\n      rect(put, [1, 6, 9, 17]);\n      rect(put, [22, 4, 33, 19]);\n      rect(put, [37, 1, 38, 2]); // 4 strong pixels, below min_strong_pixels\n    });\n    const { cells, labels, flags, strays } = detectSprites(buffer);\n    expect(cells).toHaveLength(2);\n    expect(cells[1]).toEqual({ x: 22, y: 1, w: 17, h: 19 });\n    expect(labels[1 * W + 37]).toBe(2);\n    expect(flags).toEqual([[], [\"fragments_merged\"]]);\n    expect(strays).toEqual([]);\n    expectEveryVisiblePixelOwned(buffer, labels);\n\n    const strict = detectSprites(buffer, 0, { minStrongPixels: 4 });\n    expect(strict.cells).toHaveLength(3);\n  });\n\n  it(\"keeps a far speck out of the cuts as a flagged stray with its pixels\", () => {\n    const buffer = sheet(\n      (put) => {\n        rect(put, [1, 4, 9, 19]);\n        rect(put, [12, 4, 20, 19]);\n        rect(put, [50, 20, 51, 21]); // 29 px from the nearest sprite, limit is 12\n      },\n      60,\n      24,\n    );\n    const { cells, labels, flags, strays } = detectSprites(buffer);\n    expect(cells).toEqual([\n      { x: 1, y: 4, w: 9, h: 16 },\n      { x: 12, y: 4, w: 9, h: 16 },\n    ]);\n    expect(flags).toEqual([[], []]);\n    expect(strays).toEqual([\n      { cell: { x: 50, y: 20, w: 2, h: 2 }, pixelCount: 4, flags: [\"stray_fragment\"] },\n    ]);\n    expect(labels[20 * 60 + 50]).toBe(cells.length + 1); // pixels stay in the result\n    expectEveryVisiblePixelOwned(buffer, labels);\n\n    // The limit follows the halo: with a wider halo the same speck is near enough to merge.\n    const wide = detectSprites(buffer, 0, { haloRadius: 16 });\n    expect(wide.strays).toEqual([]);\n    expect(wide.cells[1]).toEqual({ x: 12, y: 4, w: 40, h: 18 });\n  });\n\n  it(\"splits touching halos deterministically and flags the conflict\", () => {\n    const buffer = sheet((put) => {\n      rect(put, [2, 4, 9, 18]);\n      rect(put, [15, 4, 22, 18]);\n      rect(put, [10, 10, 14, 10], 20); // weak bridge, 5 px: both fronts meet at x=12\n      rect(put, [10, 11, 14, 11], 20);\n    });\n    const { cells, labels, flags } = detectSprites(buffer);\n    expect(labels[10 * W + 11]).toBe(1);\n    expect(labels[10 * W + 12]).toBe(1); // tie goes to the lower sprite number\n    expect(labels[10 * W + 13]).toBe(2);\n    expect(cells.map((cell) => cell.w)).toEqual([11, 10]);\n    expect(flags).toEqual([[\"neighbor_alpha_conflict\"], [\"neighbor_alpha_conflict\"]]);\n    expectEveryVisiblePixelOwned(buffer, labels);\n\n    const short = detectSprites(buffer, 0, { haloRadius: 2 });\n    expect(short.flags.flat()).toEqual([\"fragments_merged\"]); // the unreached middle column\n    expectEveryVisiblePixelOwned(buffer, short.labels);\n  });\n\n  it(\"keeps the N largest as sprites when a count is set and reports impossible input\", () => {\n    const buffer = sheet((put) => {\n      rect(put, [1, 2, 8, 12]);\n      rect(put, [14, 2, 20, 12]);\n      rect(put, [28, 14, 33, 20]);\n    });\n    const two = detectSprites(buffer, 2);\n    expect(two.cells).toHaveLength(2);\n    expect(two.cells[1]).toEqual({ x: 14, y: 2, w: 20, h: 19 });\n    expect(() => detectSprites(buffer, 4)).toThrow(/Found 3 separate shapes for 4 sprites/);\n    expect(() => detectSprites(sheet(() => {}))).toThrow(/No sprites found/);\n    const opaque = { data: new Uint8ClampedArray(W * H * 4).fill(255), width: W, height: H };\n    expect(() => detectSprites(opaque)).toThrow(/transparency/);\n  });\n})",
-              "start_line": 35,
-              "end_line": 140,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "describe"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "it(\"keeps the antialiased edge with its sprite, and still owns it when the halo is off\", () => {\n    const buffer = sheet((put) => {\n      rect(put, [3, 4, 10, 18]);\n      rect(put, [2, 4, 2, 18], 30); // weak edge column left of sprite 1\n      rect(put, [11, 4, 11, 18], 30); // weak edge column right of sprite 1\n      rect(put, [24, 2, 37, 19]);\n      rect(put, [24, 20, 37, 20], 1); // below alpha_low: only the pending rule keeps it\n    });\n    const { cells, labels, flags } = detectSprites(buffer);\n    expect(cells).toEqual([\n      { x: 2, y: 4, w: 10, h: 15 },\n      { x: 24, y: 2, w: 14, h: 19 },\n    ]);\n    expect(labels[10 * W + 2]).toBe(1);\n    expect(labels[20 * W + 30]).toBe(2);\n    expect(flags).toEqual([[], [\"fragments_merged\"]]);\n    expectEveryVisiblePixelOwned(buffer, labels);\n\n    const noHalo = detectSprites(buffer, 0, { haloRadius: 0 });\n    expect(noHalo.cells).toEqual(cells);\n    expect(noHalo.flags[0]).toEqual([\"fragments_merged\"]);\n    expectEveryVisiblePixelOwned(buffer, noHalo.labels);\n  })",
-              "start_line": 36,
-              "end_line": 58,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "external:javascript:vitest",
-              "target_symbol": "it"
-            }
-          ]
-        },
-        "evidence_count": 36
-      },
-      {
-        "from": "src/lib/detectSprites.test.ts",
-        "to": "external:javascript:vitest",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "import { describe, expect, it } from \"vitest\";",
-              "start_line": 1,
-              "end_line": 1,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "import",
-              "resolved_target": "external:javascript:vitest"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectSprites.test.ts",
-        "to": "src/lib/detectSprites.ts",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "detectSprites(buffer)",
-              "start_line": 44,
-              "end_line": 44,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "src/lib/detectSprites.ts",
-              "target_symbol": "detectSprites"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "detectSprites(buffer, 0, { haloRadius: 0 })",
-              "start_line": 54,
-              "end_line": 54,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "src/lib/detectSprites.ts",
-              "target_symbol": "detectSprites"
-            },
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "detectSprites(buffer)",
-              "start_line": 66,
-              "end_line": 66,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "call",
-              "resolved_target": "src/lib/detectSprites.ts",
-              "target_symbol": "detectSprites"
-            }
-          ]
-        },
-        "evidence_count": 12
-      },
-      {
-        "from": "src/lib/detectSprites.test.ts",
-        "to": "src/lib/detectSprites.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.test.ts",
-              "symbol": "import { detectSprites } from \"@/lib/detectSprites\";",
-              "start_line": 2,
-              "end_line": 2,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "549d10d22600d123bb827ee16485b1a905a22b1936ae2d367c9eaa9d36a5c710",
-              "kind": "import",
-              "resolved_target": "src/lib/detectSprites.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectSprites.ts",
-        "to": "src/lib/pixels.ts",
-        "type": "imports",
-        "type_only": true,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "import type { PixelBuffer } from \"@/lib/pixels\";",
-              "start_line": 1,
-              "end_line": 1,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "import",
-              "resolved_target": "src/lib/pixels.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectSprites.ts",
-        "to": "src/lib/splitOptions.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "import { DEFAULT_SPRITE_DETECT } from \"@/lib/splitOptions\";",
-              "start_line": 2,
-              "end_line": 2,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "import",
-              "resolved_target": "src/lib/splitOptions.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/detectSprites.ts",
-        "to": "src/types/index.ts",
-        "type": "imports",
-        "type_only": true,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/detectSprites.ts",
-              "symbol": "import type { GridCell, SpriteDetectOptions } from \"@/types\";",
-              "start_line": 3,
-              "end_line": 3,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "a5909ecac1ab5031e8730a6aca2bb4983f19465b91ee268087042af4cf719956",
-              "kind": "import",
-              "resolved_target": "src/types/index.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/lib/grid.ts",
-        "to": "src/types/index.ts",
-        "type": "imports",
-        "type_only": true,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/lib/grid.ts",
-              "symbol": "import type { GridCell } from \"@/types\";",
-              "start_line": 1,
-              "end_line": 1,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "1fd9a7986cc8fc76ca8146fcdac5900da655176c93f09048beb2ec57038db1b8",
-              "kind": "import",
-              "resolved_target": "src/types/index.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "src/lib/detectGrid.ts",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "computeWorkSize(image.width, image.height)",
-              "start_line": 108,
-              "end_line": 108,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "computeWorkSize"
-            },
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "detectGridFromBuffer(context.getImageData(0, 0, workWidth, workHeight), scale)",
-              "start_line": 117,
-              "end_line": 117,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "detectGridFromBuffer"
-            },
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "buildDetectedCells(detectedGrid)",
-              "start_line": 228,
-              "end_line": 228,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "call",
-              "resolved_target": "src/lib/detectGrid.ts",
-              "target_symbol": "buildDetectedCells"
-            }
-          ]
-        },
-        "evidence_count": 3
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "src/lib/detectGrid.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "import { buildDetectedCells, computeWorkSize, detectGridFromBuffer } from \"@/lib/detectGrid\";",
-              "start_line": 4,
-              "end_line": 4,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "import",
-              "resolved_target": "src/lib/detectGrid.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "src/lib/detectSprites.ts",
-        "type": "calls",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "detectSprites(\n      mainContext.getImageData(0, 0, image.width, image.height),\n      options.spriteCount,\n      options.sprites,\n    )",
-              "start_line": 215,
-              "end_line": 219,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "call",
-              "resolved_target": "src/lib/detectSprites.ts",
-              "target_symbol": "detectSprites"
-            }
-          ]
-        },
-        "evidence_count": 1
-      },
-      {
-        "from": "src/workers/gridSplitter.worker.ts",
-        "to": "src/lib/detectSprites.ts",
-        "type": "imports",
-        "type_only": false,
-        "evidence": {
-          "status": "verified",
-          "locations": [
-            {
-              "path": "src/workers/gridSplitter.worker.ts",
-              "symbol": "import { detectSprites } from \"@/lib/detectSprites\";",
-              "start_line": 5,
-              "end_line": 5,
-              "extractor": "tree-sitter-typescript",
-              "source_digest": "91e65b5aa85268174e1b5a8a75d6de8d91d88d8c9ad6e23cc8d3b7ac240dd83e",
-              "kind": "import",
-              "resolved_target": "src/lib/detectSprites.ts"
-            }
-          ]
-        },
-        "evidence_count": 1
-      }
-    ],
+    "added_nodes": [],
+    "removed_nodes": [],
+    "added_edges": [],
+    "removed_edges": [],
     "boundary_changes": [],
     "new_cycles": [],
-    "changed": true,
-    "changed_node_ids": [
-      "external:javascript:sprite-detect",
-      "external:javascript:vitest",
-      "src/lib/detectGrid.test.ts",
-      "src/lib/detectGrid.ts",
-      "src/lib/detectSprites.test.ts",
-      "src/lib/detectSprites.ts",
-      "src/lib/grid.ts",
-      "src/lib/pixels.ts",
-      "src/lib/splitOptions.ts",
-      "src/test/regression/visual.test.ts",
-      "src/types/index.ts",
-      "src/workers/gridSplitter.worker.ts"
-    ]
+    "changed": false,
+    "changed_node_ids": []
   },
-  "generation_id": "8e9cc6f0d69d7c6236e3166576cabc51216e377a8a4e490a780961d9b92fadd1"
+  "generation_id": "207a01a994fcd463ee715ef51ed4d65fd3715f7a244711ab09540da12412fa7d"
 }

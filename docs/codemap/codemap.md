@@ -1,13 +1,13 @@
 # Code map: grid-splitter
 
-Generated: 2026-10-30T07:04:34Z | Commit: `ae78f411cac5` | Schema: 2
-Generation: `8e9cc6f0d69d7c6236e3166576cabc51216e377a8a4e490a780961d9b92fadd1`
+Generated: 2026-10-30T17:43:10Z | Commit: `12fc1ed54c58` | Schema: 2
+Generation: `207a01a994fcd463ee715ef51ed4d65fd3715f7a244711ab09540da12412fa7d`
 Scope: . | Inventory: working-tree
 Nodes: 73 | Edges: 242 | Flows: 0
 
 ## Coverage
 
-- Analysis: **partial**; 56 analyzed of 61 included files.
+- Analysis: **partial**; 56 analyzed of 57 included files.
 - Configuration files: 1; omitted untracked files: 0.
 - Unresolved references and analysis limits: 145.
 - Static references and call paths do not prove runtime execution or test coverage.
@@ -111,7 +111,7 @@ Nodes: 73 | Edges: 242 | Flows: 0
 
 ## Architecture changes
 
-- Nodes: +1 / -4; edges: +6 / -19.
+- Nodes: +0 / -0; edges: +0 / -0.
 - Boundary changes: 0; new cycles: 0.
 
 ## Read next

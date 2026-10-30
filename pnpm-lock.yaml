@@ -31,8 +31,8 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
       sprite-detect:
-        specifier: link:../sprite-detect
-        version: link:../sprite-detect
+        specifier: github:gvastethecreator/sprite-detect#v0.1.0
+        version: https://codeload.github.com/gvastethecreator/sprite-detect/tar.gz/9bdde98907f8cf8fb96ebd48576eb55f4f7a9598
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.3
@@ -1794,6 +1794,11 @@ packages:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
 
+  sprite-detect@https://codeload.github.com/gvastethecreator/sprite-detect/tar.gz/9bdde98907f8cf8fb96ebd48576eb55f4f7a9598:
+    resolution: {gitHosted: true, integrity: sha512-xRquo/re+PBWQn+2OYW/hzU0S1pOGdH2sCmwJ6yPbpK1YIIFPTOrtAoCnCVKgH65SWmU53YLfkg73kIX64ue5g==, tarball: https://codeload.github.com/gvastethecreator/sprite-detect/tar.gz/9bdde98907f8cf8fb96ebd48576eb55f4f7a9598}
+    version: 0.1.0
+    engines: {node: '>=24.15.0'}
+
   stackback@0.0.2:
     resolution: {integrity: sha512-1XMJE5fQo1jGH6Y/7ebnwPOBEkIEnT4QF32d5R1+VXdXveM0IBMJt8zfaxX1P3QhVwrYe+576+jkANtSS2mBbw==}
 
@@ -3227,6 +3232,8 @@ snapshots:
   smol-toml@1.8.0: {}
 
   source-map-js@1.2.1: {}
+
+  sprite-detect@https://codeload.github.com/gvastethecreator/sprite-detect/tar.gz/9bdde98907f8cf8fb96ebd48576eb55f4f7a9598: {}
 
   stackback@0.0.2: {}
 

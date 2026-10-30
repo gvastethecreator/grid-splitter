@@ -48,7 +48,7 @@
     "lucide-react": "^1.31.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "sprite-detect": "link:../sprite-detect"
+    "sprite-detect": "github:gvastethecreator/sprite-detect#v0.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

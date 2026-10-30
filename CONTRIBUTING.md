@@ -15,7 +15,7 @@ Requirements:
 - pnpm `11.21.0` (see `packageManager`). Engines accept `>=11.21.0`.
 - Node.js `24.15.0` (see `.node-version`). Engines also accept `^22.22.2` and `>=26.0.0`.
 
-Clone `sprite-detect` next to this repository. `package.json` links it as `link:../sprite-detect`, and it holds the grid and sprite detection code and its tests.
+Grid and sprite detection, with their tests, live in [`sprite-detect`](https://github.com/gvastethecreator/sprite-detect). `package.json` pins a tag of it. Change detection there, tag a release, and update the tag here.
 
 Install dependencies:
 

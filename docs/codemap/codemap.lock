@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "source_commit": "ae78f411cac50e6320fab0fbeb8b4d8038a6b34d",
+  "source_commit": "12fc1ed54c58181adc66b5d2241de058b8f483a5",
   "working_tree_dirty": true,
-  "generated_at": "2026-10-30T07:04:34Z",
-  "generation_id": "8e9cc6f0d69d7c6236e3166576cabc51216e377a8a4e490a780961d9b92fadd1",
+  "generated_at": "2026-10-30T17:43:10Z",
+  "generation_id": "207a01a994fcd463ee715ef51ed4d65fd3715f7a244711ab09540da12412fa7d",
   "analysis": {
     "version": "syntax-1",
     "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
@@ -46,8 +46,8 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "c27faf1b9a111ee03d60d1dc5a5c1dfca50915c6097dba7f20c28d7b83665db2",
-        "size": 2637
+        "digest": "ccfa6ba2c6d467bce61e9178b52c8292ca5f796b7abac6b073502e2cb8dc2587",
+        "size": 2584
       },
       {
         "path": "scripts/generate-fixtures.mjs",
@@ -246,34 +246,6 @@
         "size": 1246
       },
       {
-        "path": "src/lib/detectGrid.test.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectGrid.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectSprites.test.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
-        "path": "src/lib/detectSprites.ts",
-        "origin": "tracked",
-        "state": "missing",
-        "digest": null,
-        "size": 0
-      },
-      {
         "path": "src/lib/download.test.ts",
         "origin": "tracked",
         "state": "present",
@@ -305,15 +277,15 @@
         "path": "src/lib/grid.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "d1128fa9f2a1f48618fd878025c2ba4d07b41f06987358944d6d07f64b753158",
-        "size": 1606
+        "digest": "70d96eb6846f545bdba6775912746e74eae0940904fa1fdf52ecdf4a100a6e66",
+        "size": 1561
       },
       {
         "path": "src/lib/grid.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "9da03f662705792c70552110f11413184303f87fa99f20de2a048c7121cc507b",
-        "size": 1104
+        "digest": "198bec54d24ecec650e8c04f99a510ccd8175ff5a0ca161831b8b588673060ec",
+        "size": 1062
       },
       {
         "path": "src/lib/palette.test.ts",
@@ -368,8 +340,8 @@
         "path": "src/lib/splitOptions.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "3e064db352654d1133dabd4a2dba4cfe34710ac1fe76e3e5bf170ca6915e723f",
-        "size": 969
+        "digest": "fd9ce4aa906d48f46718d24392a284d105778b8f449fbf7fbf8971023ac25426",
+        "size": 936
       },
       {
         "path": "src/lib/trimImage.test.ts",
@@ -417,8 +389,8 @@
         "path": "src/test/regression/visual.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "c6f45f9c77b0366a6d5d9c9f6620b69218f1122d43aae4735e619664363650e7",
-        "size": 2606
+        "digest": "da3651438bfcf1e021ea7ec1e7803b6427976c059e911e62ad12e97da8b8fc6a",
+        "size": 2530
       },
       {
         "path": "src/test/setup.ts",
@@ -431,8 +403,8 @@
         "path": "src/types/index.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "e1c080d8b8df16458ef764b2e0a211f7011617cfd70923b974ba098852e452d5",
-        "size": 2366
+        "digest": "8a00e1fcbe57306cb46e56fc7b8bc3cf247ddcd19e0bde01c5706c3926e5a0f6",
+        "size": 2268
       },
       {
         "path": "src/vite-env.d.ts",
@@ -445,8 +417,8 @@
         "path": "src/workers/gridSplitter.worker.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "ba3c43a4d6fb03a3fb42063eae888d45cc0e2a663c81cde040e01898ad1c21e9",
-        "size": 8162
+        "digest": "7d67083ac4c422596c7122f3161685009b46f4a7de3ec73a921c3fb585ad0fa3",
+        "size": 7884
       },
       {
         "path": "tsconfig.json",
@@ -470,12 +442,12 @@
         "size": 724
       }
     ],
-    "digest": "7e52c2b146560aaf8fda09c90a0478fea2c8adbc2af7b5bcc35c653c062c132c"
+    "digest": "a2aba22e7bc28e1fbda52ff338bff8dcba9e7505b9ea4f1134dc477835c5ff98"
   },
-  "source_digest": "bad713d0bbd8c8597fac9dc17437b34b568b6334d119fa5142286ea737c3d291",
+  "source_digest": "b2877542e6cb603b3bff7c82a67e09c592650e7bf7ea511e34b6f3475ab6c17f",
   "artifact_hashes": {
-    "codemap.json": "0bb21acc36f5038f198fdba5466f3328eae37514aff09eb0eca4ba2182e63c93",
-    "codemap.md": "30759170286fe6790e81a770fa96f214180d4cd4041ddcc28a3e6a8b02f48a23",
-    "codemap.html": "ac44d9ccb9abf14d495678427f5dd9f639b6b6504a10b75e8d2dd13bc6a36f67"
+    "codemap.json": "cf1ce79a2f7e2c6bdc9cccdfa94cc3dee8bc8285be42d3c572718be637b7911e",
+    "codemap.md": "b3821b1a8533b44a3b546337f1c3fd27aaddac8fe69023e98c163753a62298fa",
+    "codemap.html": "f3502b5c6a2f0224132af783d56788a90c7e277c066473da17290c40bee79ae1"
   }
 }
