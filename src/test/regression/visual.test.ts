@@ -9,7 +9,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { buildManualGrid, getAssetCount } from "@/lib/grid";
+import { getAssetCount } from "@/lib/grid";
+import { buildManualGrid } from "sprite-detect";
 import { validateImageFile } from "@/lib/files";
 import { createSliceFileName } from "@/lib/download";
 

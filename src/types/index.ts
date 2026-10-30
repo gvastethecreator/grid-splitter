@@ -1,3 +1,7 @@
+import type { GridCell, SpriteDetectOptions } from "sprite-detect";
+
+export type { GridCell, SpriteDetectOptions };
+
 export interface ProcessedImage {
   id: number;
   originalIndex: number;
@@ -43,17 +47,6 @@ export enum ProcessingStatus {
   ERROR = "ERROR",
 }
 
-export interface SpriteDetectOptions {
-  /** Alpha at or above this value seeds a sprite (strong pixel). */
-  alphaHigh: number;
-  /** Alpha at or above this value may join a sprite through the halo (weak pixel). */
-  alphaLow: number;
-  /** Maximum distance in pixels a sprite grows through weak pixels. */
-  haloRadius: number;
-  /** Strong components smaller than this stay pending and merge into the nearest sprite. */
-  minStrongPixels: number;
-}
-
 export interface SplitOptions {
   mode?: "grid" | "dynamic";
   /** Dynamic mode: expected sprite count, 0 finds every solid component. */
@@ -97,13 +90,6 @@ export interface ToastMessage {
 export interface PalettePreset {
   name: string;
   colors: string[];
-}
-
-export interface GridCell {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
 }
 
 export interface ImageValidationResult {

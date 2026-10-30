@@ -30,6 +30,9 @@ importers:
       react-dom:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
+      sprite-detect:
+        specifier: link:../sprite-detect
+        version: link:../sprite-detect
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.3

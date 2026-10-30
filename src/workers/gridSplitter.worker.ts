@@ -1,9 +1,14 @@
 /// <reference lib="webworker" />
 
 import { applyChromaKey } from "@/lib/chromaKey";
-import { buildDetectedCells, computeWorkSize, detectGridFromBuffer } from "@/lib/detectGrid";
-import { detectSprites } from "@/lib/detectSprites";
-import { buildManualGrid, getScaledDimensions } from "@/lib/grid";
+import {
+  buildDetectedCells,
+  buildManualGrid,
+  computeWorkSize,
+  detectGridFromBuffer,
+  detectSprites,
+} from "sprite-detect";
+import { getScaledDimensions } from "@/lib/grid";
 import { quantizePixelBuffer } from "@/lib/pixelSnap";
 import { findTrimBounds } from "@/lib/trimImage";
 import type {

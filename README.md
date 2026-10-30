@@ -45,6 +45,8 @@ These screenshots show the previous interface. The current workbench is one scre
 
 Install Node.js 24.15 or newer and pnpm 11.21.0 or newer.
 
+Detection comes from the [`sprite-detect`](../sprite-detect) package, linked from a sibling checkout. Clone it next to this repository first.
+
 ```sh
 pnpm install --frozen-lockfile
 pnpm run dev

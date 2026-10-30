@@ -1,13 +1,13 @@
 # Code map: grid-splitter
 
-Generated: 2026-10-29T19:47:50Z | Commit: `0cc5997a2b77` | Schema: 2
-Generation: `2f3ed7a9c98a49e78c40f0727e468933a90165060f0d2980a07d2ad0dbc16cd1`
+Generated: 2026-10-30T07:04:34Z | Commit: `ae78f411cac5` | Schema: 2
+Generation: `8e9cc6f0d69d7c6236e3166576cabc51216e377a8a4e490a780961d9b92fadd1`
 Scope: . | Inventory: working-tree
-Nodes: 76 | Edges: 255 | Flows: 0
+Nodes: 73 | Edges: 242 | Flows: 0
 
 ## Coverage
 
-- Analysis: **partial**; 60 analyzed of 63 included files.
+- Analysis: **partial**; 56 analyzed of 61 included files.
 - Configuration files: 1; omitted untracked files: 0.
 - Unresolved references and analysis limits: 145.
 - Static references and call paths do not prove runtime execution or test coverage.
@@ -27,14 +27,14 @@ Nodes: 76 | Edges: 255 | Flows: 0
 - `external:javascript:node:url` | external | External | callers: scripts/generate-fixtures.mjs, scripts/generate-fixtures.mjs, vite.config.ts, vite.config.ts | callees: none | tests: 0 | entry: none
 - `external:javascript:react` | external | External | callers: src/App.tsx, src/App.tsx, src/components/ErrorBoundary.tsx, src/components/ImageUploader.tsx | callees: none | tests: 0 | entry: none
 - `external:javascript:react-dom` | external | External | callers: src/main.tsx, src/main.tsx | callees: none | tests: 0 | entry: none
+- `external:javascript:sprite-detect` | external | External | callers: src/lib/splitOptions.ts, src/test/regression/visual.test.ts, src/test/regression/visual.test.ts, src/types/index.ts | callees: none | tests: 1 | entry: none
 - `external:javascript:vite-plus` | external | External | callers: vite.config.ts, vite.config.ts | callees: none | tests: 0 | entry: none
-- `external:javascript:vitest` | external | External | callers: src/App.test.tsx, src/App.test.tsx, src/components/ErrorBoundary.test.tsx, src/components/ErrorBoundary.test.tsx | callees: none | tests: 20 | entry: none
+- `external:javascript:vitest` | external | External | callers: src/App.test.tsx, src/App.test.tsx, src/components/ErrorBoundary.test.tsx, src/components/ErrorBoundary.test.tsx | callees: none | tests: 18 | entry: none
 - `package.json` | module | Repository | callers: none | callees: none | tests: 0 | entry: none
 - `scripts/generate-fixtures.mjs` | module | Repository | callers: none | callees: external:javascript:node:fs, external:javascript:node:fs, external:javascript:node:path, external:javascript:node:path | tests: 0 | entry: none
 - `scripts/run-with-log.mjs` | module | Repository | callers: none | callees: external:javascript:node:child_process, external:javascript:node:child_process, external:javascript:node:fs, external:javascript:node:fs | tests: 0 | entry: none
 - `src/App.test.tsx` | module | Repository | callers: none | callees: external:javascript:@testing-library/react, external:javascript:@testing-library/react, external:javascript:vitest, external:javascript:vitest | tests: 0 | entry: none
-- `src/App.tsx` | module | Repository | callers: src/App.test.tsx, src/main.tsx | callees: external:javascript:react, external:javascript:react, src/components/EmptyState.tsx, src/components/PreviewStage.tsx | tests: 1 | entry: none
-- Showing 20 of 76 nodes. Query `impact --module <path>` or open the HTML hierarchy for the rest.
+- Showing 20 of 73 nodes. Query `impact --module <path>` or open the HTML hierarchy for the rest.
 
 ## Edges
 
@@ -88,7 +88,7 @@ Nodes: 76 | Edges: 255 | Flows: 0
 - `src/App.tsx` -> `src/types/index.ts` | imports
 - `src/components/EmptyState.tsx` -> `external:javascript:lucide-react` | imports
 - `src/components/EmptyState.tsx` -> `src/components/ImageUploader.tsx` | imports
-- Showing 50 of 255 edges; JSON contains every edge and its evidence.
+- Showing 50 of 242 edges; JSON contains every edge and its evidence.
 
 ## Unknown
 
@@ -111,7 +111,7 @@ Nodes: 76 | Edges: 255 | Flows: 0
 
 ## Architecture changes
 
-- Nodes: +0 / -0; edges: +0 / -0.
+- Nodes: +1 / -4; edges: +6 / -19.
 - Boundary changes: 0; new cycles: 0.
 
 ## Read next
