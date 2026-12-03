@@ -23,6 +23,7 @@ export default defineConfig({
   },
   preview: {
     host: "0.0.0.0",
-    port: 4173,
+    port: 26333,
+    strictPort: true,
   },
 });
