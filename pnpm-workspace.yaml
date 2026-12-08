@@ -3,9 +3,9 @@ minimumReleaseAgeExclude:
   - nanoid@3.3.18
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@0.2.9
-  vitest: 5.0.0
+  vitest: 5.1.2
   vite-plus: 0.2.9
-  "@vitest/coverage-v8": 5.0.0
+  "@vitest/coverage-v8": 5.1.2
 overrides:
   vite: "catalog:"
   vitest: "catalog:"
