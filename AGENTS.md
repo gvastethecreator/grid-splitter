@@ -22,8 +22,6 @@ Use pnpm. Logged scripts write under `logs/`.
 - `pnpm run ci` runs check, coverage, and build.
 - `pnpm run fixtures` regenerates `src/test/fixtures/*.png`.
 
-After regenerating `docs/codemap/`, run `pnpm run format` so generated html/json pass `vp check`.
-
 Done when a documented command exists in `package.json` and uses pnpm.
 
 ## Logs

@@ -91,15 +91,6 @@ Important scripts write the latest log under `logs/`:
 
 No global install is required. Project scripts use the local binary from `node_modules/.bin`.
 
-### `pnpm run check` reports formatting errors
-
-Generated `docs/codemap/codemap.html` and `codemap.json` must be formatted after a map refresh.
-
-```bash
-pnpm run format
-pnpm run check
-```
-
 ### Open the coverage report
 
 Open `coverage/index.html` in a browser.
