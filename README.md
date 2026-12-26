@@ -81,7 +81,7 @@ src/
   workers/      canvas adapter over lib algorithms
 ```
 
-Tests use root `vitest.config.ts` with Vitest 5 and `@vitest/coverage-v8` 5.0.0. Do not put the `test` block back in `vite.config.ts`: Vite+ 0.2.9 still vendors Vitest 4.1.10 and rejects a mismatched coverage provider.
+Tests use the root `vitest.config.ts`. Keep Vitest and `@vitest/coverage-v8` aligned with the Vitest version bundled by Vite+.
 
 ## Documentation
 

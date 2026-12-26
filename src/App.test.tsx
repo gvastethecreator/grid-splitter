@@ -169,11 +169,11 @@ describe("App", () => {
     }));
     vi.stubGlobal("fetch", fetchMock);
     const anchors: HTMLAnchorElement[] = [];
-    const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, "click")
-      .mockImplementation(function (this: HTMLAnchorElement) {
-        anchors.push(this);
-      });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      anchors.push(this);
+    });
     render(<App />);
     await uploadSource();
     await waitForCuts();

@@ -7,9 +7,9 @@ No backend, upload service, or network calls for image data.
 
 - pnpm 11.21.0 (`packageManager`). Keep this manager. Engines: pnpm >=11.21.0.
 - Node 24.15.0 from `.node-version`. Engines: node ^22.22.2 or ^24.15.0 or >=26.0.0.
-- Vite+ 0.2.9, React 19, Tailwind v4, TypeScript 7, Vitest 5.0.0, Oxlint, Oxfmt.
+- Vite+ 1.5.1, React 19, Tailwind v4, TypeScript 7, Vitest 5.1.0, Oxlint, Oxfmt.
 - Align catalog pins in `pnpm-workspace.yaml` with `package.json` before changing the lockfile.
-- Catalog `vitest` / `@vitest/coverage-v8` are 5.0.0. `vite-plus` still vendors Vitest 4 for `vp`. Tests use `vitest.config.ts` (not the `test` block inside `vite.config.ts`) so coverage-v8 5.0.0 is not mixed with the Vite+ 4.1.10 pin. Run `pnpm run test` / `pnpm run coverage`.
+- Use the same Vitest version as Vite+ for both the test runner and coverage provider. Run `pnpm run test` or `pnpm run coverage` with `vitest.config.ts`.
 
 ## Commands
 
