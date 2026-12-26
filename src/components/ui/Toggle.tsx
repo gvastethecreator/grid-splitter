@@ -1,23 +1,31 @@
+import type { ReactNode } from "react";
 interface ToggleProps {
   checked: boolean;
   label: string;
   onChange: (value: boolean) => void;
+  children?: ReactNode;
 }
-
-export const Toggle = ({ checked, label, onChange }: ToggleProps) => (
-  <button
-    aria-label={label}
-    aria-pressed={checked}
-    className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
-      checked ? "bg-[var(--color-accent)]" : "bg-[var(--color-surface-strong)]"
-    }`}
-    onClick={() => onChange(!checked)}
-    type="button"
-  >
-    <span
-      className={`inline-block h-4 w-4 rounded-full bg-[var(--color-surface-base)] transition ${
-        checked ? "translate-x-6" : "translate-x-1"
-      }`}
-    />
-  </button>
-);
+export function Toggle({ checked, label, onChange, children }: ToggleProps) {
+  return (
+    <section className={checked ? "on" : ""}>
+      <button
+        type="button"
+        className="tg"
+        aria-pressed={checked}
+        onClick={(event) => {
+          const row = event.currentTarget.parentElement;
+          onChange(!checked);
+          if (!checked && row)
+            requestAnimationFrame(() => {
+              if (row.offsetHeight && row.classList.contains("on"))
+                row.scrollIntoView({ block: "nearest" });
+            });
+        }}
+      >
+        <span>{label}</span>
+        <i />
+      </button>
+      {checked && children && <div>{children}</div>}
+    </section>
+  );
+}

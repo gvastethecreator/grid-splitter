@@ -36,6 +36,21 @@ describe("findTrimBounds", () => {
     expect(bounds?.reductionPercentage).toBeGreaterThan(0);
   });
 
+  it("keeps the whole pastel block when a moved edge lands on it", () => {
+    const buffer = solid(6, 6, [249, 246, 243, 255]);
+    for (let y = 0; y < 5; y++)
+      for (let x = 0; x < 4; x++) {
+        buffer.data.set([185, 153, 237, 255], (y * 6 + x) * 4);
+      }
+    buffer.data.set([115, 100, 221, 255], (3 * 6 + 1) * 4);
+    expect(findTrimBounds(buffer, 30, 0, new Uint8ClampedArray([249, 246, 243]))).toMatchObject({
+      left: 0,
+      top: 0,
+      width: 4,
+      height: 5,
+    });
+  });
+
   it("expands the crop by padding without leaving the image", () => {
     const buffer = solid(6, 6, [0, 255, 0, 255]);
     const offset = (2 * 6 + 2) * 4;

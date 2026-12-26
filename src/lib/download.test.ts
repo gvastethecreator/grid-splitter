@@ -4,12 +4,19 @@ import { describe, expect, it, vi } from "vitest";
 
 import { unzipSync } from "fflate";
 
-import { createSliceFileName, createZipFileName, downloadDataUrl, zipSlices } from "@/lib/download";
+import {
+  createSliceFileName,
+  createStripFileName,
+  createZipFileName,
+  downloadDataUrl,
+  zipSlices,
+} from "@/lib/download";
 
 describe("download helpers", () => {
   it("creates stable slice and archive file names", () => {
     expect(createSliceFileName(0)).toBe("slice_01.png");
     expect(createSliceFileName(11)).toBe("slice_12.png");
+    expect(createStripFileName("hero.sheet.png")).toBe("hero.sheet-strip.png");
     expect(createZipFileName("hero.sheet.png")).toBe("hero.sheet-slices.zip");
   });
 

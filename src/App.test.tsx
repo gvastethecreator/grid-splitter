@@ -16,7 +16,7 @@ const mockedSplitImageGridInWorker = vi.mocked(splitImageGridInWorker);
 
 const sourceFile = pngFile("grid.png");
 const FILE_INPUT = /drop an image, paste it, or choose a file/i;
-const EMPTY_HEADING = /split a grid or a spritesheet/i;
+const EMPTY_HEADING = /drop a picture/i;
 
 const slice = (id: number, reductionPercentage = 0) => ({
   dataUrl: `blob:asset-${id + 1}`,
@@ -28,6 +28,14 @@ const slice = (id: number, reductionPercentage = 0) => ({
 });
 
 const fourSlices = {
+  rects: [0, 1, 2, 3].map((i) => ({
+    id: i + 1,
+    x: (i % 2) * 540,
+    y: Math.floor(i / 2) * 540,
+    w: 540,
+    h: 540,
+  })),
+  notice: "Found 2 rows of 2",
   detectedLayout: { cols: 2, rows: 2 },
   images: [slice(0, 12), slice(1), slice(2, 8), slice(3, 4)],
 };
@@ -39,7 +47,7 @@ const uploadSource = async (file = sourceFile) => {
 };
 
 const waitForCuts = () =>
-  waitFor(() => expect(screen.getByRole("button", { name: /download zip/i })).toBeEnabled());
+  waitFor(() => expect(screen.getByRole("button", { name: /save \d+/i })).toBeEnabled());
 
 beforeAll(() => {
   vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:mock-image");
@@ -102,7 +110,7 @@ describe("App", () => {
       });
     });
     expect(
-      await screen.findByText("Only JPG, PNG, and WEBP files are supported."),
+      await screen.findByText("That is not a picture this can read. Use PNG, JPG or WebP"),
     ).toBeInTheDocument();
     expect(screen.getByText("grid.png")).toBeInTheDocument();
     expect(mockedSplitImageGridInWorker).toHaveBeenCalledTimes(1);
@@ -145,20 +153,17 @@ describe("App", () => {
     await uploadSource();
 
     await waitForCuts();
-    expect(screen.getByRole("heading", { name: /^Cuts/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /download zip/i })).toHaveTextContent("4");
-    expect(screen.getByRole("button", { name: "Download slice_03.png" })).toBeEnabled();
-    expect(screen.getByText(/grid detected automatically: 2×2/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /detect grid/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /close image/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Pieces" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /save \d+/i })).toHaveTextContent("4");
+    expect(screen.getByRole("button", { name: /slice_03.png/ })).toBeEnabled();
+    expect(screen.getByText(/found 2 rows of 2/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /find the cuts/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /another picture/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("Advanced", { selector: "summary" }));
-    fireEvent.click(screen.getByRole("button", { name: /enable chroma key/i }));
-    expect(screen.getByRole("textbox", { name: /chroma key target color/i })).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /use #00ff00 as chroma key color/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /sample color from image/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /remove the background/i }));
+    expect(screen.getByRole("textbox", { name: /color to remove/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /remove #00ff00/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /pick it/i })).toBeInTheDocument();
   });
 
   it("downloads every cut as one ZIP named after the source", async () => {
@@ -178,7 +183,7 @@ describe("App", () => {
     await uploadSource();
     await waitForCuts();
 
-    fireEvent.click(screen.getByRole("button", { name: /download zip/i }));
+    fireEvent.click(screen.getByRole("button", { name: /save \d+/i }));
     await waitFor(() => expect(anchors).toHaveLength(1));
     expect(anchors[0]?.download).toBe("grid-slices.zip");
     expect(fetchMock).toHaveBeenCalledTimes(4);
@@ -214,9 +219,9 @@ describe("App", () => {
     await uploadSource();
 
     await waitFor(() =>
-      expect(screen.getAllByRole("status").map((node) => node.textContent)).toContain("Processing"),
+      expect(screen.getAllByRole("status").map((node) => node.textContent)).toContain("Cutting"),
     );
-    expect(screen.getByRole("button", { name: /download zip/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /save \d+/i })).toBeDisabled();
 
     await waitFor(() => expect(mockedSplitImageGridInWorker).toHaveBeenCalledOnce());
     await act(async () => {
@@ -228,13 +233,13 @@ describe("App", () => {
   it("reports a failure and retries from the settings panel", async () => {
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     mockedSplitImageGridInWorker.mockRejectedValueOnce(new Error("boom"));
-    mockedSplitImageGridInWorker.mockResolvedValueOnce({ images: [slice(0)] });
+    mockedSplitImageGridInWorker.mockResolvedValueOnce(fourSlices);
     render(<App />);
     await uploadSource();
 
     expect(await screen.findByRole("alert")).toHaveTextContent("boom");
 
-    fireEvent.click(screen.getByRole("button", { name: /retry processing/i }));
+    fireEvent.click(screen.getByRole("button", { name: /try again/i }));
     await waitForCuts();
     expect(mockedSplitImageGridInWorker).toHaveBeenCalledTimes(2);
     consoleErrorSpy.mockRestore();
@@ -246,18 +251,26 @@ describe("App", () => {
     await uploadSource();
     await waitForCuts();
 
-    fireEvent.click(screen.getByRole("button", { name: /detect grid/i }));
+    fireEvent.click(screen.getByRole("button", { name: /find the cuts/i }));
     await waitFor(() => expect(mockedSplitImageGridInWorker.mock.calls.length).toBeGreaterThan(1));
     expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({ autoDetect: true });
   });
 
   it("switches to dynamic cuts with their own settings and back to the same grid", async () => {
-    mockedSplitImageGridInWorker.mockResolvedValue(fourSlices);
+    mockedSplitImageGridInWorker.mockImplementation(async (_file, options) =>
+      options.mode === "dynamic"
+        ? {
+            ...fourSlices,
+            mode: "dynamic",
+            rects: fourSlices.rects.map((r, i) => ({ ...r, shape: i + 1, speck: i === 3 })),
+          }
+        : fourSlices,
+    );
     render(<App />);
     await uploadSource();
     await waitForCuts();
 
-    fireEvent.click(screen.getByRole("button", { name: "Dynamic" }));
+    fireEvent.click(screen.getByRole("button", { name: "Around each thing" }));
     await waitFor(() =>
       expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({
         autoDetect: false,
@@ -267,27 +280,27 @@ describe("App", () => {
       }),
     );
     await waitForCuts();
-    expect(screen.queryByRole("slider", { name: "Auto crop" })).not.toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "How much counts as empty" })).toHaveValue("30");
     expect(screen.queryByRole("spinbutton", { name: "Rows" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByRole("spinbutton", { name: "Count" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Manual" }));
-    fireEvent.change(screen.getByRole("spinbutton", { name: "Count" }), { target: { value: "3" } });
-    await waitFor(() =>
-      expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({
-        spriteCount: 3,
-      }),
+    expect(screen.getByRole("button", { name: "Around each thing" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
     );
-
-    fireEvent.click(screen.getByText("Advanced", { selector: "summary" }));
-    fireEvent.click(screen.getByRole("button", { name: /include strays as separate cuts/i }));
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Things" }), {
+      target: { value: "2" },
+    });
+    await waitFor(() =>
+      expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({ spriteCount: 2 }),
+    );
+    await waitForCuts();
+    fireEvent.click(screen.getByRole("button", { name: /bring them/i }));
     await waitFor(() =>
       expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({
         includeStrays: true,
       }),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Grid" }));
+    fireEvent.click(screen.getByRole("button", { name: "In a grid" }));
     await waitFor(() =>
       expect(mockedSplitImageGridInWorker.mock.calls.at(-1)?.[1]).toMatchObject({
         autoDetect: false,
@@ -296,7 +309,8 @@ describe("App", () => {
         rows: 2,
       }),
     );
-    expect(screen.getByRole("slider", { name: "Auto crop" })).toBeInTheDocument();
+    await waitForCuts();
+    expect(screen.getByRole("slider", { name: "How much counts as empty" })).toBeInTheDocument();
   });
 
   it("renders the empty state when no file is loaded", () => {
@@ -312,7 +326,7 @@ describe("App", () => {
     await waitForCuts();
     expect(screen.getByText(/skip to preview/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /close image/i }));
+    fireEvent.click(screen.getByRole("button", { name: /another picture/i }));
     expect(await screen.findByRole("heading", { name: EMPTY_HEADING })).toBeInTheDocument();
 
     await uploadSource();

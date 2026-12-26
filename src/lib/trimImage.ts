@@ -15,12 +15,13 @@ export const findTrimBounds = (
   buffer: PixelBuffer,
   thresholdPercent: number,
   padding: number,
+  flat?: Uint8ClampedArray,
 ): TrimBounds | null => {
   const { data, width, height } = buffer;
-  const threshold = (thresholdPercent / 100) * 765;
-  const backgroundRed = getByte(data, 0);
-  const backgroundGreen = getByte(data, 1);
-  const backgroundBlue = getByte(data, 2);
+  const threshold = (thresholdPercent / 100) * (flat ? 255 : 765);
+  const backgroundRed = flat?.[0] ?? getByte(data, 0);
+  const backgroundGreen = flat?.[1] ?? getByte(data, 1);
+  const backgroundBlue = flat?.[2] ?? getByte(data, 2);
 
   let top = 0;
   let bottom = height - 1;
@@ -33,12 +34,11 @@ export const findTrimBounds = (
       return false;
     }
 
-    const diff =
-      Math.abs((data[offset] ?? 0) - backgroundRed) +
-      Math.abs((data[offset + 1] ?? 0) - backgroundGreen) +
-      Math.abs((data[offset + 2] ?? 0) - backgroundBlue);
-
-    return diff > threshold;
+    const red = Math.abs((data[offset] ?? 0) - backgroundRed);
+    const green = Math.abs((data[offset + 1] ?? 0) - backgroundGreen);
+    const blue = Math.abs((data[offset + 2] ?? 0) - backgroundBlue);
+    // A single contrasting channel can define a pastel shape on a known background.
+    return (flat ? Math.max(red, green, blue) : red + green + blue) > threshold;
   };
 
   for (let y = 0; y < height; y += 1) {

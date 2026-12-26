@@ -3,12 +3,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { ImageUploader } from "@/components/ImageUploader";
+import { EmptyState } from "@/components/EmptyState";
 
-describe("ImageUploader", () => {
+describe("EmptyState", () => {
   it("hands the chosen file over and allows choosing the same file again", () => {
     const onFile = vi.fn();
-    render(<ImageUploader isDragging={false} onFile={onFile} />);
+    render(<EmptyState error="" onError={vi.fn()} dragging={false} onFile={onFile} />);
 
     const input = screen.getByLabelText(/drop an image, paste it, or choose a file/i);
     const file = new File(["pixel"], "sprite.png", { type: "image/png" });

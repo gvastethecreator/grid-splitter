@@ -1,18 +1,13 @@
 /// <reference lib="webworker" />
 
 import { applyChromaKey } from "@/lib/chromaKey";
-import {
-  buildDetectedCells,
-  buildManualGrid,
-  computeWorkSize,
-  detectGridFromBuffer,
-  detectSprites,
-} from "sprite-detect";
-import { getScaledDimensions } from "@/lib/grid";
+import { cornerColor, layout } from "./layout";
+
+import type { CutRect } from "@/types";
+import { offsetY, getScaledDimensions } from "@/lib/grid";
 import { quantizePixelBuffer } from "@/lib/pixelSnap";
 import { findTrimBounds } from "@/lib/trimImage";
 import type {
-  GridCell,
   MainMessage,
   SplitOptions,
   WorkerMessage,
@@ -22,27 +17,11 @@ import type {
 
 const workerScope = self as DedicatedWorkerGlobalScope;
 
-const applyChromaToCanvas = (
-  canvas: OffscreenCanvas,
-  colorHex: string,
-  tolerancePercent: number,
-  smoothnessPercent: number,
-  spillPercent: number,
-) => {
-  const context = canvas.getContext("2d");
-  if (!context) {
-    return;
-  }
-
-  const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-  applyChromaKey(imageData, colorHex, tolerancePercent, smoothnessPercent, spillPercent);
-  context.putImageData(imageData, 0, 0);
-};
-
 const trimCanvas = (
   canvas: OffscreenCanvas,
   thresholdPercent: number,
   padding: number,
+  corner?: Uint8ClampedArray,
 ): { canvas: OffscreenCanvas; reductionPercentage: number } => {
   const context = canvas.getContext("2d");
   if (!context) {
@@ -50,7 +29,8 @@ const trimCanvas = (
   }
 
   const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
-  const bounds = findTrimBounds(imageData, thresholdPercent, padding);
+  // The moved edge may run through the subject. Sample the original background.
+  const bounds = findTrimBounds(imageData, thresholdPercent, padding, corner);
   if (!bounds) {
     return { canvas, reductionPercentage: 0 };
   }
@@ -109,140 +89,106 @@ const applyPixelSnapping = (
   return snappedCanvas;
 };
 
-const detectGrid = (image: ImageBitmap) => {
-  const { workWidth, workHeight, scale } = computeWorkSize(image.width, image.height);
-  const canvas = new OffscreenCanvas(workWidth, workHeight);
-  const context = canvas.getContext("2d");
-
-  if (!context) {
-    return null;
-  }
-
-  context.drawImage(image, 0, 0, workWidth, workHeight);
-  return detectGridFromBuffer(context.getImageData(0, 0, workWidth, workHeight), scale);
-};
-
-const processCell = async (
-  mainCanvas: OffscreenCanvas,
-  cell: GridCell,
-  index: number,
-  options: SplitOptions,
-  spriteLabels?: Uint32Array,
-): Promise<WorkerProcessedImage> => {
-  const padding = spriteLabels ? options.padding : 0;
-  let cellCanvas = new OffscreenCanvas(cell.w + padding * 2, cell.h + padding * 2);
-  const cellContext = cellCanvas.getContext("2d");
-  cellContext?.drawImage(
-    mainCanvas,
-    cell.x,
-    cell.y,
-    cell.w,
-    cell.h,
-    padding,
-    padding,
-    cell.w,
-    cell.h,
-  );
-
-  if (spriteLabels && cellContext) {
-    const pixels = cellContext.getImageData(padding, padding, cell.w, cell.h);
-    for (let y = 0; y < cell.h; y += 1) {
-      for (let x = 0; x < cell.w; x += 1) {
-        if (spriteLabels[(cell.y + y) * mainCanvas.width + cell.x + x] !== index + 1) {
-          pixels.data.fill(0, (y * cell.w + x) * 4, (y * cell.w + x + 1) * 4);
+function crop(
+  main: OffscreenCanvas,
+  cell: CutRect,
+  o: SplitOptions,
+  labels?: Uint32Array,
+  corner?: Uint8ClampedArray,
+) {
+  const padding = labels || (!o.threshold && (o.rects || o.find)) ? o.padding : 0;
+  const canvas = new OffscreenCanvas(cell.w + padding * 2, cell.h + padding * 2);
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(main, cell.x, cell.y, cell.w, cell.h, padding, padding, cell.w, cell.h);
+  if (labels) {
+    const pixels = ctx.getImageData(padding, padding, cell.w, cell.h);
+    for (let y = 0; y < cell.h; y++) {
+      for (let x = 0; x < cell.w; x++) {
+        if (labels[(cell.y + y) * main.width + cell.x + x] !== cell.shape) {
+          const i = (y * cell.w + x) * 4;
+          pixels.data.fill(0, i, i + 4);
         }
       }
     }
-    cellContext.putImageData(pixels, padding, padding);
+    ctx.putImageData(pixels, padding, padding);
   }
-
-  if (options.bgRemoveEnabled && !spriteLabels) {
-    applyChromaToCanvas(
-      cellCanvas,
-      options.bgRemoveColor,
-      options.bgRemoveTolerance,
-      options.bgRemoveSmoothness,
-      options.bgRemoveSpill,
-    );
-  }
-
-  let reductionPercentage = 0;
-  if (options.threshold > 0 && !spriteLabels) {
-    const trimmed = trimCanvas(cellCanvas, options.threshold, options.padding);
-    cellCanvas = trimmed.canvas;
-    reductionPercentage = trimmed.reductionPercentage;
-  }
-
-  if (options.pixelSnappingEnabled) {
-    cellCanvas = applyPixelSnapping(
-      cellCanvas,
-      options.pixelSnappingSize,
-      options.pixelSnappingQuantize,
-      options.pixelSnappingColors,
-      options.pixelSnappingPalette,
-    );
-  }
-
-  return {
-    blob: await cellCanvas.convertToBlob({ type: "image/png" }),
-    height: cellCanvas.height,
-    id: index,
-    originalIndex: index,
-    reductionPercentage,
-    width: cellCanvas.width,
-    sourceBounds: cell,
-  };
-};
+  if (o.threshold > 0 && (!labels || o.find || o.rects))
+    return trimCanvas(canvas, o.threshold, o.padding, corner);
+  return { canvas, reductionPercentage: 0 };
+}
 
 const processGrid = async (
   image: ImageBitmap,
   options: SplitOptions,
 ): Promise<WorkerProcessResult> => {
-  let gridCells: GridCell[];
-  let detectedLayout: WorkerProcessResult["detectedLayout"];
-  let spriteLabels: Uint32Array | undefined;
-  let excludedStrays: GridCell[] | undefined;
-  const mainCanvas = new OffscreenCanvas(image.width, image.height);
-  const mainContext = mainCanvas.getContext("2d");
-  if (!mainContext) throw new Error("Could not create the image canvas.");
-  mainContext.drawImage(image, 0, 0);
-
-  if (options.mode === "dynamic") {
-    if (options.bgRemoveEnabled) {
-      applyChromaToCanvas(
-        mainCanvas,
-        options.bgRemoveColor,
-        options.bgRemoveTolerance,
-        options.bgRemoveSmoothness,
-        options.bgRemoveSpill,
+  const { width, height } = image;
+  const main = new OffscreenCanvas(width, height);
+  const ctx = main.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Could not create the image canvas.");
+  ctx.drawImage(image, 0, 0);
+  const pixels = ctx.getImageData(0, 0, width, height);
+  const corner = cornerColor(pixels);
+  if (options.bgRemoveEnabled) {
+    applyChromaKey(
+      pixels,
+      options.bgRemoveColor,
+      options.bgRemoveTolerance,
+      options.bgRemoveSmoothness,
+      options.bgRemoveSpill,
+    );
+    ctx.putImageData(pixels, 0, 0);
+  }
+  const { labels, ...plan } = layout(main, pixels, corner, options);
+  const preview = options.bgRemoveEnabled ? await main.convertToBlob() : undefined;
+  const frames = plan.rects.map((rect) => ({
+    rect,
+    ...crop(
+      main,
+      rect,
+      options,
+      labels,
+      !options.bgRemoveEnabled && (options.rects || options.find) ? corner : undefined,
+    ),
+    keep: rect.keep ?? (!plan.empty.includes(rect.id) && (!rect.speck || options.includeStrays)),
+  }));
+  const kept = frames.filter((f) => f.keep);
+  const w = Math.max(1, ...kept.map((f) => f.canvas.width)),
+    h = Math.max(1, ...kept.map((f) => f.canvas.height));
+  const images: WorkerProcessedImage[] = [];
+  for (const [index, frame] of frames.entries()) {
+    let canvas = frame.canvas;
+    if (options.sameSize && frame.keep && (canvas.width !== w || canvas.height !== h)) {
+      const equal = new OffscreenCanvas(w, h);
+      equal
+        .getContext("2d")!
+        .drawImage(
+          canvas,
+          Math.round((w - canvas.width) / 2),
+          offsetY(h, canvas.height, options.sameSize.align),
+        );
+      canvas = equal;
+    }
+    if (options.pixelSnappingEnabled && (!frame.rect.speck || frame.keep)) {
+      canvas = applyPixelSnapping(
+        canvas,
+        options.pixelSnappingSize,
+        options.pixelSnappingQuantize,
+        options.pixelSnappingColors,
+        options.pixelSnappingPalette,
       );
     }
-    const detected = detectSprites(
-      mainContext.getImageData(0, 0, image.width, image.height),
-      options.spriteCount,
-      options.sprites,
-    );
-    const strays = detected.strays.map((stray) => stray.cell);
-    gridCells = options.includeStrays ? [...detected.cells, ...strays] : detected.cells;
-    excludedStrays = options.includeStrays ? [] : strays;
-    spriteLabels = detected.labels;
-  } else if (options.autoDetect) {
-    const detectedGrid = detectGrid(image);
-    if (detectedGrid) {
-      detectedLayout = { rows: detectedGrid.rows.length, cols: detectedGrid.cols.length };
-      gridCells = buildDetectedCells(detectedGrid);
-    } else {
-      gridCells = buildManualGrid(image.width, image.height, options.rows, options.cols);
-    }
-  } else {
-    gridCells = buildManualGrid(image.width, image.height, options.rows, options.cols);
+    images.push({
+      id: index,
+      originalIndex: index,
+      sourceBounds: frame.rect,
+      width: canvas.width,
+      height: canvas.height,
+      reductionPercentage: frame.reductionPercentage,
+      blob: await canvas.convertToBlob({ type: "image/png" }),
+    });
+    frame.canvas.width = 1;
   }
-
-  const images = await Promise.all(
-    gridCells.map((cell, index) => processCell(mainCanvas, cell, index, options, spriteLabels)),
-  );
-
-  return { detectedLayout, excludedStrays, images };
+  return { ...plan, images, preview };
 };
 
 const handleMessage = async (message: MainMessage) => {
@@ -274,5 +220,3 @@ workerScope.onmessage = (event: MessageEvent<MainMessage>) => {
     () => handleMessage(event.data),
   );
 };
-
-export {};

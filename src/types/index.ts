@@ -27,14 +27,32 @@ interface DetectedLayout {
   cols: number;
 }
 
-export interface ProcessResult {
+export interface CutRect extends GridCell {
+  id: number;
+  shape?: number;
+  speck?: boolean;
+  keep?: boolean;
+}
+export type Alignment = "top" | "center" | "bottom";
+export type Gaps = { x: number[]; y: number[] };
+interface Layout {
+  rects?: CutRect[];
+  empty?: number[];
+  gaps?: Record<number, Gaps>;
+  flat?: string;
+  notice?: string;
+  mode?: "grid" | "dynamic";
+}
+export interface ProcessResult extends Layout {
+  preview?: string;
   images: ProcessedImage[];
   /** Dynamic mode: stray fragments left out of `images`. */
   excludedStrays?: GridCell[];
   detectedLayout?: DetectedLayout;
 }
 
-export interface WorkerProcessResult {
+export interface WorkerProcessResult extends Layout {
+  preview?: Blob;
   images: WorkerProcessedImage[];
   excludedStrays?: GridCell[];
   detectedLayout?: DetectedLayout;
@@ -48,6 +66,9 @@ export enum ProcessingStatus {
 }
 
 export interface SplitOptions {
+  find?: "auto" | "grid" | "dynamic";
+  rects?: CutRect[];
+  sameSize?: { align: Alignment };
   mode?: "grid" | "dynamic";
   /** Dynamic mode: expected sprite count, 0 finds every solid component. */
   spriteCount: number;

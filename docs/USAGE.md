@@ -29,30 +29,32 @@ pnpm run build
 pnpm run check:deadcode
 ```
 
-## Product flow
+## Cut a picture
 
-The interface is one screen with a near-black palette.
+1. Drop a PNG, JPG or WebP, paste it, or choose a file. The limit is 10 MB, 33.5 MP and 16,384 pixels per side. Drop or paste another picture to start over. Fields still accept pasted text.
+2. Look at the numbered pieces. The first pass compares the grid with the shapes it finds. If neither works, it starts with a 3 by 3 grid. For a solid background, try **Remove it** to detect shapes again without that color.
+3. Choose **In a grid** to adjust rows or columns. **Around each thing** follows transparent edges. **Find the cuts** runs automatic detection again.
+4. Point at the picture. The yellow line shows the next cut in source pixels and snaps to a nearby empty gap. Right-click or press R to turn it. On a phone, tap **Knife** to change direction, then touch the picture and release to cut.
+5. Choose **one piece** to limit the cut. Loose shapes always cut individually. Drag an existing cut to move both edges, or point at it and press **Join**. The edges must match along the whole boundary.
+6. Select a thumbnail for a closer look. Check or uncheck pieces to include or exclude them. Blank cells and distant specks start out of the export. Use **Bring them** to include the specks.
+7. Press **Play them** and adjust the speed. **Same size for all** pads the selected frames to the widest and tallest dimensions. Choose how they line up. **Space around** adds a margin. **Pixel art** sets the longest side and lets you choose a palette or limit the color count.
 
-1. Drop an image anywhere on the window, paste it with Ctrl+V / Cmd+V, or choose a file. PNG, JPG, and WEBP are accepted, up to 10 MB and 33.5 MP (8192 × 4096). The size is read from the file header before decoding, so an oversized image is rejected with its dimensions instead of freezing the tab. Pasting while an image is open replaces it and resets its settings; pasting into a field keeps normal text editing.
-2. The first pass detects the grid automatically. Use the **Grid | Dynamic** switch in the top bar to change mode.
-3. **Grid**: set rows and columns, or press **Detect grid**. **Auto crop** trims each cell.
-4. **Dynamic**: leave the sprite count on **Auto** to find every solid shape, or choose **Manual** and set a count.
-5. Open **Advanced** for the rest: padding (Grid), detection thresholds (Dynamic), **Remove background** (chroma key, with a picker that samples the preview), and **Pixel snapping**.
-6. The numbered boxes on the preview are the cuts. Hover a cut in the strip below to highlight it. Click one to download that PNG.
-7. **Download ZIP** (or Ctrl+E / Cmd+E) packs every cut as `slice_01.png`, `slice_02.png`, and so on.
-8. If processing fails, press **Retry processing**. Esc closes the image.
+## Save
 
-## Dynamic cuts
+Edit **Names start with** or a name under a thumbnail. **Save this one** downloads the selected PNG. **Separate files** downloads `<picture>-slices.zip` with `slice_01.png`, `slice_02.png` and so on in reading order, skipping unchecked pieces. **One strip** creates `<picture>-strip.png` with equal frames in a single row. If the strip exceeds 32,767 pixels across or 33.5 MP, use smaller frames or a ZIP.
 
-Dynamic cuts follow the alpha channel instead of equal cells. They use the alpha-first hysteresis of [spritesheet-expert](https://github.com/gvastethecreator/spritesheet-expert-skill), without its Python runtime or background-removal models:
+## Keyboard
 
-- **Solid alpha** (default 64): pixels at or above it form 8-connected seed components.
-- **Soft alpha** (default 2): weaker pixels join a sprite only within the **Halo** (default 6 px), which recovers antialiasing. Where two halos meet, the lower sprite number wins.
-- **Min solid px** (default 12): smaller solid components are not sprites. They merge into the nearest sprite within twice the halo, as does any visible pixel the halo does not reach; farther ones become strays. No visible pixel is dropped from the data. Raise it to ignore specks, lower it to keep tiny sprites.
-- **Count**: **Auto** treats every solid component as a sprite. **Manual** keeps the largest N and merges the rest into them.
-- **Strays**: a pending fragment farther than twice the halo (12 px by default) from every sprite is not merged, so it cannot stretch a sprite box. It is flagged, kept in the detection data, and left out of the cuts and the ZIP. The preview marks it with a dashed box and the count ("3 strays excluded"). Turn on **Include strays as separate cuts** under Advanced to export them.
+- On the mat, use the arrow keys to move one pixel or Shift and an arrow for ten. Change axis with the other pair of arrows or R. Enter cuts and Delete joins the nearest cut.
+- In the tray, move with Left and Right. Press X or Delete to toggle inclusion.
+- Space plays or stops on the mat or a thumbnail. Ctrl+E saves. Ctrl+Z undoes and Ctrl+Shift+Z redoes. Use Command on macOS.
+- Escape cancels the color picker, stops playback, then closes the picture. Closing clears the session.
 
-Use a transparent sheet, or turn on **Remove background** under Advanced to key out a flat color first. Sprites are numbered in reading order. Padding adds transparent space; Auto crop does not run in this mode. Touching sprites cannot be separated by alpha, and distant accessories can join the wrong body, so review the numbered boxes before exporting. The tool does not infer animation timing or alignment.
+## Fine-tune the shapes
+
+**Solid from alpha** starts a shape at opacity 64 by default. **Soft from alpha** includes pixels down to 2 within a 6 px **Halo**. **Smallest shape** requires 12 solid pixels by default. Smaller fragments near a shape join it. More distant fragments become specks. Setting a count keeps the largest shapes. Touching shapes may need a manual cut.
+
+For finer control over a plain background, turn on **Remove the background** and choose a swatch, enter a hex color or use **Pick it** on the original. Adjust **Reach**, **Soft edge** and **Color left on edges** while checking the preview.
 
 ## Logs
 

@@ -21,29 +21,28 @@
 
 ## Product tour
 
-These screenshots show the previous interface. The current workbench is one screen: a large source preview with numbered cut boundaries, a **Grid | Dynamic** switch, only the settings of the active mode (the rest under **Advanced**), and the finished cuts in a strip below.
+Drop a picture, paste it, or try a built-in example. Grid Splitter chooses between a grid and individual shapes. Review the numbered pieces, correct a boundary on the mat and save.
 
-| Automatic first pass                                                                                                                             | Manual 3×3 recovery                                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/assets/screenshots/automatic-pass.webp" alt="Threaded architecture storyboard loaded as one automatically detected grid asset" /> | <img src="docs/assets/screenshots/manual-grid.webp" alt="Threaded architecture storyboard manually divided into nine connected panels" /> |
-| **Chroma key output**                                                                                                                            | **Mobile workbench**                                                                                                                      |
-| <img src="docs/assets/screenshots/chroma-key.webp" alt="Warm paper removed from nine sparse architectural panels" />                             | <img src="docs/assets/screenshots/mobile-workbench.webp" alt="Narrow Grid Splitter workbench with nine threaded storyboard outputs" />    |
+| A sheet with two empty spaces                                                        | Moving a cut                                                                  |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| ![Ten boxing frames in two rows of six](docs/assets/screenshots/automatic-pass.webp) | ![A divider moves across the sheet](docs/assets/screenshots/manual-grid.webp) |
+
+| Background removed                                                                        | Mobile                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| ![Ten gym items on the mat after removing green](docs/assets/screenshots/chroma-key.webp) | <img src="docs/assets/screenshots/mobile-workbench.webp" width="240" alt="The tray and fixed Save button on a phone" /> |
 
 ## What it does
 
-- Detects likely grid rows and columns, with explicit manual controls when detection needs correction.
-- Separates uneven sprites with **Dynamic** cuts: alpha-first hysteresis (solid seeds, a soft halo for antialiasing), with small pieces near a sprite merged into it and far-away specks flagged as strays (excluded by default, optional as separate cuts). Every visible pixel stays in the detection data.
-- Auto-crops solid borders and adds optional padding to each slice.
-- Removes a chosen background color with tolerance, smoothing, and spill controls.
-- Applies pixel snapping with K-means quantization or fixed palettes such as NES, Game Boy, and PICO-8.
-- Processes images in a Web Worker so the main interface stays responsive.
-- Exports one PNG at a time or every cut as a single ZIP.
-- Rejects images over 33.5 MP (8192 × 4096) from the file header, before decoding, so a huge PNG cannot freeze the tab.
-- Keeps every image in the browser. There is no upload service or backend.
+- Finds rows, unequal columns and loose shapes. Empty cells and distant specks start unchecked.
+- Cuts across the picture or through one piece. Drag a boundary to move it, join matching edges, or undo up to 60 edits.
+- Trims edges, adds space and removes a background color. Pixel art mode resizes with sharp edges and optional palette limits.
+- Plays selected pieces at 1–24 frames per second. Match frame sizes and align feet, centers or heads.
+- Saves a single PNG, a ZIP of numbered PNGs or one horizontal PNG strip.
+- Processes images locally in a Web Worker. The browser checks the 10 MB and 33.5 MP limits before decoding. No picture is uploaded or saved between sessions.
 
 ## Quick start
 
-Install Node.js 24.15 or newer and pnpm 11.21.0 or newer.
+Use Node.js 24.15.0 and pnpm 11.21.0.
 
 ```sh
 pnpm install --frozen-lockfile

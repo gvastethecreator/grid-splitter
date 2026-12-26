@@ -1,334 +1,297 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Brand, CutBar } from "@/components/CutBar";
 import { EmptyState } from "@/components/EmptyState";
-import { PreviewStage } from "@/components/PreviewStage";
-import { SettingsPanel } from "@/components/SettingsPanel";
-import { SourcePreview } from "@/components/SourcePreview";
+import { CuttingMat } from "@/components/CuttingMat";
+import { Tray } from "@/components/Tray";
+import { PieceOptions } from "@/components/PieceOptions";
+import { PieceViewer } from "@/components/PieceViewer";
+import { SaveBar } from "@/components/SaveBar";
 import { ToastViewport } from "@/components/ui/ToastViewport";
-import { WorkbenchHeader } from "@/components/WorkbenchHeader";
+import { useCutter } from "@/hooks/useCutter";
 import { useImageIntake } from "@/hooks/useImageIntake";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useToasts } from "@/hooks/useToasts";
+import { validateImageBudget, MAX_IMAGE_FILE_SIZE } from "@/lib/files";
+import { extractDominantColors } from "@/lib/palette";
 import {
-  createSliceFileName,
+  createStripFileName,
   createZipFileName,
-  downloadDataUrl,
+  downloadStrip,
   downloadZip,
   zipSlices,
 } from "@/lib/download";
-import { validateImageBudget } from "@/lib/files";
-import { getAssetCount } from "@/lib/grid";
-import { extractDominantColors } from "@/lib/palette";
-import {
-  PROCESS_DEBOUNCE_MS,
-  createDefaultSplitOptions,
-  shouldSkipAutoDetectFollowUp,
-} from "@/lib/splitOptions";
-import { splitImageGridInWorker } from "@/services/gridSplitterService";
-import { ProcessingStatus, type GridCell, type ProcessedImage, type SplitOptions } from "@/types";
 
-const revokeSliceUrls = (images: ProcessedImage[]) => {
-  for (const image of images) {
-    if (image.dataUrl.startsWith("blob:")) {
-      URL.revokeObjectURL(image.dataUrl);
+type Source = { file: File; image: HTMLImageElement; colors: string[]; id: number };
+const unreadable = "That is not a picture this can read. Use PNG, JPG or WebP";
+
+export default function App() {
+  const [source, setSource] = useState<Source>();
+  const [error, setError] = useState("");
+  const sequence = useRef(0);
+  const open = useCallback(async (file: File) => {
+    const id = ++sequence.current;
+    setError("");
+    const fail = (text: string) => {
+      if (id === sequence.current) setError(text);
+    };
+    try {
+      const valid = await validateImageBudget(file);
+      if (id !== sequence.current) return;
+      if (!valid.valid) {
+        fail(
+          file.size > MAX_IMAGE_FILE_SIZE
+            ? "That picture is over 10 MB"
+            : valid.reason?.includes("MP")
+              ? valid.reason
+              : unreadable,
+        );
+        return;
+      }
+      const image = new Image();
+      image.onerror = () => {
+        URL.revokeObjectURL(image.src);
+        fail(unreadable);
+      };
+      image.onload = () => {
+        if (id !== sequence.current) {
+          URL.revokeObjectURL(image.src);
+          return;
+        }
+        setSource({ file, image, id, colors: extractDominantColors(image) });
+      };
+      image.src = URL.createObjectURL(file);
+    } catch {
+      fail(unreadable);
     }
-  }
-};
-
-const App = () => {
-  const processingRevisionRef = useRef(0);
-  const skipNextProcessRef = useRef(false);
-
-  const [originalFile, setOriginalFile] = useState<File | null>(null);
-  const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
-  const [slices, setSlices] = useState<ProcessedImage[]>([]);
-  const [strays, setStrays] = useState<GridCell[]>([]);
-  const [status, setStatus] = useState<ProcessingStatus>(ProcessingStatus.IDLE);
-  const [processingError, setProcessingError] = useState("");
-  const [options, setOptions] = useState<SplitOptions>(() => createDefaultSplitOptions());
-  const [shouldAutoDetect, setShouldAutoDetect] = useState(true);
-  const [imagePalette, setImagePalette] = useState<string[]>([]);
-  const [isPickingColor, setIsPickingColor] = useState(false);
-  const [activeSliceId, setActiveSliceId] = useState<number | null>(null);
-  const [isZipping, setIsZipping] = useState(false);
-
-  const { addToast, toasts } = useToasts();
-
-  const processingOptions = useMemo<SplitOptions>(
-    () => ({ ...options, autoDetect: options.mode === "grid" && shouldAutoDetect }),
-    [options, shouldAutoDetect],
-  );
-
-  const patchOptions = useCallback((changes: Partial<SplitOptions>) => {
-    setOptions((current) => ({ ...current, ...changes }));
   }, []);
-
-  useEffect(() => {
-    if (!originalFile) {
-      setSourceImage(null);
-      setImagePalette([]);
-      return;
-    }
-
-    let active = true;
-    const image = new Image();
-    const objectUrl = URL.createObjectURL(originalFile);
-
-    image.onload = () => {
-      if (!active) return;
-      setSourceImage(image);
-      setImagePalette(extractDominantColors(image));
-    };
-    image.onerror = () => {
-      if (!active) return;
-      setStatus(ProcessingStatus.ERROR);
-      addToast("error", "The selected image could not be loaded.");
-    };
-    image.src = objectUrl;
-
-    return () => {
-      active = false;
-      URL.revokeObjectURL(objectUrl);
-    };
-  }, [addToast, originalFile]);
-
   useEffect(
     () => () => {
-      revokeSliceUrls(slices);
+      if (source) URL.revokeObjectURL(source.image.src);
     },
-    [slices],
+    [source],
   );
-
-  const processImage = useCallback(async () => {
-    if (!originalFile) return;
-
-    const revision = ++processingRevisionRef.current;
-    setStatus(ProcessingStatus.PROCESSING);
-    setProcessingError("");
-
-    try {
-      const result = await splitImageGridInWorker(originalFile, processingOptions);
-      if (revision !== processingRevisionRef.current) {
-        revokeSliceUrls(result.images);
-        return;
-      }
-      setSlices((current) => {
-        revokeSliceUrls(current);
-        return result.images;
-      });
-      setStrays(result.excludedStrays ?? []);
-
-      if (shouldSkipAutoDetectFollowUp(processingOptions.autoDetect ?? false)) {
-        skipNextProcessRef.current = true;
-        const layout = result.detectedLayout;
-        if (layout && (layout.rows !== options.rows || layout.cols !== options.cols)) {
-          patchOptions({ cols: layout.cols, rows: layout.rows });
-          addToast("magic", `Grid detected automatically: ${layout.rows}×${layout.cols}.`);
-        }
-        setShouldAutoDetect(false);
-      }
-
-      setStatus(ProcessingStatus.COMPLETED);
-    } catch (error) {
-      if (revision !== processingRevisionRef.current) return;
-      console.error(error);
-      setStatus(ProcessingStatus.ERROR);
-      const message = error instanceof Error ? error.message : "The image could not be processed.";
-      setProcessingError(message);
-      addToast("error", message);
-    }
-  }, [addToast, options.cols, options.rows, originalFile, patchOptions, processingOptions]);
-
-  useEffect(() => {
-    if (!originalFile) return;
-
-    if (skipNextProcessRef.current) {
-      skipNextProcessRef.current = false;
-      return;
-    }
-
-    setStatus(ProcessingStatus.PROCESSING);
-    const timeoutId = window.setTimeout(() => {
-      void processImage();
-    }, PROCESS_DEBOUNCE_MS);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      processingRevisionRef.current += 1;
-    };
-  }, [originalFile, processImage]);
-
-  const resetState = useCallback(() => {
-    processingRevisionRef.current += 1;
-    skipNextProcessRef.current = false;
-    setOriginalFile(null);
-    setSourceImage(null);
-    setStatus(ProcessingStatus.IDLE);
-    setImagePalette([]);
-    setSlices((current) => {
-      revokeSliceUrls(current);
-      return [];
-    });
-    setStrays([]);
-    setProcessingError("");
-    setOptions(createDefaultSplitOptions());
-    setShouldAutoDetect(true);
-    setIsPickingColor(false);
-    setActiveSliceId(null);
-  }, []);
-
-  const handleFile = useCallback(
-    async (file: File) => {
-      const validation = await validateImageBudget(file);
-      if (!validation.valid) {
-        addToast("error", validation.reason ?? "Invalid file.");
-        return;
-      }
-      resetState();
-      setOriginalFile(file);
-    },
-    [addToast, resetState],
-  );
-
-  const openFile = useCallback(
-    (file: File) => {
-      void handleFile(file);
-    },
-    [handleFile],
-  );
-  const { isDragging } = useImageIntake(openFile);
-
-  const handleModeChange = (mode: "grid" | "dynamic") => {
-    patchOptions({ mode });
-    setShouldAutoDetect(false);
-  };
-
-  const handleGridChange = (changes: Pick<SplitOptions, "cols" | "rows">) => {
-    patchOptions(changes);
-    setShouldAutoDetect(false);
-  };
-
-  const handlePick = (hex: string) => {
-    patchOptions({ bgRemoveColor: hex, bgRemoveEnabled: true });
-    setIsPickingColor(false);
-    addToast("success", `Color sampled: ${hex}.`);
-  };
-
-  const handleDownloadSlice = useCallback((dataUrl: string, id: number) => {
-    downloadDataUrl(dataUrl, createSliceFileName(id));
-  }, []);
-
-  const canExport = status === ProcessingStatus.COMPLETED && slices.length > 0;
-
-  const handleExportZip = useCallback(async () => {
-    if (!canExport || isZipping || !originalFile) return;
-    setIsZipping(true);
-    try {
-      downloadZip(await zipSlices(slices), createZipFileName(originalFile.name));
-    } catch (error) {
-      console.error(error);
-      addToast("error", "The ZIP could not be built.");
-    } finally {
-      setIsZipping(false);
-    }
-  }, [addToast, canExport, isZipping, originalFile, slices]);
-
-  const exportZip = useCallback(() => {
-    void handleExportZip();
-  }, [handleExportZip]);
-
-  const handleEscape = useCallback(() => {
-    if (isPickingColor) {
-      setIsPickingColor(false);
-    } else if (originalFile) {
-      resetState();
-    }
-  }, [isPickingColor, originalFile, resetState]);
-
-  useKeyboardShortcuts({ onEscape: handleEscape, onExport: exportZip });
-
-  const handleRetry = () => {
-    skipNextProcessRef.current = false;
-    void processImage();
-  };
-
-  const handleRedetect = () => {
-    skipNextProcessRef.current = false;
-    setShouldAutoDetect(true);
-  };
-
-  return (
-    <div className="app-shell">
-      <a className="skip-link" href={originalFile ? "#preview-section" : "#main-content"}>
-        {originalFile ? "Skip to preview" : "Skip to content"}
-      </a>
-      <ToastViewport toasts={toasts} />
-      {isDragging && originalFile ? (
-        <div aria-hidden="true" className="drop-veil">
-          Drop to open this image instead
-        </div>
-      ) : null}
-      {originalFile ? (
-        <>
-          <WorkbenchHeader
-            canExport={canExport}
-            count={slices.length}
-            fileName={originalFile.name}
-            isZipping={isZipping}
-            mode={options.mode ?? "grid"}
-            onClose={resetState}
-            onExport={exportZip}
-            onModeChange={handleModeChange}
-            status={status}
-          />
-          <main className="workbench">
-            {sourceImage ? (
-              <SourcePreview
-                activeId={activeSliceId}
-                image={sourceImage}
-                onPick={handlePick}
-                picking={isPickingColor}
-                slices={status === ProcessingStatus.COMPLETED ? slices : []}
-                strays={status === ProcessingStatus.COMPLETED ? strays : []}
-              />
-            ) : (
-              <section
-                aria-label="Source image with cuts"
-                className="preview"
-                id="preview-section"
-              />
-            )}
-            <SettingsPanel
-              cutCount={slices.length}
-              error={processingError}
-              imagePalette={imagePalette}
-              isPicking={isPickingColor}
-              onChange={patchOptions}
-              onGridChange={handleGridChange}
-              onPickToggle={() => setIsPickingColor((current) => !current)}
-              onRedetect={handleRedetect}
-              onRetry={handleRetry}
-              options={options}
-              status={status}
-            />
-            <PreviewStage
-              expectedCount={
-                options.mode === "dynamic"
-                  ? options.spriteCount || 4
-                  : getAssetCount(options.rows, options.cols)
-              }
-              onActive={setActiveSliceId}
-              onDownloadSlice={handleDownloadSlice}
-              slices={slices}
-              status={status}
-            />
-          </main>
-        </>
-      ) : (
-        <EmptyState isDragging={isDragging} onFile={openFile} />
-      )}
+  const { isDragging } = useImageIntake(open);
+  function close() {
+    sequence.current++;
+    setSource(undefined);
+    setError("");
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".em .go")?.focus());
+  }
+  return source ? (
+    <Workbench
+      key={source.id}
+      source={source}
+      dragging={isDragging}
+      error={error}
+      clearError={() => setError("")}
+      close={close}
+    />
+  ) : (
+    <div id="app" className="empty">
+      <header>
+        <Brand />
+        <div className="fi dim">Your picture stays on this device</div>
+      </header>
+      <EmptyState onFile={open} error={error} onError={setError} dragging={isDragging} />
     </div>
   );
-};
+}
 
-export default App;
+function Workbench({
+  source,
+  dragging,
+  error,
+  clearError,
+  close,
+}: {
+  source: Source;
+  dragging: boolean;
+  error: string;
+  clearError: () => void;
+  close: () => void;
+}) {
+  const { file, image, colors } = source;
+  const { addToast, toasts } = useToasts();
+  const notify = useCallback((text: string) => addToast("success", text), [addToast]);
+  const c = useCutter(file, notify);
+  const { now, options: o, edit, keep, pieces, result, update, setPiece, find, pending } = c;
+  const [id, setId] = useState<number>();
+  const [one, setOne] = useState(false);
+  const [pick, setPick] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const selected =
+    pieces.find((p) => p.id === id && (!p.rect.speck || p.keep)) ?? keep[0] ?? pieces[0];
+  const select = (value: number) => {
+    setId(value);
+    setPlaying(false);
+  };
+  const play = () => {
+    if (!keep.length) return;
+    if (!playing && window.innerWidth <= 860)
+      document.querySelector(".vw")?.scrollIntoView({ block: "center" });
+    setPlaying((p) => !p);
+  };
+  useEffect(() => {
+    if (!keep.length) setPlaying(false);
+  }, [keep.length]);
+  const flat = result?.flat && !o.bgRemoveEnabled && !now.dismissed ? result.flat : undefined;
+  async function save() {
+    if (!keep.length || pending || saving) return;
+    setSaving(true);
+    try {
+      if (now.strip) {
+        const name = createStripFileName(file.name);
+        const { w, h } = await downloadStrip(keep, name, now.align);
+        notify(`${name} saved. Each frame is ${w} × ${h}`);
+      } else {
+        const name = createZipFileName(file.name);
+        downloadZip(await zipSlices(keep), name);
+        notify(`${name} saved with ${keep.length} ${keep.length === 1 ? "picture" : "pictures"}`);
+      }
+    } catch (e) {
+      addToast("error", e instanceof Error ? e.message : "Could not save. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  useKeyboardShortcuts({
+    onEscape: () => {
+      if (pick) setPick(false);
+      else if (playing) setPlaying(false);
+      else close();
+    },
+    onExport: save,
+    play,
+    undo: c.undo,
+    redo: c.redo,
+  });
+  return (
+    <div id="app">
+      <a className="skip" href="#mat">
+        Skip to preview
+      </a>
+      <span className="sr">{file.name}</span>
+      <CutBar cutter={c} image={image} one={one} scope={setOne} close={close} />
+      <CuttingMat
+        cutter={c}
+        image={image}
+        selected={selected?.id}
+        select={select}
+        one={one}
+        dragging={dragging}
+        pick={pick}
+        picked={(color) => {
+          update({ bgRemoveColor: color, bgRemoveEnabled: true });
+          setPick(false);
+        }}
+        notify={notify}
+      >
+        {error ? (
+          <div className="nt" role="alert">
+            {error}
+            <button className="ln" onClick={clearError}>
+              Dismiss
+            </button>
+          </div>
+        ) : c.error ? (
+          <div className="nt" role="alert">
+            {c.error}
+            <button className="ln" onClick={c.retry}>
+              Try again
+            </button>
+            {c.canUndo && (
+              <button className="ln" onClick={c.undo}>
+                Go back
+              </button>
+            )}
+          </div>
+        ) : pick ? (
+          <div className="nt">
+            Press the color to remove
+            <button className="ln" onClick={() => setPick(false)}>
+              Cancel
+            </button>
+          </div>
+        ) : c.slow ? (
+          <div className="nt" role="status">
+            Cutting
+          </div>
+        ) : flat ? (
+          <div className="nt">
+            <i style={{ background: flat }} />
+            The background is one flat color
+            <button
+              className="ln"
+              onClick={() =>
+                find("auto", {
+                  bgRemoveEnabled: true,
+                  bgRemoveColor: flat,
+                  bgRemoveTolerance: 12,
+                  bgRemoveSmoothness: 10,
+                })
+              }
+            >
+              Remove it
+            </button>
+            <button className="ln" onClick={() => edit({ dismissed: true })}>
+              Keep it
+            </button>
+          </div>
+        ) : result && !keep.length ? (
+          <div className="nt" role="status">
+            Nothing selected. Check a piece below to save it.
+          </div>
+        ) : (
+          <ToastViewport toasts={toasts.slice(-1)} />
+        )}
+      </CuttingMat>
+      <Tray
+        pieces={pieces}
+        selected={selected?.id}
+        select={select}
+        toggle={(p) => setPiece(p.id, { keep: !p.keep })}
+        rename={(id, name) => edit({ names: { ...now.names, [id]: name } })}
+        bring={() =>
+          update({
+            includeStrays: true,
+            rects: o.rects?.map((r) => (r.speck ? { ...r, keep: true } : r)),
+          })
+        }
+      />
+      <aside aria-label="Every piece">
+        <PieceViewer
+          selected={selected}
+          pieces={keep}
+          pixel={o.pixelSnappingEnabled}
+          playing={playing && keep.length > 0}
+          align={now.align}
+          toggle={play}
+          pending={pending}
+          notify={notify}
+        />
+        <div className="options">
+          <PieceOptions
+            cutter={c}
+            colors={colors}
+            pick={() => {
+              setPick(true);
+              document.getElementById("mat")?.scrollIntoView({ block: "center" });
+            }}
+          />
+        </div>
+      </aside>
+      <SaveBar
+        source={file.name}
+        prefix={now.prefix}
+        strip={now.strip}
+        setStrip={(strip) => edit({ strip })}
+        rename={(prefix) => edit({ prefix })}
+        count={keep.length}
+        save={save}
+        disabled={pending || saving}
+        saving={saving}
+      />
+    </div>
+  );
+}

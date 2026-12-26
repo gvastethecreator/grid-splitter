@@ -1,3 +1,6 @@
+import type { Alignment } from "@/types";
+export const offsetY = (height: number, h: number, align: Alignment) =>
+  align === "bottom" ? height - h : align === "top" ? 0 : Math.round((height - h) / 2);
 export const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 

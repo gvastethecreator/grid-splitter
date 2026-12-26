@@ -26,8 +26,10 @@ const settleWorkerMessage = (event: MessageEvent<WorkerMessage>) => {
   }
 
   pending.resolve({
-    detectedLayout: event.data.payload.detectedLayout,
-    excludedStrays: event.data.payload.excludedStrays,
+    ...event.data.payload,
+    preview: event.data.payload.preview
+      ? URL.createObjectURL(event.data.payload.preview)
+      : undefined,
     images: event.data.payload.images.map((image) => ({
       ...image,
       dataUrl: URL.createObjectURL(image.blob),
