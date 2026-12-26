@@ -56,6 +56,5 @@
     "commandCenter.inactiveForeground": "#f4f4f4",
     "commandCenter.inactiveBorder": "#f4f4f41f",
     "commandCenter.inactiveBackground": "#8e3c6f"
-  },
-  "window.title": "d:\\DEV\\grid-splitter"
+  }
 }
