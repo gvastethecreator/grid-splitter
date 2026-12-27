@@ -19,7 +19,7 @@
   "bugs": {
     "url": "https://github.com/gvastethecreator/grid-splitter/issues"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "gvastethecreator",
   "repository": {
     "type": "git",

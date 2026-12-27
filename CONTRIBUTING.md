@@ -71,4 +71,4 @@ Open an issue with:
 
 ## License
 
-By contributing you agree that your contribution will be licensed under the MIT License (see [LICENSE](./LICENSE)).
+By contributing you agree that your contribution will be licensed under the AGPL-3.0 (see [LICENSE](./LICENSE)).

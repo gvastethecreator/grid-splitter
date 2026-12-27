@@ -10,7 +10,7 @@
   <a href="https://github.com/gvastethecreator/grid-splitter/stargazers"><img alt="GitHub stars" src="https://shieldcn.dev/github/stars/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
   <a href="https://github.com/gvastethecreator/grid-splitter/commits/main"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
   <a href="https://gvastethecreator.github.io/grid-splitter/"><img alt="Live app" src="https://shieldcn.dev/badge/demo-live-22c55e.svg?logo=githubpages&variant=branded&size=xs" /></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://shieldcn.dev/github/license/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
+  <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://shieldcn.dev/github/license/gvastethecreator/grid-splitter.svg?variant=secondary&size=xs" /></a>
 </p>
 
 <p align="center">
@@ -98,4 +98,4 @@ Support continued development through [GitHub Sponsors](https://github.com/spons
 
 ## License
 
-[MIT](LICENSE) © 2026 gvastethecreator.
+[AGPL-3.0](LICENSE) © 2026 gvastethecreator.
