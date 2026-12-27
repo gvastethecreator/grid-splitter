@@ -46,7 +46,7 @@
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",
     "fflate": "^0.8.4",
-    "lucide-react": "^1.31.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sprite-detect": "github:gvastethecreator/sprite-detect#v0.1.0"
