@@ -42,7 +42,7 @@ Drop a picture, paste it, or try a built-in example. Grid Splitter chooses betwe
 
 ## Quick start
 
-Use Node.js 24.15.0 and pnpm 11.21.0.
+Use Node.js 26.15.1 and pnpm 12.31.0.
 
 ```sh
 pnpm install --frozen-lockfile
