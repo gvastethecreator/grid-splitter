@@ -15,7 +15,7 @@ if (!pnpmCli) {
   console.error("Could not resolve the pnpm executable for this script.");
   process.exit(1);
 }
-const isNativePnpm = path.extname(pnpmCli).toLowerCase() === ".exe";
+const isJavaScriptPnpm = [".js", ".cjs", ".mjs"].includes(path.extname(pnpmCli).toLowerCase());
 const start = new Date();
 const timestamp = start.toISOString().replace(/[:.]/g, "-");
 const logsDir = path.resolve(process.cwd(), "logs");
@@ -42,8 +42,8 @@ const header = [
 process.stdout.write(`${header}\n`);
 
 const child = spawn(
-  isNativePnpm ? pnpmCli : process.execPath,
-  isNativePnpm ? ["exec", ...commandParts] : [pnpmCli, "exec", ...commandParts],
+  isJavaScriptPnpm ? process.execPath : pnpmCli,
+  isJavaScriptPnpm ? [pnpmCli, "exec", ...commandParts] : ["exec", ...commandParts],
   {
     cwd: process.cwd(),
     env: process.env,
