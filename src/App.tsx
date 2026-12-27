@@ -1,3 +1,4 @@
+import { useText, message } from "@/Language";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Brand, CutBar } from "@/components/CutBar";
 import { EmptyState } from "@/components/EmptyState";
@@ -25,6 +26,7 @@ type Source = { file: File; image: HTMLImageElement; colors: string[]; id: numbe
 const unreadable = "That is not a picture this can read. Use PNG, JPG or WebP";
 
 export default function App() {
+  const t = useText();
   const [source, setSource] = useState<Source>();
   const [error, setError] = useState("");
   const sequence = useRef(0);
@@ -82,7 +84,7 @@ export default function App() {
       key={source.id}
       source={source}
       dragging={isDragging}
-      error={error}
+      error={message(error, t)}
       clearError={() => setError("")}
       close={close}
     />
@@ -90,9 +92,16 @@ export default function App() {
     <div id="app" className="empty">
       <header>
         <Brand />
-        <div className="fi dim">Your picture stays on this device</div>
+        <div className="fi dim">
+          {t("Your picture stays on this device", "La imagen queda en tu dispositivo")}
+        </div>
       </header>
-      <EmptyState onFile={open} error={error} onError={setError} dragging={isDragging} />
+      <EmptyState
+        onFile={open}
+        error={message(error, t)}
+        onError={setError}
+        dragging={isDragging}
+      />
     </div>
   );
 }
@@ -110,6 +119,7 @@ function Workbench({
   clearError: () => void;
   close: () => void;
 }) {
+  const t = useText();
   const { file, image, colors } = source;
   const { addToast, toasts } = useToasts();
   const notify = useCallback((text: string) => addToast("success", text), [addToast]);
@@ -169,7 +179,7 @@ function Workbench({
   return (
     <div id="app">
       <a className="skip" href="#mat">
-        Skip to preview
+        {t("Skip to preview", "Ir a la vista previa")}
       </a>
       <span className="sr">{file.name}</span>
       <CutBar cutter={c} image={image} one={one} scope={setOne} close={close} />
@@ -191,36 +201,36 @@ function Workbench({
           <div className="nt" role="alert">
             {error}
             <button className="ln" onClick={clearError}>
-              Dismiss
+              {t("Dismiss", "Cerrar")}
             </button>
           </div>
         ) : c.error ? (
           <div className="nt" role="alert">
-            {c.error}
+            {message(c.error, t)}
             <button className="ln" onClick={c.retry}>
-              Try again
+              {t("Try again", "Reintentá")}
             </button>
             {c.canUndo && (
               <button className="ln" onClick={c.undo}>
-                Go back
+                {t("Go back", "Volvé atrás")}
               </button>
             )}
           </div>
         ) : pick ? (
           <div className="nt">
-            Press the color to remove
+            {t("Press the color to remove", "Tocá el color que querés quitar")}
             <button className="ln" onClick={() => setPick(false)}>
-              Cancel
+              {t("Cancel", "Cancelar")}
             </button>
           </div>
         ) : c.slow ? (
           <div className="nt" role="status">
-            Cutting
+            {t("Cutting", "Cortando")}
           </div>
         ) : flat ? (
           <div className="nt">
             <i style={{ background: flat }} />
-            The background is one flat color
+            {t("The background is one flat color", "El fondo es de un solo color")}
             <button
               className="ln"
               onClick={() =>
@@ -232,15 +242,18 @@ function Workbench({
                 })
               }
             >
-              Remove it
+              {t("Remove it", "Quitalo")}
             </button>
             <button className="ln" onClick={() => edit({ dismissed: true })}>
-              Keep it
+              {t("Keep it", "Dejalo")}
             </button>
           </div>
         ) : result && !keep.length ? (
           <div className="nt" role="status">
-            Nothing selected. Check a piece below to save it.
+            {t(
+              "Nothing selected. Check a piece below to save it.",
+              "No elegiste nada. Marcá una pieza abajo para guardarla.",
+            )}
           </div>
         ) : (
           <ToastViewport toasts={toasts.slice(-1)} />
@@ -259,7 +272,7 @@ function Workbench({
           })
         }
       />
-      <aside aria-label="Every piece">
+      <aside aria-label={t("Every piece", "Todas las piezas")}>
         <PieceViewer
           selected={selected}
           pieces={keep}

@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import type { CutRect } from "@/types";
 import type { Knife, Seam } from "@/lib/cuts";
 
@@ -33,6 +34,7 @@ export function MatImage({
   knife,
   seam,
 }: Props) {
+  const t = useText();
   const gap = v.mobile ? 4 : 8;
   const x = (p: number) => Math.round(v.x + p * v.s),
     y = (p: number) => Math.round(v.y + p * v.s);
@@ -82,7 +84,7 @@ export function MatImage({
                   y={y(r.y) + margin + 12}
                   className={label ? "number" : "blank"}
                 >
-                  {label ?? (blank && !v.mobile && r.w * v.s > 65 ? "Empty" : "")}
+                  {label ?? (blank && !v.mobile && r.w * v.s > 65 ? t("Empty", "Vacía") : "")}
                 </text>
               )}
             </g>

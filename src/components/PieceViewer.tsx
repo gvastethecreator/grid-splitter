@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { useEffect, useState } from "react";
 import type { Piece } from "@/hooks/useCutter";
 import type { Alignment } from "@/types";
@@ -24,6 +25,7 @@ export function PieceViewer({
   pending,
   notify,
 }: Props) {
+  const t = useText();
   const [fps, setFps] = useState(8);
   const [frame, setFrame] = useState(0);
   useEffect(() => {
@@ -65,21 +67,26 @@ export function PieceViewer({
         )}
         {playing && (
           <span>
-            {index + 1} of {pieces.length}
+            {index + 1} {t("of", "de")} {pieces.length}
           </span>
         )}
       </div>
       <div className="vb">
-        <button className="ln pl" title="Space" disabled={!pieces.length} onClick={toggle}>
-          {playing ? "Stop" : "Play them"}
+        <button
+          className="ln pl"
+          title={t("Space", "Espacio")}
+          disabled={!pieces.length}
+          onClick={toggle}
+        >
+          {playing ? t("Stop", "Parar") : t("Play them", "Reproducir")}
         </button>
         {playing ? (
           <SliderControl
-            label="Frames a second"
+            label={t("Frames a second", "Cuadros por segundo")}
             min={1}
             max={24}
             value={fps}
-            suffix=" a second"
+            suffix={t(" a second", " por segundo")}
             onChange={setFps}
           />
         ) : (
@@ -95,7 +102,7 @@ export function PieceViewer({
                 notify(selected.fileName + " saved");
               }}
             >
-              Save this one
+              {t("Save this one", "Guardar esta")}
             </button>
           </>
         )}

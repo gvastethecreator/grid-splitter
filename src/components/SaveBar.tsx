@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { cleanName, createStripFileName, createZipFileName } from "@/lib/download";
 type Props = {
   source: string;
@@ -21,11 +22,12 @@ export function SaveBar({
   disabled,
   saving,
 }: Props) {
+  const t = useText();
   const fileName = strip ? createStripFileName(source) : createZipFileName(source);
   return (
     <footer>
       <label className="nf">
-        <span>Names start with</span>
+        <span>{t("Names start with", "Prefijo")}</span>
         <input
           key={prefix}
           defaultValue={prefix}
@@ -42,12 +44,12 @@ export function SaveBar({
         />
       </label>
       <div className="save-actions">
-        <div className="al" role="group" aria-label="Save as">
+        <div className="al" role="group" aria-label={t("Save as", "Guardar como")}>
           <button aria-pressed={!strip} onClick={() => strip && setStrip(false)}>
-            Separate files
+            {t("Separate files", "Por separado")}
           </button>
           <button aria-pressed={strip} onClick={() => !strip && setStrip(true)}>
-            One strip
+            {t("One strip", "Una tira")}
           </button>
         </div>
         <button
@@ -56,7 +58,7 @@ export function SaveBar({
           onClick={save}
           title={fileName + " (Ctrl E)"}
         >
-          {saving ? "Saving…" : `Save ${count}`}
+          {saving ? t("Saving…", "Guardando…") : t(`Save ${count}`, `Guardar ${count}`)}
           <small>{fileName}</small>
         </button>
       </div>

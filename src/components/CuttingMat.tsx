@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import {
   useEffect,
   useEffectEvent,
@@ -58,6 +59,7 @@ export function CuttingMat({
   notify,
   children,
 }: Props) {
+  const t = useText();
   const mat = useRef<HTMLElement>(null);
   const { naturalWidth: w, naturalHeight: h } = image;
   const full = { x: 0, y: 0, w, h };
@@ -328,7 +330,10 @@ export function CuttingMat({
       ref={mat}
       className="mat"
       tabIndex={0}
-      aria-label="The picture. Arrow keys move the knife, R turns it, Enter cuts, Delete joins"
+      aria-label={t(
+        "The picture. Arrow keys move the knife, R turns it, Enter cuts, Delete joins",
+        "Imagen. Mové la cuchilla con las flechas, girala con R, cortá con Enter y uní con Supr",
+      )}
       style={{
         cursor: pick
           ? "crosshair"
@@ -388,7 +393,7 @@ export function CuttingMat({
               "px,100% - 34px)",
           }}
         >
-          {knife?.snapped ? "Empty gap, " : ""}
+          {knife?.snapped ? t("Empty gap, ", "Espacio vacío, ") : ""}
           {tag.p} px
         </span>
       )}
@@ -401,7 +406,7 @@ export function CuttingMat({
           }}
           onClick={() => merge(seam)}
         >
-          Join
+          {t("Join", "Unir")}
         </button>
       )}
       {rects && !pick && (
@@ -414,10 +419,16 @@ export function CuttingMat({
                 setDirection(direction === "x" ? "y" : direction === "y" ? undefined : "x");
               }}
             >
-              Knife · {direction === "x" ? "Vertical" : direction === "y" ? "Horizontal" : "Auto"}
+              {t("Knife ·", "Cuchilla ·")}{" "}
+              {direction === "x" ? "Vertical" : direction === "y" ? "Horizontal" : "Auto"}
             </button>
           ) : (
-            <span>Click to cut · R to turn · Drag a cut to move it</span>
+            <span>
+              {t(
+                "Click to cut · R to turn · Drag a cut to move it",
+                "Hacé clic para cortar · Girá con R · Arrastrá un corte para moverlo",
+              )}
+            </span>
           )}
         </div>
       )}

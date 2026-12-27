@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { useEffect, useRef } from "react";
 import type { Piece } from "@/hooks/useCutter";
 import { cleanName } from "@/lib/download";
@@ -11,6 +12,7 @@ type Props = {
   bring: () => void;
 };
 export function Tray({ pieces, selected, select, toggle, rename, bring }: Props) {
+  const t = useText();
   const tray = useRef<HTMLElement>(null);
   useEffect(() => {
     const row = tray.current;
@@ -26,7 +28,7 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
   const maxH = Math.max(1, ...visible.map((p) => p.height)),
     maxW = Math.max(1, ...visible.map((p) => p.width));
   return (
-    <section className="tray" ref={tray} aria-label="Pieces">
+    <section className="tray" ref={tray} aria-label={t("Pieces", "Piezas")}>
       {visible.map((p, index) => {
         const { id, keep, fileName, width, height } = p;
         return (
@@ -39,7 +41,7 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
             <button
               data-p={id}
               aria-pressed={selected === id}
-              aria-label={`${keep ? fileName : p.empty ? "Empty" : "Left out"}, ${width} by ${height} pixels`}
+              aria-label={`${keep ? fileName : p.empty ? t("Empty", "Vacía") : t("Left out", "Excluida")}, ${width} ${t("by", "por")} ${height} ${t("pixels", "píxeles")}`}
               onClick={() => select(id)}
               onKeyDown={(event) => {
                 const key = event.key;
@@ -75,7 +77,7 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
               className="kp"
               role="checkbox"
               aria-checked={keep}
-              aria-label={`Keep piece ${index + 1}`}
+              aria-label={t(`Keep piece ${index + 1}`, `Incluir pieza ${index + 1}`)}
               onClick={() => toggle(p)}
             />
             {keep ? (
@@ -83,7 +85,10 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
                 key={fileName}
                 className="nm"
                 defaultValue={fileName.slice(0, -4)}
-                aria-label={`File name of piece ${index + 1}`}
+                aria-label={t(
+                  `File name of piece ${index + 1}`,
+                  `Nombre del archivo de la pieza ${index + 1}`,
+                )}
                 spellCheck={false}
                 size={Math.max(8, fileName.length - 4)}
                 onKeyDown={(e) => {
@@ -96,7 +101,9 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
                 }}
               />
             ) : (
-              <span className="nm">{p.empty ? "Empty" : "Left out"}</span>
+              <span className="nm">
+                {p.empty ? t("Empty", "Vacía") : t("Left out", "Excluida")}
+              </span>
             )}
           </div>
         );
@@ -104,9 +111,9 @@ export function Tray({ pieces, selected, select, toggle, rename, bring }: Props)
       {hidden.length > 0 && (
         <div className="pc sp">
           <button onClick={bring}>
-            {hidden.length} specks left out
+            {hidden.length} {t("specks left out", "motas excluidas")}
             <br />
-            <u>Bring them</u>
+            <u>{t("Bring them", "Incluirlas")}</u>
           </button>
         </div>
       )}

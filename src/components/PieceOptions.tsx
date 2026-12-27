@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { useState } from "react";
 import { PALETTE_PRESETS } from "@/config/palettePresets";
 import type { Cutter } from "@/hooks/useCutter";
@@ -16,6 +17,7 @@ export function PieceOptions({
   colors: string[];
   pick: () => void;
 }) {
+  const t = useText();
   const { options: o, now, edit, update, find } = c;
   const [fine, setFine] = useState(false);
   const slider = (
@@ -48,23 +50,23 @@ export function PieceOptions({
   return (
     <>
       <Toggle
-        label="Trim empty edges"
+        label={t("Trim empty edges", "Recortar bordes vacíos")}
         checked={!!o.threshold}
         onChange={(on) => update({ threshold: on ? 30 : 0 })}
       >
-        {slider("threshold", "How much counts as empty", 1, "%")}
+        {slider("threshold", t("How much counts as empty", "Umbral de transparencia"), 1, "%")}
       </Toggle>
       <Toggle
-        label="Same size for all"
+        label={t("Same size for all", "Igualar tamaños")}
         checked={!!o.sameSize}
         onChange={(on) => update({ sameSize: on ? { align: now.align } : undefined })}
       >
-        <div className="al" role="group" aria-label="Line them up by">
+        <div className="al" role="group" aria-label={t("Line them up by", "Alinear por")}>
           {(
             [
-              ["bottom", "By the feet"],
-              ["center", "Centered"],
-              ["top", "By the head"],
+              ["bottom", t("By the feet", "Abajo")],
+              ["center", t("Centered", "Centro")],
+              ["top", t("By the head", "Arriba")],
             ] as const
           ).map(([align, label]) => (
             <button
@@ -78,14 +80,14 @@ export function PieceOptions({
         </div>
       </Toggle>
       <Toggle
-        label="Space around"
+        label={t("Space around", "Margen")}
         checked={!!o.padding}
         onChange={(on) => update({ padding: on ? 8 : 0 })}
       >
-        {slider("padding", "Pixels", 1)}
+        {slider("padding", t("Pixels", "Píxeles"), 1)}
       </Toggle>
       <Toggle
-        label="Remove the background"
+        label={t("Remove the background", "Quitar fondo")}
         checked={o.bgRemoveEnabled}
         onChange={(on) => {
           if (!on && o.mode === "dynamic") find("auto", { bgRemoveEnabled: false });
@@ -98,18 +100,18 @@ export function PieceOptions({
               key={color}
               style={{ backgroundColor: color }}
               aria-pressed={color === o.bgRemoveColor}
-              aria-label={"Remove " + color}
+              aria-label={t("Remove ", "Quitar ") + color}
               onClick={() => update({ bgRemoveColor: color })}
             />
           ))}
           <button className="ln" onClick={pick}>
-            Pick it
+            {t("Pick it", "Elegir")}
           </button>
         </div>
         <label className="nf">
           Color
           <input
-            aria-label="Color to remove"
+            aria-label={t("Color to remove", "Color que querés quitar")}
             key={o.bgRemoveColor}
             defaultValue={o.bgRemoveColor}
             onBlur={(e) => {
@@ -124,9 +126,9 @@ export function PieceOptions({
             }}
           />
         </label>
-        {slider("bgRemoveTolerance", "Reach")}
-        {slider("bgRemoveSmoothness", "Soft edge")}
-        {slider("bgRemoveSpill", "Color left on edges")}
+        {slider("bgRemoveTolerance", t("Reach", "Tolerancia"))}
+        {slider("bgRemoveSmoothness", t("Soft edge", "Suavizado"))}
+        {slider("bgRemoveSpill", t("Color left on edges", "Color residual en los bordes"))}
       </Toggle>
       <Toggle
         label="Pixel art"
@@ -134,14 +136,14 @@ export function PieceOptions({
         onChange={(pixelSnappingEnabled) => update({ pixelSnappingEnabled })}
       >
         <NumberControl
-          label="Longest side"
+          label={t("Longest side", "Lado más largo")}
           min={16}
           max={1024}
           value={o.pixelSnappingSize}
           onChange={(v) => update({ pixelSnappingSize: v }, "size")}
         />
         <label className="nf">
-          Colors
+          {t("Colors", "Colores")}
           <select
             value={palette?.name ?? "Auto"}
             onChange={(e) => {
@@ -162,12 +164,12 @@ export function PieceOptions({
           </div>
         ) : (
           <Toggle
-            label="Limit colors"
+            label={t("Limit colors", "Limitar colores")}
             checked={o.pixelSnappingQuantize}
             onChange={(pixelSnappingQuantize) => update({ pixelSnappingQuantize })}
           >
             <NumberControl
-              label="Most colors"
+              label={t("Most colors", "Máximo de colores")}
               min={2}
               max={256}
               value={o.pixelSnappingColors}
@@ -177,11 +179,15 @@ export function PieceOptions({
         )}
       </Toggle>
       {o.mode === "dynamic" && (
-        <Toggle label="Fine-tune the shapes" checked={fine} onChange={setFine}>
-          {shape("alphaHigh", "Solid from alpha", 1, 255)}
-          {shape("alphaLow", "Soft from alpha", 1, 255)}
-          {shape("haloRadius", "Halo, px", 0, 64)}
-          {shape("minStrongPixels", "Smallest shape, px", 1, 100000)}
+        <Toggle
+          label={t("Fine-tune the shapes", "Ajustar las formas")}
+          checked={fine}
+          onChange={setFine}
+        >
+          {shape("alphaHigh", t("Solid from alpha", "Alfa mínimo opaco"), 1, 255)}
+          {shape("alphaLow", t("Soft from alpha", "Alfa mínimo suave"), 1, 255)}
+          {shape("haloRadius", t("Halo, px", "Halo en px"), 0, 64)}
+          {shape("minStrongPixels", t("Smallest shape, px", "Tamaño mínimo en px"), 1, 100000)}
         </Toggle>
       )}
     </>

@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { AlertCircle, RotateCcw } from "lucide-react";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
@@ -29,29 +30,38 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return this.props.children;
     }
 
-    return (
-      <div className="failure" role="alert">
+    return <Failure error={this.state.error} retry={this.handleReset} />;
+  }
+}
+function Failure({ error, retry }: { error: Error; retry: () => void }) {
+  const t = useText();
+  return (
+    <div className="failure" role="alert">
+      <div>
         <div>
-          <div>
-            <AlertCircle />
-          </div>
+          <AlertCircle />
+        </div>
 
-          <h1>Something went wrong</h1>
-          <p>The application hit an unexpected error. Try again or reload the page.</p>
+        <h1>{t("Something went wrong", "Algo salió mal")}</h1>
+        <p>
+          {t(
+            "The application hit an unexpected error. Try again or reload the page.",
+            "Hubo un error inesperado. Volvé a probar o recargá la página.",
+          )}
+        </p>
 
-          <pre>{this.state.error.message}</pre>
+        <pre>{error.message}</pre>
 
-          <div>
-            <button onClick={this.handleReset} type="button">
-              <RotateCcw />
-              Try again
-            </button>
-            <button onClick={() => window.location.reload()} type="button">
-              Reload page
-            </button>
-          </div>
+        <div>
+          <button onClick={retry} type="button">
+            <RotateCcw />
+            {t("Try again", "Reintentá")}
+          </button>
+          <button onClick={() => window.location.reload()} type="button">
+            {t("Reload page", "Recargar página")}
+          </button>
         </div>
       </div>
-    );
-  }
+    </div>
+  );
 }

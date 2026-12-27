@@ -2,41 +2,78 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      {
+        let choice;
+        try {
+          choice = localStorage.getItem("site.language");
+        } catch {}
+        const preferred = navigator.languages.find((tag) => /^(en|es)(-|$)/i.test(tag));
+        const robot =
+          navigator.webdriver ||
+          /bot|crawler|spider|slurp|facebookexternalhit|preview|lighthouse|headless|whatsapp/i.test(
+            navigator.userAgent,
+          );
+        if (
+          location.pathname === "%BASE_URL%" &&
+          !robot &&
+          (choice === "es" || (!choice && /^es/i.test(preferred || "")))
+        ) {
+          document.documentElement.hidden = true;
+          location.replace("%BASE_URL%es/" + location.search + location.hash);
+        }
+      }
+    </script>
+    <link rel="alternate" hreflang="en" href="%SITE_URL%" />
+    <link rel="alternate" hreflang="es" href="%SITE_URL%es/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%" />
+
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta
+      data-en="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
+      data-es="Separá grillas y hojas de sprites irregulares en archivos PNG sin salir del navegador."
       content="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
       name="description"
     />
-    <link rel="canonical" href="https://grid-splitter.gvaste.dev/" />
+    <link data-en="%SITE_URL%" data-es="%SITE_URL%es/" rel="canonical" href="%SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Grid Splitter" />
+    <meta data-en="en_US" data-es="es_AR" property="og:locale" content="en_US" />
     <meta property="og:title" content="Grid Splitter" />
     <meta
+      data-en="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
+      data-es="Separá grillas y hojas de sprites irregulares en archivos PNG sin salir del navegador."
       property="og:description"
       content="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
     />
-    <meta property="og:url" content="https://grid-splitter.gvaste.dev/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Grid Splitter" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="https://grid-splitter.gvaste.dev/og-image.jpg" />
+    <meta data-en="%SITE_URL%" data-es="%SITE_URL%es/" property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/jpeg" />
     <meta
+      data-en="Grid Splitter: a 3x3 illustrated grid on the left with an arrow splitting it into nine separate tiles on the right."
+      data-es="Grid Splitter. Una grilla de nueve ilustraciones a la izquierda y una flecha que apunta a las nueve piezas separadas a la derecha."
       property="og:image:alt"
-      content="Grid Splitter. A sheet of nine illustrations connected by a red thread splits into nine separate tiles."
+      content="Grid Splitter: a 3x3 illustrated grid on the left with an arrow splitting it into nine separate tiles on the right."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Grid Splitter" />
     <meta
+      data-en="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
+      data-es="Separá grillas y hojas de sprites irregulares en archivos PNG sin salir del navegador."
       name="twitter:description"
       content="Split image grids and uneven spritesheets into PNG assets, entirely in your browser."
     />
-    <meta name="twitter:image" content="https://grid-splitter.gvaste.dev/og-image.jpg" />
+    <meta name="twitter:image" content="%SITE_URL%og-image.jpg" />
     <meta
+      data-en="Grid Splitter: a 3x3 illustrated grid on the left with an arrow splitting it into nine separate tiles on the right."
+      data-es="Grid Splitter. Una grilla de nueve ilustraciones a la izquierda y una flecha que apunta a las nueve piezas separadas a la derecha."
       name="twitter:image:alt"
-      content="Grid Splitter. A sheet of nine illustrations connected by a red thread splits into nine separate tiles."
+      content="Grid Splitter: a 3x3 illustrated grid on the left with an arrow splitting it into nine separate tiles on the right."
     />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#111111" />
     <title>Grid Splitter</title>
   </head>
   <body>

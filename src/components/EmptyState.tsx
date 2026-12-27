@@ -1,3 +1,4 @@
+import { useText } from "@/Language";
 import { useRef } from "react";
 import boxer from "@/assets/boxer.webp";
 import gym from "@/assets/gym-things.webp";
@@ -13,6 +14,7 @@ export function EmptyState({
   dragging: boolean;
   onError: (text: string) => void;
 }) {
+  const t = useText();
   const input = useRef<HTMLInputElement>(null);
   async function sample(url: string, name: string) {
     try {
@@ -26,17 +28,25 @@ export function EmptyState({
   return (
     <main className="mat em" data-drag={dragging || undefined}>
       <h1>
-        Drop a picture.
+        {t("Drop a picture.", "Soltá una imagen.")}
         <br />
-        Cut it. Keep the pieces.
+        {t("Cut it. Keep the pieces.", "Cortala. Guardá las piezas.")}
       </h1>
-      <p>PNG, JPG or WebP, up to 10 MB. You can paste it too.</p>
+      <p>
+        {t(
+          "PNG, JPG or WebP, up to 10 MB. You can paste it too.",
+          "PNG, JPG o WebP de hasta 10 MB. También podés pegarla.",
+        )}
+      </p>
       <input
         hidden
         ref={input}
         type="file"
         accept="image/png,image/jpeg,image/webp"
-        aria-label="Drop an image, paste it, or choose a file"
+        aria-label={t(
+          "Drop an image, paste it, or choose a file",
+          "Soltá una imagen, pegala o elegí un archivo",
+        )}
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
@@ -45,13 +55,13 @@ export function EmptyState({
       />
       <div>
         <button className="go" onClick={() => input.current?.click()}>
-          Choose a picture
+          {t("Choose a picture", "Elegí una imagen")}
         </button>
         <button className="ln" onClick={() => sample(boxer, "boxer.webp")}>
-          Try a sprite sheet
+          {t("Try a sprite sheet", "Probá con sprites")}
         </button>
         <button className="ln" onClick={() => sample(gym, "gym-things.webp")}>
-          Try loose things
+          {t("Try loose things", "Probá con objetos sueltos")}
         </button>
       </div>
       {error && (
